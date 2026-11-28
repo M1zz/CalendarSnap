@@ -474,10 +474,25 @@ struct ContentView: View {
             // 문자 붙여넣기로 추출된 일정만 있을 땐 안내 카드를 숨김
             if scanned.isEmpty {
                 Section {
-                    ContentUnavailableView(
-                        "어린이집 알림장을 찍거나 문자를 붙여넣어 보세요",
-                        systemImage: "calendar.badge.plus",
-                        description: Text("한 달 일정을 자동으로 추출해\n캘린더에 한 번에 추가하고 알림을 보내드려요."))
+                    // ContentUnavailableView 는 목록 칸 안에서 제목을 한 줄로 줄여 잘라 낸다 —
+                    // 같은 모양을 직접 세워 제목이 줄을 넘겨 끝까지 보이게 한다.
+                    VStack(spacing: 12) {
+                        Image(systemName: "calendar.badge.plus")
+                            .font(.largeTitle)
+                            .foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                        Text("어린이집 알림장을 찍거나 문자를 붙여넣어 보세요")
+                            .font(.title3.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text("한 달 일정을 자동으로 추출해\n캘린더에 한 번에 추가하고 알림을 보내드려요.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 24)
+                    .accessibilityElement(children: .combine)
                 }
             }
         } else {
