@@ -73,8 +73,6 @@ struct SettingsView: View {
                     }
                 } header: {
                     Text("아이")
-                } footer: {
-                    Text("동그라미를 누르면 프로필 사진을 넣을 수 있어요. 반을 입력하면 통신문에서 다른 반 전용 일정(견학 등)을 자동으로 걸러줍니다. 새 학년에 반이 바뀌면 여기만 고쳐주세요.")
                 }
 
                 if !sharingBelowReminders {
@@ -85,18 +83,11 @@ struct SettingsView: View {
                     ForEach(ReminderOption.allCases) { option in
                         Toggle(isOn: binding(for: option)) {
                             Label {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    HStack(spacing: 6) {
-                                        Text(option.title)
-                                        // 켜려고 누르면 Plus 페이월이 뜬다.
-                                        if let feature = PlanFeature.required(for: option), !unlocked(feature) {
-                                            PlanLockBadge(feature: feature)
-                                        }
-                                    }
-                                    if !option.appliesToAllDay {
-                                        Text("시간이 지정된 일정에만 적용돼요")
-                                            .font(.caption2)
-                                            .foregroundStyle(.secondary)
+                                HStack(spacing: 6) {
+                                    Text(option.title)
+                                    // 켜려고 누르면 Plus 페이월이 뜬다.
+                                    if let feature = PlanFeature.required(for: option), !unlocked(feature) {
+                                        PlanLockBadge(feature: feature)
                                     }
                                 }
                             } icon: {

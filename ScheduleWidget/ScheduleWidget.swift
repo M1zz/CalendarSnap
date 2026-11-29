@@ -107,10 +107,6 @@ struct ScheduleWidgetEntryView: View {
                 Text(next.date, format: .dateTime.month().day().hour().minute().inApp)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Spacer(minLength: 0)
-                Text(next.date, style: .relative)
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.tint)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -141,10 +137,7 @@ struct ScheduleWidgetEntryView: View {
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
-                    Spacer()
-                    Text(event.date, style: .relative)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 0)
                 }
                 .accessibilityElement(children: .combine)
             }

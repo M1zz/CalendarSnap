@@ -445,12 +445,15 @@ struct MonthCalendarView: View {
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+        // 큰 글씨가 요일이면 옆 글씨는 날짜만 — 요일을 두 번 말하지 않는다.
+        let monthDay = Date.FormatStyle.dateTime.month().day()
+        let dateFormat = dayLabelIsWeekday(day) ? monthDay.inApp : monthDay.weekday(.wide).inApp
         return layout {
             Text(dayLabel(day))
                 .font(.largeTitle.bold())
                 .foregroundStyle(calendar.isDateInToday(day) ? AnyShapeStyle(.tint)
                                                              : AnyShapeStyle(.primary))
-            Text(day, format: .dateTime.month().day().weekday(.wide).inApp)
+            Text(day, format: dateFormat)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
@@ -482,6 +485,10 @@ struct MonthCalendarView: View {
         if calendar.isDateInTomorrow(day) { return String(localized: "내일") }
         if calendar.isDateInYesterday(day) { return String(localized: "어제") }
         return day.formatted(.dateTime.weekday(.wide).inApp)
+    }
+
+    private func dayLabelIsWeekday(_ day: Date) -> Bool {
+        !(calendar.isDateInToday(day) || calendar.isDateInTomorrow(day) || calendar.isDateInYesterday(day))
     }
 
     private func emptyDayRow(_ day: Date) -> some View {
