@@ -459,11 +459,6 @@ struct MonthCalendarView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Spacer()
-            if !selectedDayEvents.isEmpty {
-                Text("\(selectedDayEvents.count)개")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-            }
         }
         .padding(.top, 4)
         .padding(.bottom, 2)
