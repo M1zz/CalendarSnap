@@ -27,6 +27,8 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                planSection
+
                 Section {
                     ForEach(settings.childNames.indices, id: \.self) { i in
                         HStack(spacing: 12) {
@@ -113,8 +115,6 @@ struct SettingsView: View {
                 if sharingBelowReminders {
                     familySharing
                 }
-
-                planSection
 
                 Section {
                     // 피드백 보내기 + 리뷰 남기기 + 버전(7탭→개발자 모드→인박스). 전부 LeeoKit 제공.
