@@ -24,7 +24,7 @@ https://m1zz.github.io/CalendarSnap/
 
 ### 키워드
 
-현장학습,맞벌이,소풍,가정통신문,등원,방과후,등하원,유치원,준비물,체험학습,가족캘린더,부부캘린더,조부모,워킹맘,월간계획표,알림,행사,체육복,반별,학사,견학,숲체험,공동육아
+현장학습,맞벌이,소풍,가정통신문,등원,방과후,등하원,유치원,준비물,체험학습,가족캘린더,부부캘린더,조부모,워킹맘,월간계획표,행사,체육복,반별,학사,견학,숲체험,공동육아,학부모
 
 ### 프로모션 텍스트
 
@@ -276,7 +276,7 @@ https://m1zz.github.io/CalendarSnap/zh-Hant/
 
 ### 키워드
 
-幼兒園,行事曆,提醒,托嬰,家長,接送,校外教學,午餐,親子,家庭共享,辨識,掃描,多孩,學校,小學,班級,課表,家校,備忘,照片辨識,祖父母,準備物品,安親班,育兒,媽媽,爸爸,待辦,聯絡簿,家長會
+行事曆,提醒,托嬰,家長,接送,校外教學,午餐,親子,家庭共享,辨識,掃描,多孩,學校,小學,班級,課表,家校,備忘,照片辨識,祖父母,準備物品,安親班,育兒,媽媽,爸爸,待辦,聯絡簿,家長會
 
 ### 프로모션 텍스트
 
@@ -1158,7 +1158,7 @@ Foto pengumuman, sebulan beres
 
 ### 키워드
 
-kalender,pengingat,paud,sekolah,orang tua,karyawisata,bekal,keluarga,widget,pemindai,kelas,ocr
+kalender,pengingat,paud,sekolah,orang tua,karyawisata,bekal,keluarga,widget,pemindai,kelas,ocr,anak
 
 ### 프로모션 텍스트
 
@@ -1221,7 +1221,7 @@ Bilde av lappen, måneden klar
 
 ### 키워드
 
-påminnelse,skole,foreldre,tur,matpakke,familie,widget,skanner,avdeling,besteforeldre,SFO,ocr
+påminnelse,skole,foreldre,tur,matpakke,familie,widget,skanner,avdeling,besteforeldre,SFO,ocr,barn
 
 ### 프로모션 텍스트
 
