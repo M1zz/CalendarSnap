@@ -1,5 +1,182 @@
 # 릴리즈 노트
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+화면에서 겹치던 글을 걷어내 더 깔끔해졌어요
+첫 실행 안내 제목이 잘리지 않고 다 보여요
+위젯이 일정 날짜와 시각만 깔끔하게 보여 줘요
+보낸 의견이 몇 개 채택됐는지 볼 수 있어요
+
+### 앱스토어 (English)
+
+Screens are cleaner with repeated text removed
+The welcome card title no longer gets cut off
+The widget now shows just the date and time
+See how many of your suggestions were adopted
+
+### 앱스토어 (en-GB)
+
+Screens are tidier with repeated text removed
+The welcome card title no longer gets cut off
+The widget now shows just the date and time
+See how many of your suggestions were adopted
+
+### 앱스토어 (简体中文)
+
+去除了重复信息，界面更清爽
+首次使用提示的标题不再被截断
+小组件只显示日程的日期和时间
+可以查看你的建议被采纳了多少条
+
+### 앱스토어 (繁體中文)
+
+移除重複資訊，畫面更清爽
+首次使用提示的標題不再被截斷
+小工具只顯示行程的日期與時間
+可以查看你的建議被採納了幾則
+
+### 앱스토어 (日本語)
+
+重複していた表示を整理し、画面がすっきりしました
+初回案内のタイトルが途中で切れなくなりました
+ウィジェットは予定の日付と時刻だけを表示します
+送った意見がいくつ採用されたか確認できます
+
+### 앱스토어 (Русский)
+
+Убрали повторы, и экраны стали чище
+Заголовок приветствия больше не обрезается
+Виджет показывает только дату и время
+Видно, сколько ваших идей мы приняли
+
+### 앱스토어 (Español)
+
+Pantallas más limpias, sin textos repetidos
+El título de bienvenida ya no se corta
+El widget muestra solo la fecha y la hora
+Consulta cuántas de tus sugerencias se adoptaron
+
+### 앱스토어 (Deutsch)
+
+Aufgeräumtere Ansichten ohne doppelte Texte
+Der Begrüßungstitel wird nicht mehr abgeschnitten
+Das Widget zeigt nur noch Datum und Uhrzeit
+Sieh, wie viele deiner Vorschläge übernommen wurden
+
+### 앱스토어 (Français)
+
+Des écrans plus clairs, sans texte en double
+Le titre d'accueil n'est plus coupé
+Le widget affiche seulement la date et l'heure
+Voyez combien de vos suggestions ont été retenues
+
+### 앱스토어 (Italiano)
+
+Schermate più pulite, senza testi ripetuti
+Il titolo di benvenuto non viene più tagliato
+Il widget mostra solo data e ora
+Vedi quanti tuoi suggerimenti sono stati accolti
+
+### 앱스토어 (pt-BR)
+
+Telas mais limpas, sem textos repetidos
+O título de boas-vindas não fica mais cortado
+O widget mostra só a data e a hora
+Veja quantas sugestões suas foram adotadas
+
+### 앱스토어 (ไทย)
+
+หน้าจอดูสะอาดขึ้น ไม่มีข้อความซ้ำ
+ชื่อการ์ดแนะนำครั้งแรกไม่ถูกตัดอีกแล้ว
+วิดเจ็ตแสดงเพียงวันที่และเวลา
+ดูได้ว่าความคิดเห็นของคุณได้รับเลือกกี่ข้อ
+
+### 앱스토어 (Tiếng Việt)
+
+Màn hình gọn gàng hơn, không còn chữ lặp lại
+Tiêu đề thẻ chào mừng không còn bị cắt
+Tiện ích chỉ hiện ngày và giờ của lịch
+Xem bao nhiêu góp ý của bạn đã được chọn
+
+### 앱스토어 (Čeština)
+
+Přehlednější obrazovky bez opakovaného textu
+Nadpis úvodní karty se už neořezává
+Widget ukazuje jen datum a čas
+Uvidíte, kolik vašich návrhů jsme přijali
+
+### 앱스토어 (Dansk)
+
+Renere skærme uden gentagen tekst
+Velkomsttitlen bliver ikke længere afkortet
+Widgetten viser kun dato og klokkeslæt
+Se hvor mange af dine forslag vi har brugt
+
+### 앱스토어 (Ελληνικά)
+
+Πιο καθαρές οθόνες χωρίς επαναλήψεις
+Ο τίτλος καλωσορίσματος δεν κόβεται πια
+Το widget δείχνει μόνο ημερομηνία και ώρα
+Δείτε πόσες προτάσεις σας υιοθετήθηκαν
+
+### 앱스토어 (Suomi)
+
+Selkeämmät näkymät ilman toistuvaa tekstiä
+Tervetulokortin otsikko ei enää katkea
+Widget näyttää vain päivän ja kellonajan
+Näet, montako ehdotustasi on otettu käyttöön
+
+### 앱스토어 (Indonesia)
+
+Layar lebih rapi tanpa teks berulang
+Judul kartu sambutan tidak terpotong lagi
+Widget hanya menampilkan tanggal dan jam
+Lihat berapa saran Anda yang sudah diterima
+
+### 앱스토어 (Norsk bokmål)
+
+Ryddigere skjermer uten gjentatt tekst
+Velkomsttittelen blir ikke lenger kuttet
+Widgeten viser bare dato og klokkeslett
+Se hvor mange av forslagene dine vi har brukt
+
+### 앱스토어 (Nederlands)
+
+Rustigere schermen zonder dubbele tekst
+De welkomsttitel wordt niet meer afgekapt
+De widget toont alleen datum en tijd
+Zie hoeveel van je suggesties zijn overgenomen
+
+### 앱스토어 (Polski)
+
+Czytelniejsze ekrany bez powtarzanych tekstów
+Tytuł karty powitalnej nie jest już ucinany
+Widżet pokazuje tylko datę i godzinę
+Zobacz, ile Twoich sugestii przyjęliśmy
+
+### 앱스토어 (Svenska)
+
+Renare skärmar utan upprepad text
+Välkomstrubriken klipps inte längre av
+Widgeten visar bara datum och tid
+Se hur många av dina förslag vi har använt
+
+### 앱스토어 (Türkçe)
+
+Tekrarlanan yazılar kaldırıldı, ekranlar daha sade
+Karşılama kartı başlığı artık kesilmiyor
+Widget yalnızca tarih ve saati gösteriyor
+Önerilerinden kaçının kabul edildiğini gör
+
+### 앱스토어 (아랍어)
+
+شاشات أوضح بلا نصوص مكررة
+لم يعد عنوان بطاقة الترحيب مقطوعًا
+تعرض الأداة التاريخ والوقت فقط
+اعرف عدد اقتراحاتك التي تم اعتمادها
+
 ## 1.0.9
 
 ### 앱스토어 (한국어)
