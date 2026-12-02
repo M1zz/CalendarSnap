@@ -67,6 +67,11 @@ struct ContentView: View {
     @State private var purchases = PurchaseManager.shared
     @State private var paywall: PaywallRequest?
     @State private var showGraduation = false
+    /// 첫 실행 안내(→ OnboardingView). 끝에서 고른 대로 닫힌 뒤 카메라나 앨범을 연다.
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @State private var showOnboarding = false
+    @State private var afterOnboarding = OnboardingView.Outcome.skipped
+    @State private var showPhotoPicker = false
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -93,6 +98,26 @@ struct ContentView: View {
         #if DEBUG
         .onAppear { applyScreenshotDemo() }
         #endif
+        .onAppear { if needsOnboarding { showOnboarding = true } }
+        .fullScreenCover(isPresented: $showOnboarding, onDismiss: {
+            switch afterOnboarding {
+            case .camera: showCamera = true
+            case .photos: showPhotoPicker = true
+            case .skipped, .later: break
+            }
+        }) {
+            OnboardingView(settings: $settings) { outcome in
+                // 처음 한 번만 뜬다 (needsOnboarding) — 허브 품질 탭의 온보딩 칸
+                LeeoAnalyticsCenter.track(.custom(name: outcome == .skipped ? "onboarding_skipped" : "onboarding_completed",
+                                                  parameters: [:]))
+                hasSeenOnboarding = true
+                ReminderSettingsStore.save(settings)   // 적은 아이 이름 · 고른 알림 시점
+                if selectedChild.isEmpty, let first = registeredChildren.first { selectedChild = first }
+                afterOnboarding = outcome
+                showOnboarding = false
+            }
+        }
+        .photosPicker(isPresented: $showPhotoPicker, selection: $pickedItems, maxSelectionCount: 10, matching: .images)
         // 다른 사용자가 보낸 .aischedule 파일을 열면 일정을 채워줌
         .onOpenURL { url in
             // 잠긴 위젯을 누르면 Pro 페이월 (→ ScheduleWidget)
@@ -584,6 +609,19 @@ struct ContentView: View {
                 }
             }
         }
+    }
+
+    /// 저장한 일정이 하나도 없는 새 설치에서만 안내를 띄운다. 이미 쓰던 사람은 본 것으로 둔다.
+    private var needsOnboarding: Bool {
+        guard !hasSeenOnboarding else { return false }
+        #if DEBUG
+        if ScreenshotDemo.isOn { return false }
+        #endif
+        guard savedEvents.isEmpty else {
+            hasSeenOnboarding = true
+            return false
+        }
+        return true
     }
 
     private var registeredChildren: [String] {
