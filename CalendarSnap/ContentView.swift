@@ -613,6 +613,10 @@ struct ContentView: View {
 
     /// 저장한 일정이 하나도 없는 새 설치에서만 안내를 띄운다. 이미 쓰던 사람은 본 것으로 둔다.
     private var needsOnboarding: Bool {
+        #if DEBUG
+        // `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+        if ProcessInfo.processInfo.arguments.contains("-ForceOnboarding") { return !hasSeenOnboarding }
+        #endif
         guard !hasSeenOnboarding else { return false }
         #if DEBUG
         if ScreenshotDemo.isOn { return false }
