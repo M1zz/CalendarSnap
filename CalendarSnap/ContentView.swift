@@ -69,10 +69,18 @@ struct ContentView: View {
     @State private var paywall: PaywallRequest?
     @State private var showGraduation = false
     @Environment(\.scenePhase) private var scenePhase
+    /// 설정 ▸ 앞으로 만들 기능 ▸ 새 디자인. 꺼져 있으면(기본) 지금 화면(스캔 · 달력 탭)을 그린다.
+    @AppStorage(LeeoPreview.key("design.new")) private var newDesign = false
+    // 지금 화면(탭): 이미 저장된 일정이 있으면 달력 탭으로 시작
+    @State private var selectedTab = EventStore.load().isEmpty ? 0 : 1
+    /// 지금 화면(탭): 펼치면서 달력 탭을 스캔 탭으로 돌렸다. 접으면 달력 탭으로 돌아간다.
+    @State private var foldMovedCalendar = false
 
     var body: some View {
         Group {
-            if fold.isUnfolded {
+            if !newDesign {
+                legacyTabs
+            } else if fold.isUnfolded {
                 // 펴면 왼쪽(세로면 아래) 찍기 · 읽어 온 일정 | 오른쪽(위) 달력 — 저장한 일정이 바로 옆 달력에 선다.
                 FoldSplitView {
                     if isReviewing { reviewScreen } else { scanPane }
@@ -197,6 +205,10 @@ struct ContentView: View {
         }
         .onChange(of: scanRouter.cameraRequest) { showCamera = true }
         // Siri · Spotlight 에서 연 일정은 첫 화면 달력이 그 날로 간다 (→ MonthCalendarView)
+        // 지금 화면(탭)에서는 달력 탭으로 옮겨야 달력이 그 날로 간다
+        .onChange(of: scanRouter.eventDay, initial: true) { _, day in
+            if day != nil { selectedTab = 1 }
+        }
         .onChange(of: scanRouter.images.count, initial: true) { _, count in
             guard count > 0 else { return }
             let images = scanRouter.images
@@ -394,6 +406,7 @@ struct ContentView: View {
             savedEvents = (savedEvents + fresh).sorted { $0.date < $1.date }
             EventStore.save(savedEvents)
 
+            selectedTab = 1   // 지금 화면(탭)에서는 가져온 일정이 보이는 달력 탭으로
             let skipped = package.events.count - fresh.count
             importMessage = String(localized: "일정 \(fresh.count)개를 가져왔어요.", locale: AppLocale.locale)
                 + (skipped > 0 ? String(localized: " (이미 있는 \(skipped)개 제외)", locale: AppLocale.locale) : "")
@@ -973,6 +986,7 @@ struct ContentView: View {
         guard ScreenshotDemo.isOn else { return }
         switch ScreenshotDemo.screen {
         case "scan", "events", "review", "reviewOpen":
+            selectedTab = 0
             suppressRestamp = true
             selectedChild = registeredChildren.first ?? ""
             if let image = ScreenshotDemo.noticeImage() { scannedImages = [image] }
@@ -980,11 +994,13 @@ struct ContentView: View {
             scanned = scannedAll
             if ScreenshotDemo.screen == "reviewOpen" { expandedEventID = scanned.first?.id }
         case "settings":
+            selectedTab = 1
             showSettings = true
         case "paywall":
+            selectedTab = 1
             paywall = PaywallRequest()
         default:
-            break
+            selectedTab = 1
         }
     }
     #endif
@@ -999,6 +1015,341 @@ struct ContentView: View {
         scanned = className.isEmpty
             ? scannedAll
             : EventParser.filterForClass(scannedAll, className: className)
+    }
+}
+
+// MARK: - 지금 화면 (새 디자인을 켜지 않았을 때)
+//
+// 스캔 · 달력 두 탭. 설정 ▸ 앞으로 만들 기능 ▸ 새 디자인을 켜면 위의 달력 첫 화면으로 바뀐다.
+// ⚠️ 새 디자인을 모두에게 내는 배포에서 이 묶음과 LegacyMonthCalendarView.swift 를 지운다
+//    (`newDesign` · `selectedTab` · `foldMovedCalendar` 와 그것을 쓰는 줄도 함께).
+
+extension ContentView {
+    fileprivate var legacyTabs: some View {
+        TabView(selection: $selectedTab) {
+            // 펴면 왼쪽(세로면 아래) 스캔 | 오른쪽(위) 달력 — 찍고 저장한 일정이 바로 옆 달력에 선다.
+            // 접혀 있거나 보통 아이폰이면 스캔만 그린다. 두 쪽이 다 보이니 탭바는 숨긴다.
+            FoldSplitView {
+                legacyScanTab
+            } result: {
+                legacyCalendarTab
+                    .environment(\.foldLayout, .single)
+            }
+            .toolbar(fold.isUnfolded ? .hidden : .automatic, for: .tabBar)
+            .tabItem { Label("스캔", systemImage: "camera.viewfinder") }
+            .tag(0)
+
+            legacyCalendarTab
+                .tabItem { Label("달력", systemImage: "calendar") }
+                .tag(1)
+        }
+        // 펼친 화면에는 달력 탭이 따로 서지 않는다 — 달력은 오른쪽 판에 있다.
+        .onChange(of: fold.isUnfolded, initial: true) { _, _ in legacyFoldRedirectTab() }
+        .onChange(of: selectedTab) { _, _ in legacyFoldRedirectTab() }
+    }
+
+    /// 펼친 화면에서 달력 탭으로 가려 하면 스캔 탭에 남기고, 접으면 달력 탭으로 돌려 놓는다.
+    private func legacyFoldRedirectTab() {
+        if fold.isUnfolded, selectedTab == 1 {
+            foldMovedCalendar = true
+            selectedTab = 0
+        } else if !fold.isUnfolded, foldMovedCalendar {
+            foldMovedCalendar = false
+            selectedTab = 1
+        }
+    }
+
+    private var legacyScanTab: some View {
+        NavigationStack {
+            ScrollViewReader { proxy in
+            List {
+                // 방금 일정을 저장한 자리. 쌓인 일정이 숫자로 보일 때만, 드물게 응원을 부탁한다.
+                // 응원 부탁은 이미 Pro 를 가진 사람에게만.
+                if savedBanner, purchases.tier == .pro {
+                    LeeoTipAskSlot<CalendarSnapSpec>(tipJar: CalendarSnapSpec.tipJar,
+                                                     reached: CalendarSnapTipMoments.reached(events: savedEvents.count))
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+                childPickerSection
+                legacyImageSection
+                legacyEventsSection
+            }
+            .scrollContentBackground(.hidden)
+            .background(Palette.paper)
+            #if DEBUG
+            .task(id: scanned.isEmpty) {
+                guard ScreenshotDemo.screen == "events", let first = scanned.first?.id else { return }
+                try? await Task.sleep(for: .milliseconds(600))
+                proxy.scrollTo(first, anchor: .top)
+            }
+            #endif
+            }
+            // 스캔 후 저장을 놓치지 않도록 화면 하단에 항상 보이는 저장 바
+            .safeAreaInset(edge: .bottom) {
+                if !scanned.isEmpty || savedBanner {
+                    legacySaveBar
+                }
+            }
+            .navigationTitle("아이일정")
+            .toolbar { legacyToolbarContent }
+        }
+    }
+
+    private var legacyCalendarTab: some View {
+        NavigationStack {
+            LegacyMonthCalendarView(events: savedEvents, children: settings.childNames,
+                                    onAddEvent: { date in
+                                        addEventDate = date
+                                        showAddEvent = true
+                                    },
+                                    onDelete: { event in
+                                        savedEvents.removeAll { $0.id == event.id }
+                                        EventStore.save(savedEvents)
+                                    })
+                .navigationTitle("달력")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showSettings = true
+                        } label: {
+                            Image(systemName: "gearshape")
+                        }
+                        .accessibilityLabel(Text("설정"))
+                    }
+                }
+        }
+    }
+
+    @ViewBuilder
+    private var legacyImageSection: some View {
+        if scannedImages.isEmpty {
+            // 문자 붙여넣기로 추출된 일정만 있을 땐 안내 카드를 숨김
+            if scanned.isEmpty {
+                Section {
+                    // ContentUnavailableView 는 목록 칸 안에서 제목을 한 줄로 줄여 잘라 낸다 —
+                    // 같은 모양을 직접 세워 제목이 줄을 넘겨 끝까지 보이게 한다.
+                    VStack(spacing: 12) {
+                        Image(systemName: "calendar.badge.plus")
+                            .font(.largeTitle)
+                            .foregroundStyle(Palette.inkSub)
+                            .accessibilityHidden(true)
+                        Text("어린이집 알림장을 찍거나 문자를 붙여넣어 보세요")
+                            .font(.title3.bold())
+                            .foregroundStyle(Palette.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Text("한 달 일정을 자동으로 추출해\n캘린더에 한 번에 추가하고 알림을 보내드려요.")
+                            .font(.subheadline)
+                            .foregroundStyle(Palette.inkSub)
+                    }
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 24)
+                    .accessibilityElement(children: .combine)
+                }
+                .listRowBackground(Palette.card)
+            }
+        } else {
+            Section {
+                // 올린 사진들을 좌우 스와이프로 넘겨보고, 탭하면 크게 보기
+                TabView(selection: $photoViewerIndex) {
+                    ForEach(scannedImages.indices, id: \.self) { i in
+                        Image(uiImage: scannedImages[i])
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxWidth: .infinity)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .padding(.bottom, scannedImages.count > 1 ? 24 : 0)
+                            .contentShape(Rectangle())
+                            .onTapGesture { showPhotoViewer = true }
+                            // VoiceOver·음성 명령에서도 사진을 열 수 있게 버튼으로 알린다
+                            .accessibilityElement()
+                            .accessibilityLabel(Text("사진 크게 보기"))
+                            .accessibilityAddTraits(.isButton)
+                            .accessibilityAction { showPhotoViewer = true }
+                            .tag(i)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: scannedImages.count > 1 ? .always : .never))
+                .indexViewStyle(.page(backgroundDisplayMode: .always))
+                .frame(height: 250)
+                .listRowInsets(EdgeInsets())
+            } footer: {
+                Text(scannedImages.count > 1
+                     ? String(localized: "사진 \(scannedImages.count)장 — 좌우로 넘겨보고, 탭하면 크게 볼 수 있어요.", locale: AppLocale.locale)
+                     : String(localized: "사진을 탭하면 크게 볼 수 있어요."))
+            }
+            .listRowBackground(Palette.card)
+        }
+    }
+
+    @ViewBuilder
+    private var legacyEventsSection: some View {
+        if !scanned.isEmpty {
+            Section {
+                ForEach($scanned) { $event in
+                    LegacyEventRow(event: $event, children: registeredChildren)
+                }
+                .onDelete { offsets in
+                    let ids = offsets.map { scanned[$0].id }
+                    scanned.remove(atOffsets: offsets)
+                    scannedAll.removeAll { ids.contains($0.id) }
+                }
+            } header: {
+                Text("이번 사진에서 추출된 일정 \(scanned.count)개")
+            } footer: {
+                Text("제목·시간·준비물을 확인하고, 동그라미를 눌러 아이를 바꾸거나 필요 없는 일정은 밀어서 삭제하세요. 저장하면 달력으로 이동합니다.")
+            }
+            .listRowBackground(Palette.card)
+
+            reminderSummarySection
+        }
+        Section {
+            Button {
+                addEventDate = Date()
+                showAddEvent = true
+            } label: {
+                Label("일정 직접 추가", systemImage: "plus.circle.fill")
+            }
+        }
+        .listRowBackground(Palette.card)
+    }
+
+    /// 하단 고정 저장 바 — 스캔 결과를 저장해야 알림·달력에 반영된다는 것을 놓치지 않게.
+    private var legacySaveBar: some View {
+        VStack(spacing: 6) {
+            Button {
+                if registeredChildren.isEmpty {
+                    showAskChild = true   // 아이부터 물어보고 저장
+                } else {
+                    Task { await addAllEvents() }
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: savedBanner ? "checkmark.circle.fill" : "calendar.badge.plus")
+                    Text(savedBanner ? String(localized: "저장 완료! 달력·위젯에서 확인하세요")
+                         : String(localized: "일정 \(scanned.count)개 저장 + 알림 받기", locale: AppLocale.locale))
+                        .fontWeight(.semibold)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(savedBanner ? .green : Palette.navyButton)
+
+            if let resultMessage {
+                Text(resultMessage)
+                    .font(.caption)
+                    .foregroundStyle(Palette.inkSub)
+            }
+        }
+        .padding(.horizontal)
+        .padding(.top, 10)
+        .padding(.bottom, 6)
+        .background(.ultraThinMaterial)
+    }
+
+    @ToolbarContentBuilder
+    private var legacyToolbarContent: some ToolbarContent {
+        ToolbarItemGroup(placement: .topBarLeading) {
+            Button {
+                showSettings = true
+            } label: {
+                Image(systemName: "gearshape")
+            }
+            .accessibilityLabel(Text("설정"))
+            if !scanned.isEmpty {
+                Button(role: .destructive) {
+                    discardScan()
+                } label: {
+                    Image(systemName: "trash")
+                }
+                .accessibilityLabel(Text("스캔 결과 지우기"))
+            }
+        }
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            // 문자·카카오톡 메시지 붙여넣기
+            Button {
+                showPasteText = true
+            } label: {
+                Image(systemName: "doc.on.clipboard")
+            }
+            .accessibilityLabel(Text("문자로 일정 추가"))
+            Button {
+                showCamera = true
+                // Siri 가 "알림장 찍기" 를 이 앱의 일로 배우게
+                IntentDonationManager.shared.donate(intent: ScanNoticeIntent())
+            } label: {
+                Image(systemName: "camera")
+            }
+            .accessibilityLabel(Text("사진 찍기"))
+            // 통신문·달력 여러 장을 한 번에 선택 가능
+            PhotosPicker(selection: $pickedItems, maxSelectionCount: 10, matching: .images) {
+                Image(systemName: "photo.on.rectangle")
+            }
+            .accessibilityLabel(Text("사진 선택"))
+        }
+    }
+}
+
+/// 지금 화면의 읽어 온 일정 한 줄 (모든 칸이 늘 펼쳐져 있다).
+private struct LegacyEventRow: View {
+    @Binding var event: ScannedEvent
+    let children: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 10) {
+                // 아이 변경 메뉴 (아바타 탭)
+                if !children.isEmpty {
+                    Menu {
+                        Picker("아이", selection: $event.childName) {
+                            ForEach(children, id: \.self) { name in
+                                Text(name).tag(name)
+                            }
+                            Text("공통").tag("")
+                        }
+                    } label: {
+                        ChildAvatarView(name: event.childName.isEmpty ? nil : event.childName,
+                                        children: children, size: 30, isSelected: false)
+                    }
+                    .accessibilityLabel(Text("아이"))
+                    .accessibilityValue(event.childName.isEmpty ? Text("공통") : Text(verbatim: event.childName))
+                }
+                TextField("제목", text: $event.title)
+                    .font(.headline)
+            }
+
+            Toggle(isOn: $event.isAllDay) {
+                Text("종일")
+                    .font(.caption)
+            }
+            .toggleStyle(.button)
+            .buttonStyle(.bordered)
+            .controlSize(.mini)
+            .fixedSize()
+
+            DatePicker(
+                "일시",
+                selection: $event.date,
+                displayedComponents: event.isAllDay ? [.date] : [.date, .hourAndMinute])
+                .font(.caption)
+
+            TextField("준비물·메모 (예: 도시락 지참)", text: $event.notes, axis: .vertical)
+                .font(.caption)
+                .foregroundStyle(Palette.inkSub)
+                .lineLimit(1...3)
+
+            if !event.rawText.isEmpty {
+                Text(event.rawText)
+                    .font(.caption2)
+                    .foregroundStyle(Palette.inkSub)
+                    .lineLimit(1)
+            }
+        }
+        .padding(.vertical, 2)
     }
 }
 

@@ -55,6 +55,7 @@
 		BB00000000000000000000A3 /* Palette.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* Palette.xcassets */; };
 		BB00000000000000000000A4 /* Palette.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* Palette.xcassets */; };
 		BB00000000000000000000A5 /* ScanReviewRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* ScanReviewRow.swift */; };
+		BB00000000000000000000B5 /* LegacyMonthCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000013 /* LegacyMonthCalendarView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -128,6 +129,7 @@
 		BB0000000000000000000001 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
 		BB0000000000000000000002 /* Palette.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Palette.xcassets; sourceTree = "<group>"; };
 		BB0000000000000000000003 /* ScanReviewRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanReviewRow.swift; sourceTree = "<group>"; };
+		BB0000000000000000000013 /* LegacyMonthCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyMonthCalendarView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -191,6 +193,7 @@
 				AA0000000000000000000523 /* Products.storekit */,
 				AA0000000000000000000514 /* Assets.xcassets */,
 				BB0000000000000000000003 /* ScanReviewRow.swift */,
+				BB0000000000000000000013 /* LegacyMonthCalendarView.swift */,
 				AA0000000000000000000515 /* Info.plist */,
 				AA0000000000000000000507 /* CalendarSnap.entitlements */,
 				C4345D45EE168A3E7F3BA9D9 /* CalendarSnapSpec.swift */,
@@ -408,6 +411,7 @@
 				AA0000000000000000000633 /* PaywallView.swift in Sources */,
 				BB00000000000000000000A1 /* Palette.swift in Sources */,
 				BB00000000000000000000A5 /* ScanReviewRow.swift in Sources */,
+				BB00000000000000000000B5 /* LegacyMonthCalendarView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -659,7 +663,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.63.1;
+				minimumVersion = 3.65.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

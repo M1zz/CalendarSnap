@@ -17,6 +17,8 @@ import LeeoKit
 
 extension CalendarSnapSpec {
     static var roadmap: [LeeoRoadmapItem] {[
+        // 새 화면 짜임 미리 써 보기 (기본 꺼짐). 켜면 달력이 첫 화면이 된다 (→ ContentView)
+        .newDesign(),
         // MARK: 다음에 만들어요
         .init(id: "a11y.voiceover", status: .building,
               title: NSLocalizedString("VoiceOver로 더 편하게", comment: "Roadmap item: better VoiceOver support"),
