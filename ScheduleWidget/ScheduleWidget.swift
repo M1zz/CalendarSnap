@@ -82,12 +82,12 @@ struct ScheduleWidgetEntryView: View {
         VStack(spacing: 6) {
             Image(systemName: "camera.viewfinder")
                 .font(.title2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.inkSub)
                 .accessibilityHidden(true)
             Text("달력을 찍어\n일정을 등록하세요")
                 .font(.caption2)
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.inkSub)
         }
     }
 
@@ -97,16 +97,23 @@ struct ScheduleWidgetEntryView: View {
             if let next = entry.events.first {
                 Spacer(minLength: 2)
                 if !next.childName.isEmpty {
-                    Text(next.childName)
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(next.color(children: children))
+                    // 아이 색은 점으로, 이름은 읽히는 글자색으로
+                    HStack(spacing: 4) {
+                        Circle()
+                            .fill(next.color(children: children))
+                            .frame(width: 8, height: 8)
+                            .accessibilityHidden(true)
+                        Text(next.childName)
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(Palette.ink)
+                    }
                 }
                 Text(next.title)
                     .font(.headline)
                     .lineLimit(2)
                 Text(next.date, format: .dateTime.month().day().hour().minute().inApp)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.inkSub)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -118,8 +125,7 @@ struct ScheduleWidgetEntryView: View {
             ForEach(entry.events.prefix(3)) { event in
                 HStack(spacing: 8) {
                     RoundedRectangle(cornerRadius: 2)
-                        .fill(event.childName.isEmpty ? AnyShapeStyle(.tint)
-                              : AnyShapeStyle(event.color(children: children)))
+                        .fill(event.color(children: children))
                         .frame(width: 3, height: 26)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 1) {
@@ -127,7 +133,7 @@ struct ScheduleWidgetEntryView: View {
                             if !event.childName.isEmpty {
                                 Text(event.childName)
                                     .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(event.color(children: children))
+                                    .foregroundStyle(Palette.ink)
                             }
                             Text(event.title)
                                 .font(.subheadline.weight(.medium))
@@ -135,7 +141,7 @@ struct ScheduleWidgetEntryView: View {
                         }
                         Text(event.date, format: .dateTime.month().day().weekday().hour().minute().inApp)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Palette.inkSub)
                     }
                     Spacer(minLength: 0)
                 }
@@ -153,7 +159,7 @@ struct ScheduleWidgetEntryView: View {
             Text("다가오는 일정")
         }
         .font(.caption2.weight(.semibold))
-        .foregroundStyle(.tint)
+        .foregroundStyle(Palette.navy)
     }
 }
 
@@ -166,7 +172,7 @@ struct ScheduleWidget: Widget {
         StaticConfiguration(kind: kind, provider: ScheduleProvider()) { entry in
             ScheduleWidgetEntryView(entry: entry)
                 .appLocale()
-                .containerBackground(.fill.tertiary, for: .widget)
+                .containerBackground(Palette.card, for: .widget)
         }
         .configurationDisplayName("아이 일정")
         .description("어린이집 달력에서 추출한 다가오는 일정을 보여줍니다.")

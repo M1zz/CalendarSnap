@@ -107,16 +107,44 @@ extension ScannedEvent {
     }
 }
 
+// MARK: - 준비물
+
+extension ScannedEvent {
+    /// 달력 사진 읽기가 매주 반복되는 활동에 붙이는 메모. 준비물이 아니라 쪽지에는 적지 않는다.
+    static func recurringMemo(weekday: String) -> String { "매주 \(weekday)요일 특별활동" }
+
+    /// 제목 끝 괄호에 적힌 준비물을 메모로 옮긴다: "가을 운동회 (도시락, 운동화)" → 제목 "가을 운동회" + 준비물 "도시락, 운동화".
+    /// 알림장은 준비물을 흔히 행사 이름 뒤 괄호에 적는다. 메모가 이미 있으면 그대로 둔다.
+    func movingSuppliesOutOfTitle() -> ScannedEvent {
+        let trimmed = title.trimmingCharacters(in: .whitespaces)
+        guard notes.isEmpty, let last = trimmed.last, last == ")" || last == "）",
+              let open = trimmed.lastIndex(where: { $0 == "(" || $0 == "（" }) else { return self }
+        let name = trimmed[..<open].trimmingCharacters(in: .whitespaces)
+        let inside = trimmed[trimmed.index(after: open)..<trimmed.index(before: trimmed.endIndex)]
+            .trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty, !inside.isEmpty else { return self }
+        var event = self
+        event.title = name
+        event.notes = inside
+        return event
+    }
+
+    /// 노란 쪽지에 적을 준비물 · 메모. 없으면 빈 문자열.
+    var supplies: String {
+        let text = notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        if isRecurring, text.hasPrefix("매주 "), text.hasSuffix("요일 특별활동") { return "" }
+        return text
+    }
+}
+
 // MARK: - 아이별 색상
 
 extension ScannedEvent {
-    /// 아이 순서 기반 팔레트 (앱·위젯 공통).
-    static let childPalette: [Color] = [.orange, .teal, .purple, .pink, .indigo, .mint]
-
-    /// 등록된 아이 목록에서의 순서로 색을 정함. 미등록/공통은 주황.
+    /// 등록된 아이 목록에서의 순서로 색을 정함 (앱·위젯 공통).
+    /// 밝은 색은 아이의 것이라, 아이가 정해지지 않은 일정(공통)은 색 없이 보조 글자색으로 둔다.
     static func color(for childName: String, children: [String]) -> Color {
-        guard let index = children.firstIndex(of: childName) else { return .orange }
-        return childPalette[index % childPalette.count]
+        guard let index = children.firstIndex(of: childName) else { return Palette.inkSub }
+        return Palette.kids[index % Palette.kids.count]
     }
 
     func color(children: [String]) -> Color {

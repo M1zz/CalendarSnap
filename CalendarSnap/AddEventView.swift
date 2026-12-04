@@ -55,6 +55,7 @@ struct AddEventView: View {
                 Section("일정") {
                     TextField("제목 (예: 소풍, 준비물의 날)", text: $title)
                     Toggle("종일", isOn: $isAllDay)
+                        .tint(Palette.navyButton)
                     DatePicker("일시", selection: $date,
                                displayedComponents: isAllDay ? [.date] : [.date, .hourAndMinute])
                 }
@@ -64,6 +65,8 @@ struct AddEventView: View {
                         .lineLimit(1...3)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Palette.paper)
             .navigationTitle("일정 추가")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -82,6 +85,7 @@ struct AddEventView: View {
                     } label: {
                         Label("추가", systemImage: "checkmark")
                     }
+                    .tint(Palette.navyButton)   // 꽉 찬 단추의 흰 체크가 다크에서도 읽히게
                     // 제목 필수 + 아이 미등록 상태면 아이 이름도 필수
                     .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty
                               || (children.isEmpty && childName.trimmingCharacters(in: .whitespaces).isEmpty))

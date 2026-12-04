@@ -23,11 +23,11 @@ struct ContentView: View {
     @State private var scannedImages: [UIImage] = []
     @State private var showPhotoViewer = false
     @State private var photoViewerIndex = 0
-    /// 저장된 일정 (달력 탭·위젯·공유의 원본)
+    /// 저장된 일정 (첫 화면 달력·위젯·공유의 원본)
     @State private var savedEvents: [ScannedEvent] = EventStore.load()
     /// 이번에 추가한 사진에서 추출된 일정 원본 (반 필터 적용 전)
     @State private var scannedAll: [ScannedEvent] = []
-    /// 스캔 탭에 표시되는 일정 (아이 반에 맞게 필터됨 — 저장하면 비워짐)
+    /// 읽어 온 일정 확인 화면에 표시되는 일정 (아이 반에 맞게 필터됨 — 저장하면 비워짐)
     @State private var scanned: [ScannedEvent] = []
     @State private var settings: ReminderSettings = ReminderSettingsStore.load()
     @State private var isProcessing = false
@@ -39,8 +39,10 @@ struct ContentView: View {
     @State private var errorMessage: String?
     @State private var resultMessage: String?
     @State private var savedBanner = false
-    // 이미 저장된 일정이 있으면 달력 탭으로 시작
-    @State private var selectedTab = EventStore.load().isEmpty ? 0 : 1
+    /// 읽어 온 일정 확인에서 펼쳐 고치는 줄 (한 번에 하나)
+    @State private var expandedEventID: ScannedEvent.ID?
+    /// 닫기를 누르면 읽어 온 것을 버릴지 묻는다
+    @State private var showDiscardScan = false
     // 이번 스캔이 어느 아이의 달력인지
     @State private var selectedChild = ""
     // 다른 아이일정 사용자에게 받은 데이터 가져오기 결과
@@ -59,10 +61,9 @@ struct ContentView: View {
     @State private var otherClassEvents: [ScannedEvent] = []
     @State private var otherClassNames: Set<String> = []
     @State private var showClassCleanup = false
-    // 아이폰 듀오: 펴면 달력 탭이 오른쪽(세로면 위) 판으로 옮겨 간다 (LeeoKit Fold)
+    // 아이폰 듀오: 펴면 찍기 · 읽어 온 일정이 왼쪽(세로면 아래), 달력이 오른쪽(위) 판에 선다 (LeeoKit Fold)
     @Environment(\.foldLayout) private var fold
-    /// 펼치면서 달력 탭을 스캔 탭으로 돌렸다. 접으면 달력 탭으로 돌아간다.
-    @State private var foldMovedCalendar = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     // 요금제 (→ PurchaseManager). 위젯 · 두 달째 · 구독 졸업 제안이 여기서 뜬다.
     @State private var purchases = PurchaseManager.shared
     @State private var paywall: PaywallRequest?
@@ -70,26 +71,102 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        TabView(selection: $selectedTab) {
-            // 펴면 왼쪽(세로면 아래) 스캔 | 오른쪽(위) 달력 — 찍고 저장한 일정이 바로 옆 달력에 선다.
-            // 접혀 있거나 보통 아이폰이면 스캔만 그린다(지금 화면 그대로). 두 쪽이 다 보이니 탭바는 숨긴다.
-            FoldSplitView {
-                scanTab
-            } result: {
-                calendarTab
-                    .environment(\.foldLayout, .single)
+        Group {
+            if fold.isUnfolded {
+                // 펴면 왼쪽(세로면 아래) 찍기 · 읽어 온 일정 | 오른쪽(위) 달력 — 저장한 일정이 바로 옆 달력에 선다.
+                FoldSplitView {
+                    if isReviewing { reviewScreen } else { scanPane }
+                } result: {
+                    homeScreen(showsScanBar: false)
+                        .environment(\.foldLayout, .single)
+                }
+            } else {
+                // 달력이 첫 화면이다. 알림장을 읽으면 확인 화면이 그 위를 덮고, 저장하거나 닫으면 달력으로 돌아온다.
+                ZStack {
+                    homeScreen(showsScanBar: true)
+                        .accessibilityHidden(isReviewing)
+                    if isReviewing {
+                        reviewScreen
+                            .transition(.move(edge: .bottom))
+                    }
+                }
             }
-            .toolbar(fold.isUnfolded ? .hidden : .automatic, for: .tabBar)
-            .tabItem { Label("스캔", systemImage: "camera.viewfinder") }
-            .tag(0)
-
-            calendarTab
-                .tabItem { Label("달력", systemImage: "calendar") }
-                .tag(1)
         }
-        // 펼친 화면에는 달력 탭이 따로 서지 않는다 — 달력은 오른쪽 판에 있다.
-        .onChange(of: fold.isUnfolded, initial: true) { _, _ in foldRedirectTab() }
-        .onChange(of: selectedTab) { _, _ in foldRedirectTab() }
+        .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: isReviewing)
+        // LeeoKit 화면(지원 · 의견 · 할인 창)도 같은 색으로. 단추 글자가 흰색이라 accent 는 단추 남색을 준다.
+        .leeoStyle(LeeoStyle(accent: Palette.navyButton, bg: Palette.paper, surface: Palette.card,
+                             surfaceAlt: Palette.chip, text: Palette.ink, textMuted: Palette.inkSub))
+        .overlay { if isProcessing { processingOverlay } }
+        .sheet(isPresented: $showCamera) {
+            CameraPicker { captured in
+                scannedImages.append(captured)
+                Task {
+                    if await runOCR(on: captured) == 0 {
+                        errorMessage = String(localized: "일정으로 인식할 텍스트를 찾지 못했습니다.\n글씨가 선명하게 나오도록 다시 찍어보세요.")
+                    }
+                }
+            }
+            .ignoresSafeArea()
+        }
+        // 어린이집 문자·카카오톡 메시지를 붙여넣어 일정으로 추출
+        .sheet(isPresented: $showPasteText) {
+            PasteTextView { text in
+                Task { await runParse(on: text) }
+            }
+        }
+        // 확인 화면에서 아이를 바꾸면 읽어 온 일정 전체를 그 아이로 재배정하고 반 필터도 다시 적용
+        .onChange(of: selectedChild) { _, newChild in
+            // 자동 추정에 의한 변경은 해당 사진 분량만 배정되므로 전체 재배정 생략
+            if suppressRestamp {
+                suppressRestamp = false
+                refreshScanned()
+                return
+            }
+            guard !newChild.isEmpty, !scannedAll.isEmpty else { return }
+            scannedAll = scannedAll.map { event in
+                var e = event
+                e.childName = newChild
+                return e
+            }
+            refreshScanned()
+        }
+        // 목록에서의 편집(제목·시간·아이 등)을 원본에도 반영
+        .onChange(of: scanned) { _, edited in
+            for event in edited {
+                if let i = scannedAll.firstIndex(where: { $0.id == event.id }) {
+                    scannedAll[i] = event
+                }
+            }
+        }
+        // 읽어 온 것이 다 없어지면(저장 · 버리기 · 마지막 줄 지우기) 사진과 펼친 줄도 치운다
+        .onChange(of: isReviewing) { _, reviewing in
+            if !reviewing {
+                scannedImages = []
+                expandedEventID = nil
+            }
+        }
+        .onChange(of: pickedItems) { _, items in
+            guard !items.isEmpty else { return }
+            Task {
+                // 여러 장(통신문 I/II, 달력 등)을 한 번에 스캔해 일정 누적
+                var added = 0
+                for item in items {
+                    if let data = try? await item.loadTransferable(type: Data.self),
+                       let uiImage = UIImage(data: data) {
+                        scannedImages.append(uiImage)
+                        added += await runOCR(on: uiImage)
+                    }
+                }
+                pickedItems = []
+                if added == 0 {
+                    errorMessage = String(localized: "일정으로 인식할 텍스트를 찾지 못했습니다.\n글씨가 선명하게 나오도록 다시 찍어보세요.")
+                }
+            }
+        }
+        // 저장 결과 · 아이 추정 안내는 작은 글로만 나오니 VoiceOver 에는 말로 알린다
+        .onChange(of: resultMessage) { _, message in
+            if let message, !message.isEmpty { AccessibilityNotification.Announcement(message).post() }
+        }
         #if DEBUG
         .onAppear { applyScreenshotDemo() }
         #endif
@@ -119,10 +196,7 @@ struct ContentView: View {
             }
         }
         .onChange(of: scanRouter.cameraRequest) { showCamera = true }
-        // Siri · Spotlight 에서 일정을 열면 달력 탭으로 (달력이 그 날로 간다)
-        .onChange(of: scanRouter.eventDay, initial: true) { _, day in
-            if day != nil { selectedTab = 1 }
-        }
+        // Siri · Spotlight 에서 연 일정은 첫 화면 달력이 그 날로 간다 (→ MonthCalendarView)
         .onChange(of: scanRouter.images.count, initial: true) { _, count in
             guard count > 0 else { return }
             let images = scanRouter.images
@@ -163,7 +237,7 @@ struct ContentView: View {
         } message: {
             Text("등록된 아이의 반이 아닌 \(otherClassSummary) 일정 \(otherClassEvents.count)개가 저장돼 있어요. 삭제할까요?")
         }
-        // 설정 시트와 오류 알림은 어느 탭에서든 열리도록 탭 공통 레벨에 부착
+        // 설정 시트와 오류 알림은 첫 화면 · 확인 화면 어디서든 열리도록 맨 바깥에 부착
         .sheet(isPresented: $showSettings, onDismiss: {
             settings.childNames = settings.childNames
                 .map { $0.trimmingCharacters(in: .whitespaces) }
@@ -320,7 +394,6 @@ struct ContentView: View {
             savedEvents = (savedEvents + fresh).sorted { $0.date < $1.date }
             EventStore.save(savedEvents)
 
-            selectedTab = 1
             let skipped = package.events.count - fresh.count
             importMessage = String(localized: "일정 \(fresh.count)개를 가져왔어요.", locale: AppLocale.locale)
                 + (skipped > 0 ? String(localized: " (이미 있는 \(skipped)개 제외)", locale: AppLocale.locale) : "")
@@ -336,111 +409,13 @@ struct ContentView: View {
         }
     }
 
-    // MARK: - 탭
+    // MARK: - 화면
 
-    /// 펼친 화면에서 달력 탭으로 가려 하면(저장 뒤 이동 포함) 스캔 탭에 남기고, 접으면 달력 탭으로 돌려 놓는다.
-    private func foldRedirectTab() {
-        if fold.isUnfolded, selectedTab == 1 {
-            foldMovedCalendar = true
-            selectedTab = 0
-        } else if !fold.isUnfolded, foldMovedCalendar {
-            foldMovedCalendar = false
-            selectedTab = 1
-        }
-    }
+    /// 읽어 온 일정이 남아 있는 동안 확인 화면을 띄운다.
+    private var isReviewing: Bool { !scannedAll.isEmpty }
 
-    private var scanTab: some View {
-        NavigationStack {
-            ScrollViewReader { proxy in
-            List {
-                // 방금 일정을 저장한 자리. 쌓인 일정이 숫자로 보일 때만, 드물게 응원을 부탁한다.
-                // 응원 부탁은 이미 Pro 를 가진 사람에게만.
-                if savedBanner, purchases.tier == .pro {
-                    LeeoTipAskSlot<CalendarSnapSpec>(tipJar: CalendarSnapSpec.tipJar,
-                                                     reached: CalendarSnapTipMoments.reached(events: savedEvents.count))
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
-                childPickerSection
-                imageSection
-                eventsSection
-            }
-            #if DEBUG
-            .task(id: scanned.isEmpty) {
-                guard ScreenshotDemo.screen == "events", let first = scanned.first?.id else { return }
-                try? await Task.sleep(for: .milliseconds(600))
-                proxy.scrollTo(first, anchor: .top)
-            }
-            #endif
-            }
-            // 스캔 후 저장을 놓치지 않도록 화면 하단에 항상 보이는 저장 바
-            .safeAreaInset(edge: .bottom) {
-                if !scanned.isEmpty || savedBanner {
-                    saveBar
-                }
-            }
-            .navigationTitle("아이일정")
-            .toolbar { toolbarContent }
-            .overlay { if isProcessing { processingOverlay } }
-            .sheet(isPresented: $showCamera) {
-                CameraPicker { captured in
-                    scannedImages.append(captured)
-                    Task { await runOCR(on: captured) }
-                }
-                .ignoresSafeArea()
-            }
-            // 어린이집 문자·카카오톡 메시지를 붙여넣어 일정으로 추출
-            .sheet(isPresented: $showPasteText) {
-                PasteTextView { text in
-                    Task { await runParse(on: text) }
-                }
-            }
-            // 위에서 아이를 바꾸면 추출된 일정 전체를 그 아이로 재배정하고 반 필터도 다시 적용
-            .onChange(of: selectedChild) { _, newChild in
-                // 자동 추정에 의한 변경은 해당 사진 분량만 배정되므로 전체 재배정 생략
-                if suppressRestamp {
-                    suppressRestamp = false
-                    refreshScanned()
-                    return
-                }
-                guard !newChild.isEmpty, !scannedAll.isEmpty else { return }
-                scannedAll = scannedAll.map { event in
-                    var e = event
-                    e.childName = newChild
-                    return e
-                }
-                refreshScanned()
-            }
-            // 목록에서의 편집(제목·시간·아이 등)을 원본에도 반영
-            .onChange(of: scanned) { _, edited in
-                for event in edited {
-                    if let i = scannedAll.firstIndex(where: { $0.id == event.id }) {
-                        scannedAll[i] = event
-                    }
-                }
-            }
-            .onChange(of: pickedItems) { _, items in
-                guard !items.isEmpty else { return }
-                Task {
-                    // 여러 장(통신문 I/II, 달력 등)을 한 번에 스캔해 일정 누적
-                    var added = 0
-                    for item in items {
-                        if let data = try? await item.loadTransferable(type: Data.self),
-                           let uiImage = UIImage(data: data) {
-                            scannedImages.append(uiImage)
-                            added += await runOCR(on: uiImage)
-                        }
-                    }
-                    pickedItems = []
-                    if added == 0 {
-                        errorMessage = String(localized: "일정으로 인식할 텍스트를 찾지 못했습니다.\n글씨가 선명하게 나오도록 다시 찍어보세요.")
-                    }
-                }
-            }
-        }
-    }
-
-    private var calendarTab: some View {
+    /// 첫 화면: 챙길 것 쪽지 · 달력 · 고른 날 일정. 아래에 알림장 찍기.
+    private func homeScreen(showsScanBar: Bool) -> some View {
         NavigationStack {
             MonthCalendarView(events: savedEvents, children: settings.childNames,
                               onAddEvent: { date in
@@ -450,114 +425,230 @@ struct ContentView: View {
                               onDelete: { event in
                                   savedEvents.removeAll { $0.id == event.id }
                                   EventStore.save(savedEvents)
-                              })
-                .navigationTitle("달력")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            showSettings = true
-                        } label: {
-                            Image(systemName: "gearshape")
-                        }
-                        .accessibilityLabel(Text("설정"))
+                              }) {
+                // 방금 일정을 저장한 자리. 쌓인 일정이 숫자로 보일 때만, 드물게 응원을 부탁한다.
+                // 응원 부탁은 이미 Pro 를 가진 사람에게만.
+                if savedBanner, purchases.tier == .pro {
+                    LeeoTipAskSlot<CalendarSnapSpec>(tipJar: CalendarSnapSpec.tipJar,
+                                                     reached: CalendarSnapTipMoments.reached(events: savedEvents.count))
+                }
+            }
+            .navigationTitle("아이일정")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel(Text("설정"))
+                }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if showsScanBar { scanBar }
+            }
+        }
+    }
+
+    /// 펼친 화면의 왼쪽 판(읽어 온 일정이 없을 때): 안내와 찍기 단추.
+    private var scanPane: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "calendar.badge.plus")
+                .font(.largeTitle)
+                .foregroundStyle(Palette.navy)
+                .accessibilityHidden(true)
+            Text("어린이집 알림장을 찍거나 문자를 붙여넣어 보세요")
+                .font(.title3.bold())
+                .foregroundStyle(Palette.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text("한 달 일정을 자동으로 추출해\n캘린더에 한 번에 추가하고 알림을 보내드려요.")
+                .font(.subheadline)
+                .foregroundStyle(Palette.inkSub)
+        }
+        .multilineTextAlignment(.center)
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.paper)
+        .safeAreaInset(edge: .bottom, spacing: 0) { scanBar }
+    }
+
+    /// 아래 고정: 큰 "알림장 찍기" 하나, 그 밑에 앨범 · 문자 붙여넣기.
+    private var scanBar: some View {
+        VStack(spacing: 8) {
+            if savedBanner {
+                VStack(spacing: 2) {
+                    Label(String(localized: "저장 완료! 달력·위젯에서 확인하세요"), systemImage: "checkmark.circle.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Palette.ink)
+                    if let resultMessage {
+                        Text(resultMessage)
+                            .font(.footnote)
+                            .foregroundStyle(Palette.inkSub)
                     }
                 }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .accessibilityElement(children: .combine)
+            }
+            Button {
+                showCamera = true
+                // Siri 가 "알림장 찍기" 를 이 앱의 일로 배우게
+                IntentDonationManager.shared.donate(intent: ScanNoticeIntent())
+            } label: {
+                Label("알림장 찍기", systemImage: "camera.fill")
+            }
+            .buttonStyle(PrimaryButtonStyle())
+
+            HStack(spacing: 8) {
+                // 통신문·달력 여러 장을 한 번에 선택 가능
+                PhotosPicker(selection: $pickedItems, maxSelectionCount: 10, matching: .images) {
+                    Label("앨범에서", systemImage: "photo.on.rectangle")
+                }
+                // 문자·카카오톡 메시지 붙여넣기
+                Button {
+                    showPasteText = true
+                } label: {
+                    Label("문자 붙여넣기", systemImage: "doc.on.clipboard")
+                }
+            }
+            .buttonStyle(QuietButtonStyle())
         }
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+        // 늘 떠 있는 띠라 아주 큰 글씨에서 화면을 다 덮지 않게 여기까지만 키운다 (그 위는 길게 눌러 크게 보기)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .background(Palette.paper)
+        .overlay(alignment: .top) {
+            Rectangle().fill(Palette.chip).frame(height: 1)
+        }
+    }
+
+    // MARK: - 읽어 온 일정 확인
+
+    /// 읽어 온 일정이 걸친 달들 (달이 바뀌면 머리글을 단다)
+    private var reviewMonths: [Date] {
+        var seen = Set<Date>()
+        return scanned.sorted { $0.date < $1.date }.compactMap { event in
+            let month = monthStart(event.date)
+            return seen.insert(month).inserted ? month : nil
+        }
+    }
+
+    private func monthStart(_ date: Date) -> Date {
+        let calendar = Calendar.app
+        return calendar.date(from: calendar.dateComponents([.year, .month], from: date)) ?? date
+    }
+
+    private var reviewScreen: some View {
+        NavigationStack {
+            List {
+                Text("틀린 곳만 눌러서 고치세요. 필요 없는 일정은 밀어서 지웁니다.")
+                    .font(.subheadline)
+                    .foregroundStyle(Palette.inkSub)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
+
+                childPickerSection
+
+                ForEach(reviewMonths, id: \.self) { month in
+                    Section {
+                        ForEach($scanned) { $event in
+                            if monthStart(event.date) == month {
+                                ScanReviewRow(event: $event, children: registeredChildren,
+                                              isExpanded: expandedEventID == event.id) {
+                                    withAnimation(reduceMotion ? nil : .snappy(duration: 0.2)) {
+                                        expandedEventID = expandedEventID == event.id ? nil : event.id
+                                    }
+                                }
+                                .listRowBackground(Palette.card)
+                                .swipeActions(edge: .trailing) {
+                                    Button(role: .destructive) {
+                                        removeScanned(event.id)
+                                    } label: {
+                                        Label("삭제", systemImage: "trash")
+                                    }
+                                }
+                            }
+                        }
+                    } header: {
+                        Text(month, format: .dateTime.year().month(.wide).inApp)
+                            .font(.subheadline.weight(.heavy))
+                            .foregroundStyle(Palette.navy)
+                            .textCase(nil)
+                    }
+                }
+
+                photoStrip
+                reminderSummarySection
+            }
+            .listStyle(.insetGrouped)
+            .listSectionSpacing(.compact)
+            .scrollContentBackground(.hidden)
+            .background(Palette.paper)
+            .navigationTitle(Text("읽어 온 일정 \(scanned.count)개"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showDiscardScan = true
+                    } label: {
+                        Label("닫기", systemImage: "xmark")
+                    }
+                }
+            }
+            // 닫으면 읽어 온 것이 사라지니 한 번 묻는다 (예전의 휴지통)
+            .confirmationDialog("스캔 결과 지우기", isPresented: $showDiscardScan) {
+                Button("스캔 결과 지우기", role: .destructive) { discardScan() }
+                Button("취소", role: .cancel) {}
+            }
+            // 저장을 놓치지 않도록 화면 하단에 항상 보이는 저장 바
+            .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
+        }
+        .background(Palette.paper)
+    }
+
+    private func removeScanned(_ id: ScannedEvent.ID) {
+        scanned.removeAll { $0.id == id }
+        scannedAll.removeAll { $0.id == id }
+    }
+
+    private func discardScan() {
+        scannedAll = []
+        scanned = []
+        scannedImages = []
+        resultMessage = nil
+        savedBanner = false
     }
 
     // MARK: - Sections
 
+    /// 이번에 올린 사진들. 누르면 크게 본다 (스와이프 + 핀치 줌).
     @ViewBuilder
-    private var imageSection: some View {
-        if scannedImages.isEmpty {
-            // 문자 붙여넣기로 추출된 일정만 있을 땐 안내 카드를 숨김
-            if scanned.isEmpty {
-                Section {
-                    // ContentUnavailableView 는 목록 칸 안에서 제목을 한 줄로 줄여 잘라 낸다 —
-                    // 같은 모양을 직접 세워 제목이 줄을 넘겨 끝까지 보이게 한다.
-                    VStack(spacing: 12) {
-                        Image(systemName: "calendar.badge.plus")
-                            .font(.largeTitle)
-                            .foregroundStyle(.secondary)
-                            .accessibilityHidden(true)
-                        Text("어린이집 알림장을 찍거나 문자를 붙여넣어 보세요")
-                            .font(.title3.bold())
-                            .accessibilityAddTraits(.isHeader)
-                        Text("한 달 일정을 자동으로 추출해\n캘린더에 한 번에 추가하고 알림을 보내드려요.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 24)
-                    .accessibilityElement(children: .combine)
-                }
-            }
-        } else {
+    private var photoStrip: some View {
+        if !scannedImages.isEmpty {
             Section {
-                // 올린 사진들을 좌우 스와이프로 넘겨보고, 탭하면 크게 보기
-                TabView(selection: $photoViewerIndex) {
-                    ForEach(scannedImages.indices, id: \.self) { i in
-                        Image(uiImage: scannedImages[i])
-                            .resizable()
-                            .scaledToFit()
-                            .frame(maxWidth: .infinity)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                            .padding(.bottom, scannedImages.count > 1 ? 24 : 0)
-                            .contentShape(Rectangle())
-                            .onTapGesture { showPhotoViewer = true }
-                            // VoiceOver·음성 명령에서도 사진을 열 수 있게 버튼으로 알린다
-                            .accessibilityElement()
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(scannedImages.indices, id: \.self) { i in
+                            Button {
+                                photoViewerIndex = i
+                                showPhotoViewer = true
+                            } label: {
+                                Image(uiImage: scannedImages[i])
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 64, height: 64)
+                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
                             .accessibilityLabel(Text("사진 크게 보기"))
-                            .accessibilityAddTraits(.isButton)
-                            .accessibilityAction { showPhotoViewer = true }
-                            .tag(i)
+                        }
                     }
                 }
-                .tabViewStyle(.page(indexDisplayMode: scannedImages.count > 1 ? .always : .never))
-                .indexViewStyle(.page(backgroundDisplayMode: .always))
-                .frame(height: 250)
-                .listRowInsets(EdgeInsets())
-            } footer: {
-                Text(scannedImages.count > 1
-                     ? String(localized: "사진 \(scannedImages.count)장 — 좌우로 넘겨보고, 탭하면 크게 볼 수 있어요.", locale: AppLocale.locale)
-                     : String(localized: "사진을 탭하면 크게 볼 수 있어요."))
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var eventsSection: some View {
-        if !scanned.isEmpty {
-            Section {
-                ForEach($scanned) { $event in
-                    EventRow(event: $event, children: registeredChildren)
-                }
-                .onDelete { offsets in
-                    let ids = offsets.map { scanned[$0].id }
-                    scanned.remove(atOffsets: offsets)
-                    scannedAll.removeAll { ids.contains($0.id) }
-                }
-            } header: {
-                Text("이번 사진에서 추출된 일정 \(scanned.count)개")
-            } footer: {
-                Text("제목·시간·준비물을 확인하고, 동그라미를 눌러 아이를 바꾸거나 필요 없는 일정은 밀어서 삭제하세요. 저장하면 달력으로 이동합니다.")
-            }
-
-            reminderSummarySection
-        }
-        addEventSection
-    }
-
-    private var addEventSection: some View {
-        Section {
-            Button {
-                addEventDate = Date()
-                showAddEvent = true
-            } label: {
-                Label("일정 직접 추가", systemImage: "plus.circle.fill")
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
             }
         }
     }
@@ -566,13 +657,13 @@ struct ContentView: View {
     private var childPickerSection: some View {
         let names = registeredChildren
         if names.count >= 2 {
-            Section("누구의 일정인가요?") {
+            Section {
                 HStack(spacing: 18) {
                     ForEach(names, id: \.self) { name in
                         ChildAvatarButton(name: name, label: name,
                                           children: names,
                                           isSelected: selectedChild == name,
-                                          size: 48) {
+                                          size: 40) {
                             withAnimation { selectedChild = name }
                         }
                     }
@@ -582,7 +673,13 @@ struct ContentView: View {
                 .onAppear {
                     if selectedChild.isEmpty { selectedChild = names[0] }
                 }
+            } header: {
+                Text("누구의 일정인가요?")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Palette.inkSub)
+                    .textCase(nil)
             }
+            .listRowBackground(Palette.card)
         }
     }
 
@@ -600,27 +697,35 @@ struct ContentView: View {
                         if !registeredChildren.isEmpty {
                             Text(registeredChildren.joined(separator: " · "))
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(Palette.ink)
                         }
                         Text(reminderSummaryText)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .font(.footnote)
+                            .foregroundStyle(Palette.inkSub)
                             .multilineTextAlignment(.leading)
                     }
                     Spacer()
                     Image(systemName: "chevron.forward")
                         .font(.caption)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Palette.inkSub)
                         .accessibilityHidden(true)
                 }
             }
-            .tint(.primary)
+            .buttonStyle(.plain)
         }
+        .listRowBackground(Palette.card)
     }
 
-    /// 하단 고정 저장 바 — 스캔 결과를 저장해야 알림·달력에 반영된다는 것을 놓치지 않게.
+    /// 하단 고정 저장 바 — 읽어 온 일정을 저장해야 알림·달력에 반영된다는 것을 놓치지 않게.
     private var saveBar: some View {
         VStack(spacing: 6) {
+            // 아이 추정 안내 등 ("…의 문서로 인식했어요")
+            if let resultMessage {
+                Text(resultMessage)
+                    .font(.footnote)
+                    .foregroundStyle(Palette.inkSub)
+                    .multilineTextAlignment(.center)
+            }
             Button {
                 if registeredChildren.isEmpty {
                     showAskChild = true   // 아이부터 물어보고 저장
@@ -628,31 +733,20 @@ struct ContentView: View {
                     Task { await addAllEvents() }
                 }
             } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: savedBanner ? "checkmark.circle.fill" : "calendar.badge.plus")
-                    Text(savedBanner ? String(localized: "저장 완료! 달력·위젯에서 확인하세요")
-                         : String(localized: "일정 \(scanned.count)개 저장 + 알림 받기", locale: AppLocale.locale))
-                        .fontWeight(.semibold)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                Label(String(localized: "일정 \(scanned.count)개 저장 + 알림 받기", locale: AppLocale.locale),
+                      systemImage: "calendar.badge.plus")
             }
-            .buttonStyle(.borderedProminent)
-            .tint(savedBanner ? .green : .accentColor)
-
-            if let resultMessage {
-                Text(resultMessage)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+            .buttonStyle(PrimaryButtonStyle())
+            .disabled(scanned.isEmpty)
         }
-        .padding(.horizontal)
+        .padding(.horizontal, 16)
         .padding(.top, 10)
-        .padding(.bottom, 6)
-        .background(.ultraThinMaterial)
-        // 저장 결과는 아래 작은 글로만 나오니 VoiceOver 에는 말로 알린다
-        .onChange(of: resultMessage) { _, message in
-            if let message, !message.isEmpty { AccessibilityNotification.Announcement(message).post() }
+        .padding(.bottom, 8)
+        // 늘 떠 있는 띠라 아주 큰 글씨에서 화면을 다 덮지 않게 여기까지만 키운다 (그 위는 길게 눌러 크게 보기)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .background(Palette.paper)
+        .overlay(alignment: .top) {
+            Rectangle().fill(Palette.chip).frame(height: 1)
         }
     }
 
@@ -661,52 +755,6 @@ struct ContentView: View {
         let times = selected.isEmpty ? String(localized: "알림 없음") : selected.map(\.title).joined(separator: AppLocale.isArabic ? "، " : ", ")
         let cal = settings.mirrorToCalendar ? String(localized: " · 캘린더에도 추가") : ""
         return times + cal
-    }
-
-    @ToolbarContentBuilder
-    private var toolbarContent: some ToolbarContent {
-        ToolbarItemGroup(placement: .topBarLeading) {
-            Button {
-                showSettings = true
-            } label: {
-                Image(systemName: "gearshape")
-            }
-            .accessibilityLabel(Text("설정"))
-            if !scanned.isEmpty {
-                Button(role: .destructive) {
-                    scannedAll = []
-                    scanned = []
-                    scannedImages = []
-                    resultMessage = nil
-                    savedBanner = false
-                } label: {
-                    Image(systemName: "trash")
-                }
-                .accessibilityLabel(Text("스캔 결과 지우기"))
-            }
-        }
-        ToolbarItemGroup(placement: .topBarTrailing) {
-            // 문자·카카오톡 메시지 붙여넣기
-            Button {
-                showPasteText = true
-            } label: {
-                Image(systemName: "doc.on.clipboard")
-            }
-            .accessibilityLabel(Text("문자로 일정 추가"))
-            Button {
-                showCamera = true
-                // Siri 가 "알림장 찍기" 를 이 앱의 일로 배우게
-                IntentDonationManager.shared.donate(intent: ScanNoticeIntent())
-            } label: {
-                Image(systemName: "camera")
-            }
-            .accessibilityLabel(Text("사진 찍기"))
-            // 통신문·달력 여러 장을 한 번에 선택 가능
-            PhotosPicker(selection: $pickedItems, maxSelectionCount: 10, matching: .images) {
-                Image(systemName: "photo.on.rectangle")
-            }
-            .accessibilityLabel(Text("사진 선택"))
-        }
     }
 
     private var processingOverlay: some View {
@@ -740,8 +788,12 @@ struct ContentView: View {
             if parsed.isEmpty {
                 parsed = EventParser.parse(recognized: recognized)
             }
-            return ingest(parsed)
+            let added = ingest(parsed)
+            // 아무것도 못 읽은 사진은 남기지 않는다 (확인 화면이 뜨지 않으니 볼 곳이 없다)
+            if scannedAll.isEmpty { scannedImages = [] }
+            return added
         } catch {
+            if scannedAll.isEmpty { scannedImages = [] }
             errorMessage = error.localizedDescription
             return 0
         }
@@ -783,7 +835,7 @@ struct ContentView: View {
         // (이미 저장돼 있거나 이번 스캔에 있는 일정은 중복 제외)
         let assignChild = selectedChild.isEmpty ? (registeredChildren.first ?? "") : selectedChild
         let stamped = parsed.map { event -> ScannedEvent in
-            var e = event
+            var e = event.movingSuppliesOutOfTitle()
             if e.childName.isEmpty { e.childName = assignChild }
             return e
         }
@@ -819,7 +871,7 @@ struct ContentView: View {
             LeeoAnalyticsCenter.track(.custom(name: "scan_events_saved", parameters: [:]))
         }
 
-        // 스캔 작업 공간 비우기 — 저장된 일정은 달력 탭에서
+        // 스캔 작업 공간 비우기 — 확인 화면이 닫히고 첫 화면 달력으로 돌아간다
         scannedAll = []
         scanned = []
         scannedImages = []
@@ -920,18 +972,19 @@ struct ContentView: View {
     private func applyScreenshotDemo() {
         guard ScreenshotDemo.isOn else { return }
         switch ScreenshotDemo.screen {
-        case "scan", "events":
-            selectedTab = 0
+        case "scan", "events", "review", "reviewOpen":
             suppressRestamp = true
             selectedChild = registeredChildren.first ?? ""
             if let image = ScreenshotDemo.noticeImage() { scannedImages = [image] }
             scannedAll = ScreenshotDemo.scannedEvents()
             scanned = scannedAll
+            if ScreenshotDemo.screen == "reviewOpen" { expandedEventID = scanned.first?.id }
         case "settings":
-            selectedTab = 1
             showSettings = true
+        case "paywall":
+            paywall = PaywallRequest()
         default:
-            selectedTab = 1
+            break
         }
     }
     #endif
@@ -946,66 +999,6 @@ struct ContentView: View {
         scanned = className.isEmpty
             ? scannedAll
             : EventParser.filterForClass(scannedAll, className: className)
-    }
-}
-
-// MARK: - 일정 행
-
-private struct EventRow: View {
-    @Binding var event: ScannedEvent
-    let children: [String]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 10) {
-                // 아이 변경 메뉴 (아바타 탭)
-                if !children.isEmpty {
-                    Menu {
-                        Picker("아이", selection: $event.childName) {
-                            ForEach(children, id: \.self) { name in
-                                Text(name).tag(name)
-                            }
-                            Text("공통").tag("")
-                        }
-                    } label: {
-                        ChildAvatarView(name: event.childName.isEmpty ? nil : event.childName,
-                                        children: children, size: 30, isSelected: false)
-                    }
-                    .accessibilityLabel(Text("아이"))
-                    .accessibilityValue(event.childName.isEmpty ? Text("공통") : Text(verbatim: event.childName))
-                }
-                TextField("제목", text: $event.title)
-                    .font(.headline)
-            }
-
-            Toggle(isOn: $event.isAllDay) {
-                Text("종일")
-                    .font(.caption)
-            }
-            .toggleStyle(.button)
-            .buttonStyle(.bordered)
-            .controlSize(.mini)
-            .fixedSize()
-
-            DatePicker(
-                "일시",
-                selection: $event.date,
-                displayedComponents: event.isAllDay ? [.date] : [.date, .hourAndMinute])
-                .font(.caption)
-
-            TextField("준비물·메모 (예: 도시락 지참)", text: $event.notes, axis: .vertical)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1...3)
-
-            if !event.rawText.isEmpty {
-                Text(event.rawText)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-        }
-        .padding(.vertical, 2)
     }
 }
 
@@ -1031,7 +1024,7 @@ struct PasteTextView: View {
                 .overlay(alignment: .topLeading) {
                     if text.isEmpty {
                         Text("여기에 어린이집 문자·카카오톡 메시지를 붙여넣으세요.\n예) 내일은 비가 예정된 만큼 장화, 우의, 우산에 이름을 적어 보내주세요.")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Palette.inkSub)
                             .padding(.horizontal, 17)
                             .padding(.vertical, 10)
                             .allowsHitTesting(false)
@@ -1113,7 +1106,7 @@ struct CameraPicker: UIViewControllerRepresentable {
 #if DEBUG
 // MARK: - 스토어 스크린샷용 예시 화면 (DEBUG 빌드 전용 · 출시 빌드에는 들어가지 않는다)
 //
-// 실행 인자: -demoLang <언어> -demoScreen scan|events|calendar|settings
+// 실행 인자: -demoLang <언어> -demoScreen calendar|review|reviewOpen|empty|settings|paywall  (scan · events = review)
 // 가상의 두 아이 이름·반·일정을 그 언어로 채우고, 알림장 사진 대신 그 언어로 그린 안내문을 보여 준다.
 enum ScreenshotDemo {
     static var language: String? { UserDefaults.standard.string(forKey: "demoLang") }
@@ -1318,14 +1311,27 @@ enum ScreenshotDemo {
 
         let today = cal.component(.day, from: Date())
         let lastDay = cal.range(of: .day, in: .month, for: Date())!.count
+        // 처음 상태(일정 없음)
+        if screen == "empty" {
+            EventStore.save([])
+            return
+        }
         var events: [ScannedEvent] = [
             ScannedEvent(title: c.todayTitle, date: thisMonth(today), isAllDay: true, notes: c.todayNotes,
                          childName: c.children.0, rawText: c.todayTitle),
             ScannedEvent(title: c.recurringTitle, date: thisMonth(today, hour: 11), childName: c.children.1,
                          isRecurring: true, rawText: c.recurringTitle),
         ]
-        // 달 전체에 고르게 흩는다 (오늘 뺀 날)
-        let days = [1, 2, 7, 9, 14, 15, 16, 21, 22, 27, 29, 30].filter { $0 != today && $0 <= lastDay }
+        // 내일은 준비물이 있는 날 — 첫 화면 "내일 챙길 것" 쪽지에 선다
+        if let tomorrow = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: Date())) {
+            var packed = ScannedEvent(title: c.notice[2], date: tomorrow, isAllDay: true,
+                                      childName: c.children.1, rawText: c.notice[2]).movingSuppliesOutOfTitle()
+            packed.rawText = packed.title
+            events.append(packed)
+        }
+        let tomorrowDay = today + 1
+        // 달 전체에 고르게 흩는다 (오늘 · 내일 뺀 날)
+        let days = [1, 2, 7, 9, 14, 15, 16, 21, 22, 27, 29, 30].filter { $0 != today && $0 != tomorrowDay && $0 <= lastDay }
         for (i, day) in days.enumerated() {
             let child = i % 2 == 0 ? c.children.0 : c.children.1
             let title = c.others[i % c.others.count]
@@ -1335,13 +1341,14 @@ enum ScreenshotDemo {
         EventStore.save(events)
     }
 
-    /// 스캔 탭에 띄울 안내문 일정
+    /// 읽어 온 일정 확인에 띄울 안내문 일정
     static func scannedEvents() -> [ScannedEvent] {
         guard let c = content else { return [] }
         let specs: [(Int, Int?)] = [(5, nil), (12, 10), (18, nil), (26, 15)]
         return zip(c.notice, specs).map { title, spec in
             ScannedEvent(title: title, date: nextMonth(spec.0, hour: spec.1), isAllDay: spec.1 == nil,
                          childName: c.children.0, rawText: line(title, spec.0, spec.1))
+                .movingSuppliesOutOfTitle()
         }
     }
 

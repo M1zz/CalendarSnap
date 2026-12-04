@@ -43,14 +43,19 @@ struct PaywallView: View {
                     tierCard(.pro)
                     comparisonTable
                     if let message = purchases.failureMessage, !purchases.products.isEmpty {
-                        Label(message, systemImage: "exclamationmark.triangle")
-                            .font(.body)
-                            .foregroundStyle(.orange)
+                        // 경고는 빨간 아이콘 + 읽히는 글자색으로
+                        Label {
+                            Text(message).foregroundStyle(Palette.ink)
+                        } icon: {
+                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red)
+                        }
+                        .font(.body)
                     }
                     legal
                 }
                 .padding(20)
             }
+            .background(Palette.paper)
             .navigationTitle("요금제")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -94,7 +99,7 @@ struct PaywallView: View {
                 .accessibilityAddTraits(.isHeader)
             Text("아이가 늘어도, 가족이 함께 봐도. 연 구독이나 평생 중에 고르세요.")
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.inkSub)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -187,7 +192,7 @@ struct PaywallView: View {
                 Text(title).foregroundStyle(.primary)
                 Spacer()
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(selected ? Color.accentColor : .secondary)
+                    .foregroundStyle(selected ? Color.accentColor : Palette.inkSub)
                     .accessibilityHidden(true)
             }
             .frame(minHeight: 44)
@@ -223,6 +228,7 @@ struct PaywallView: View {
             .frame(maxWidth: .infinity, minHeight: 28)
         }
         .buttonStyle(.borderedProminent)
+        .tint(Palette.navyButton)   // 흰 글자가 얹히는 단추 바탕 (다크에서도 7:1)
         .controlSize(.large)
         .disabled(purchases.isWorking || product == nil)
     }
@@ -236,14 +242,14 @@ struct PaywallView: View {
                 ProgressView()
                 Text("값을 불러오는 중…")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.inkSub)
                 Spacer()
             }
         } else if purchases.products.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 Text("요금제를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 불러와 주세요.")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.inkSub)
                     .fixedSize(horizontal: false, vertical: true)
                 Button {
                     Task { await loadPlans() }
@@ -312,7 +318,7 @@ struct PaywallView: View {
                 Divider()
             }
         }
-        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     private func compareValue(_ tier: PlanTier, _ cell: Cell) -> some View {
@@ -325,17 +331,17 @@ struct PaywallView: View {
                 }
             }
             .font(.body)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Palette.inkSub)
             switch cell {
             case .yes:
                 Image(systemName: "checkmark")
                     .font(.body.weight(.semibold))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(Palette.navy)
                     .accessibilityLabel(Text("있음"))
             case .no:
                 Text(verbatim: "–")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.inkSub)
                     .accessibilityLabel(Text("없음"))
             case .text(let value):
                 Text(value)
@@ -354,7 +360,7 @@ struct PaywallView: View {
             if purchases.products.contains(where: { $0.subscription != nil }) {
                 Text("구독은 기간이 끝나기 24시간 전까지 해지하지 않으면 같은 요금으로 자동 갱신되며, Apple 계정으로 결제됩니다. 처음 연 구독을 시작하면 첫 해는 할인된 값일 수 있고, 그 뒤에는 정가로 갱신됩니다. 해지와 관리는 App Store 계정 설정에서 합니다. 평생은 구독이 아니라 한 번 결제입니다.")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.inkSub)
                     .fixedSize(horizontal: false, vertical: true)
             }
             HStack(spacing: 16) {
@@ -382,7 +388,7 @@ struct PaywallView: View {
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background {
-                shape.fill(Color(.secondarySystemBackground))
+                shape.fill(Palette.card)
                 shape.strokeBorder(highlighted ? Color.accentColor : Color.clear, lineWidth: 2)
             }
     }
@@ -408,12 +414,12 @@ struct PaywallView: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(highlighted ? Color.accentColor : .secondary)
+                .foregroundStyle(highlighted ? Color.accentColor : Palette.inkSub)
                 .frame(width: 24)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.body.weight(.semibold))
-                Text(note).font(.body).foregroundStyle(.secondary)
+                Text(note).font(.body).foregroundStyle(Palette.inkSub)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
@@ -470,7 +476,7 @@ struct PlanLockBadge: View {
     var body: some View {
         Image(systemName: "lock.fill")
             .font(.body)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Palette.inkSub)
             .accessibilityLabel(Text("잠김, \(feature.tier.title) 필요"))
     }
 }

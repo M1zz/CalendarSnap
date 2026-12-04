@@ -27,6 +27,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Group {
                 planSection
 
                 Section {
@@ -96,6 +97,7 @@ struct SettingsView: View {
                                 Image(systemName: option.systemImage)
                             }
                         }
+                        .tint(Palette.navyButton)
 
                     }
                 } header: {
@@ -108,6 +110,7 @@ struct SettingsView: View {
                     Toggle(isOn: $settings.mirrorToCalendar) {
                         Label("애플 캘린더에도 추가", systemImage: "calendar")
                     }
+                    .tint(Palette.navyButton)
                 } footer: {
                     Text("켜면 \(calendarNamesDescription) 달력에 일정이 등록돼요. iOS 캘린더 앱에서 해당 달력을 ‘공유’하면 배우자·가족과 자동으로 동기화됩니다.")
                 }
@@ -125,12 +128,17 @@ struct SettingsView: View {
                 } header: {
                     Text("지원")
                 }
+                }
+                .listRowBackground(Palette.card)
             }
+            .scrollContentBackground(.hidden)
+            .background(Palette.paper)
             .navigationTitle("알림 설정")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button { dismiss() } label: { Label("완료", systemImage: "checkmark") }
+                        .tint(Palette.navyButton)   // 꽉 찬 단추의 흰 체크가 다크에서도 읽히게
                 }
             }
             // 반 입력 팝업
@@ -257,13 +265,13 @@ struct SettingsView: View {
                 HStack(spacing: 4) {
                     Text(className.hasSuffix("반") ? className : String(localized: "\(className)반"))
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Palette.ink)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
-                        .background(.tint, in: Capsule())
+                        .background(Palette.chip, in: Capsule())
                     Image(systemName: "pencil")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Palette.inkSub)
                         .accessibilityHidden(true)
                 }
                 .accessibilityHint(Text("반 입력"))

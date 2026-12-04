@@ -193,7 +193,7 @@ enum CalendarGridParser {
                 guard let date = calendar.date(from: comp),
                       calendar.component(.weekday, from: date) - 1 == weekdayIndex else { continue }
                 events.append(ScannedEvent(title: title, date: date, isAllDay: false,
-                                           notes: "매주 \(weekdayStr)요일 특별활동",
+                                           notes: ScannedEvent.recurringMemo(weekday: weekdayStr),
                                            isRecurring: true,
                                            rawText: line.text))
             }

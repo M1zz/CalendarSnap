@@ -7,6 +7,7 @@ struct ChildAvatarView: View {
     let children: [String]
     var size: CGFloat = 44
     var isSelected = false
+    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         avatar
@@ -17,7 +18,12 @@ struct ChildAvatarView: View {
                     .inset(by: -3)
                     .stroke(isSelected ? Color.accentColor : .clear, lineWidth: 2.5)
             }
-            .opacity(isSelected ? 1 : 0.7)
+            // 밝은 아이 색은 흰 바탕과 대비가 낮다 — 대비 증가에서는 테두리를 둘러 동그라미가 또렷이 보이게 한다
+            .overlay {
+                if contrast == .increased {
+                    Circle().strokeBorder(Palette.ink, lineWidth: 1)
+                }
+            }
             .animation(.easeOut(duration: 0.15), value: isSelected)
             // 이름은 곁에 쓰인 글이나 부르는 쪽 라벨이 말한다 — 첫 글자·사람 모양은 읽지 않는다
             .accessibilityHidden(true)
@@ -31,19 +37,20 @@ struct ChildAvatarView: View {
                 .scaledToFill()
         } else if let name, let initial = name.first {
             Circle()
-                .fill(ScannedEvent.color(for: name, children: children).gradient)
+                .fill(children.contains(name) ? ScannedEvent.color(for: name, children: children) : Palette.chip)
                 .overlay {
+                    // 아이 색 위 글자는 늘 짙은 색 (모든 아이 색과 7:1 이상)
                     Text(String(initial))
                         .font(.system(size: size * 0.42, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(children.contains(name) ? Palette.kidInk : Palette.ink)
                 }
         } else {
             Circle()
-                .fill(Color(.systemGray3).gradient)
+                .fill(Palette.chip)
                 .overlay {
                     Image(systemName: "person.2.fill")
                         .font(.system(size: size * 0.36))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Palette.inkSub)
                 }
         }
     }
@@ -64,7 +71,7 @@ struct ChildAvatarButton: View {
                 ChildAvatarView(name: name, children: children, size: size, isSelected: isSelected)
                 Text(label)
                     .font(.caption2.weight(isSelected ? .semibold : .regular))
-                    .foregroundStyle(isSelected ? .primary : .secondary)
+                    .foregroundStyle(isSelected ? Palette.ink : Palette.inkSub)
             }
         }
         .buttonStyle(.plain)

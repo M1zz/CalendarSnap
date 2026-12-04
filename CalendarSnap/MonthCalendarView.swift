@@ -2,91 +2,55 @@ import SwiftUI
 
 /// 추출·저장된 일정을 월간 달력 그리드로 보여주는 화면.
 /// 일정이 있는 날에는 점이 표시되고, 날짜를 누르면 아래에 그날 일정이 나옵니다.
-struct MonthCalendarView: View {
+struct MonthCalendarView<Header: View>: View {
     let events: [ScannedEvent]
     let children: [String]
-    /// 선택한 날짜에 일정 직접 추가 (달력 탭 → "이 날 일정 추가")
+    /// 선택한 날짜에 일정 직접 추가 (목록 머리의 ＋)
     var onAddEvent: ((Date) -> Void)?
     /// 저장된 일정 삭제 (행을 밀어서)
     var onDelete: ((ScannedEvent) -> Void)?
+    /// 목록 맨 위에 얹는 줄 (저장 뒤 응원 부탁 등). 없으면 `EmptyView`.
+    @ViewBuilder var header: () -> Header
 
     @State private var displayedMonth = Date()
     @State private var selectedDay: Date? = Calendar.app.startOfDay(for: Date())
     @State private var childFilter: String?          // nil = 통합(전체)
-    @State private var typeFilter: TypeFilter = .all
+    @State private var typeFilter: MonthCalendarTypeFilter = .all
     /// true면 선택한 주만 보이는 접힌 상태.
-    /// 달력 탭의 본래 목적이 "오늘 무슨 일정이 있는지" 보는 것이라,
-    /// 기본은 주간으로 접어 오늘 일정에 화면을 내준다. (핸들·스와이프로 월간 펼침)
+    /// 첫 화면의 본래 목적이 "오늘 · 내일 무엇을 챙기는지" 보는 것이라,
+    /// 기본은 주간으로 접어 일정에 화면을 내준다. (핸들로 월간 펼침)
     @State private var isWeekMode = true
-    @State private var lastListOffset: CGFloat = 0
     private let router = ScanRouter.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorSchemeContrast) private var contrast
 
     private var calendar: Calendar { .app }
-
-    enum TypeFilter: String, CaseIterable, Identifiable {
-        case all = "전체"
-        case oneTime = "1회성"
-        case recurring = "반복"
-        var id: String { rawValue }
-
-        var title: LocalizedStringKey {
-            switch self {
-            case .all: return "전체"
-            case .oneTime: return "1회성"
-            case .recurring: return "반복"
-            }
-        }
-
-        var icon: String {
-            switch self {
-            case .all: return "list.bullet"
-            case .oneTime: return "1.circle"
-            case .recurring: return "repeat"
-            }
-        }
-    }
+    private typealias TypeFilter = MonthCalendarTypeFilter
 
     var body: some View {
-        VStack(spacing: 0) {
-            monthHeader
-                .padding(.horizontal)
-                .padding(.vertical, 8)
-            if registeredChildren.count >= 2 {
-                childAvatarBar
-                    .padding(.horizontal)
-                    .padding(.bottom, 10)
-            }
+        List {
             Group {
-                weekdayHeader
-                Group {
-                    if isWeekMode {
-                        weekGrid
-                    } else {
-                        monthGrid
-                    }
+                header()
+                if registeredChildren.count >= 2, !events.isEmpty {
+                    childFilterBar
                 }
-                .padding(.horizontal, 8)
+                if let packing {
+                    packingCard(day: packing.day, events: packing.events)
+                }
             }
-            // 일곱 칸 격자는 폭이 정해져 있어 더 키우면 날짜가 잘린다 — 큰 글씨에서도 여기까지만.
-            // (날짜·일정 수는 VoiceOver 와 아래 목록이 큰 글씨로 다시 알려 준다)
-            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-            // 달력 영역을 위로 쓸면 주간으로 접고, 아래로 쓸면 월간으로 펼침
-            .gesture(
-                DragGesture(minimumDistance: 15)
-                    .onEnded { value in
-                        if value.translation.height < -20 {
-                            setWeekMode(true)
-                        } else if value.translation.height > 20 {
-                            setWeekMode(false)
-                        }
-                    }
-            )
-            collapseHandle
-            Divider()
-            eventList
+            .cardRow()
+
+            if events.isEmpty {
+                intro.cardRow()
+            } else {
+                calendarCard.cardRow()
+                daySection
+            }
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .background(Palette.paper)
         .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: isWeekMode)
         // Siri · Spotlight 에서 연 일정: 그 날로 가서 거르개 없이 보여 준다
         .onChange(of: router.eventDay, initial: true) { _, day in
@@ -117,24 +81,148 @@ struct MonthCalendarView: View {
         }
     }
 
-    // MARK: - 아이 프로필 필터
+    // MARK: - 처음 (일정이 하나도 없을 때)
 
-    private var childAvatarBar: some View {
-        HStack(spacing: 18) {
-            ChildAvatarButton(name: nil, label: String(localized: "전체"),
-                              children: registeredChildren,
-                              isSelected: childFilter == nil) {
-                withAnimation { childFilter = nil }
+    private var intro: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "calendar.badge.plus")
+                .font(.largeTitle)
+                .foregroundStyle(Palette.navy)
+                .accessibilityHidden(true)
+            Text("어린이집 알림장을 찍거나 문자를 붙여넣어 보세요")
+                .font(.title3.bold())
+                .foregroundStyle(Palette.ink)
+                .accessibilityAddTraits(.isHeader)
+            Text("한 달 일정을 자동으로 추출해\n캘린더에 한 번에 추가하고 알림을 보내드려요.")
+                .font(.subheadline)
+                .foregroundStyle(Palette.inkSub)
+            if let onAddEvent {
+                Button {
+                    onAddEvent(Date())
+                } label: {
+                    Label("일정 직접 추가", systemImage: "plus.circle.fill")
+                        .font(.body.weight(.semibold))
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.borderless)
             }
-            ForEach(registeredChildren, id: \.self) { name in
-                ChildAvatarButton(name: name, label: name,
-                                  children: registeredChildren,
-                                  isSelected: childFilter == name) {
-                    withAnimation { childFilter = name }
+        }
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 28)
+        .padding(.horizontal, 16)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    // MARK: - 챙길 것 (노란 쪽지)
+
+    /// 내일 준비물이 있으면 내일, 없으면 오늘부터 가장 가까운 날의 준비물.
+    private var packing: (day: Date, events: [ScannedEvent])? {
+        let today = calendar.startOfDay(for: Date())
+        let byDay = Dictionary(grouping: filteredEvents.filter { !$0.supplies.isEmpty && $0.isUpcoming }) {
+            calendar.startOfDay(for: $0.date)
+        }
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: today)
+        let day = tomorrow.flatMap { byDay[$0] == nil ? nil : $0 } ?? byDay.keys.filter { $0 >= today }.min()
+        guard let day, let list = byDay[day] else { return nil }
+        return (day, list.sorted { $0.date < $1.date })
+    }
+
+    private func packingCard(day: Date, events: [ScannedEvent]) -> some View {
+        let title: String = if calendar.isDateInTomorrow(day) {
+            String(localized: "내일 챙길 것")
+        } else if calendar.isDateInToday(day) {
+            String(localized: "오늘 챙길 것")
+        } else {
+            String(localized: "챙길 것")
+        }
+        // 누르면 달력이 그 날로 간다
+        return Button {
+            displayedMonth = day
+            selectedDay = day
+        } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(title)
+                    .font(.subheadline.weight(.heavy))
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(events) { event in
+                    HStack(alignment: .top, spacing: 10) {
+                        if !registeredChildren.isEmpty {
+                            ChildAvatarView(name: event.childName.isEmpty ? nil : event.childName,
+                                            children: registeredChildren, size: 30)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(event.supplies)
+                                .font(.title3.bold())
+                            Text(packingLine(event, day: day))
+                                .font(.subheadline)
+                        }
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
-            Spacer()
+            .foregroundStyle(Palette.noteInk)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+            .background(Palette.note, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// "지호 · 숲 체험 · 종일" — 내일 · 오늘이 아니면 날짜를 앞에 붙인다.
+    private func packingLine(_ event: ScannedEvent, day: Date) -> String {
+        var parts: [String] = []
+        if !(calendar.isDateInTomorrow(day) || calendar.isDateInToday(day)) {
+            parts.append(day.formatted(.dateTime.month().day().weekday().inApp))
+        }
+        if !event.childName.isEmpty { parts.append(event.childName) }
+        parts.append(event.title)
+        parts.append(timeText(event))
+        return parts.joined(separator: " · ")
+    }
+
+    private func timeText(_ event: ScannedEvent) -> String {
+        event.isAllDay ? String(localized: "종일") : event.date.formatted(.dateTime.hour().minute().inApp)
+    }
+
+    // MARK: - 아이 프로필 필터
+
+    /// 전체 · 아이별 고르기. 작은 동그라미와 이름을 한 줄로 (넘치면 옆으로 민다).
+    private var childFilterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 4) {
+                childFilterChip(name: nil, label: String(localized: "전체"))
+                ForEach(registeredChildren, id: \.self) { name in
+                    childFilterChip(name: name, label: name)
+                }
+            }
+        }
+    }
+
+    private func childFilterChip(name: String?, label: String) -> some View {
+        let isSelected = childFilter == name
+        return Button {
+            withAnimation(reduceMotion ? nil : .default) { childFilter = name }
+        } label: {
+            HStack(spacing: 6) {
+                ChildAvatarView(name: name, children: registeredChildren, size: 22)
+                Text(label)
+                    .font(.subheadline.weight(isSelected ? .semibold : .regular))
+                    .foregroundStyle(isSelected ? Palette.ink : Palette.inkSub)
+            }
+            .padding(.leading, 6)
+            .padding(.trailing, 12)
+            .padding(.vertical, 5)
+            .background(isSelected ? Palette.chip : .clear, in: Capsule())
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private var registeredChildren: [String] {
@@ -185,23 +273,52 @@ struct MonthCalendarView: View {
 
     // MARK: - 헤더
 
+    /// 달력 띠: 달 이름 · 오늘 · 앞뒤 이동, 요일, 주(펼치면 월) 격자, 펼침 손잡이.
+    private var calendarCard: some View {
+        VStack(spacing: 0) {
+            monthHeader
+            Group {
+                weekdayHeader
+                if isWeekMode {
+                    weekGrid
+                } else {
+                    monthGrid
+                }
+            }
+            // 일곱 칸 격자는 폭이 정해져 있어 더 키우면 날짜가 잘린다 — 큰 글씨에서도 여기까지만.
+            // (날짜·일정 수는 VoiceOver 와 아래 목록이 큰 글씨로 다시 알려 준다)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            collapseHandle
+        }
+        .padding(.horizontal, 8)
+        .padding(.top, 4)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
     private var monthHeader: some View {
-        HStack {
-            Button { moveMonth(-1) } label: { Image(systemName: "chevron.backward") }
-                .accessibilityLabel(isWeekMode ? Text("이전 주") : Text("이전 달"))
-            Spacer()
+        HStack(spacing: 0) {
             Text(displayedMonth, format: .dateTime.year().month(.wide).inApp)
                 .font(.headline)
+                .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-            Spacer()
+                .padding(.leading, 8)
+            Spacer(minLength: 8)
             Button("오늘") {
                 displayedMonth = Date()
                 selectedDay = calendar.startOfDay(for: Date())
             }
-            .font(.subheadline)
-            Button { moveMonth(1) } label: { Image(systemName: "chevron.forward") }
-                .accessibilityLabel(isWeekMode ? Text("다음 주") : Text("다음 달"))
+            .font(.subheadline.weight(.semibold))
+            .frame(minWidth: 44, minHeight: 44)
+            Button { moveMonth(-1) } label: {
+                Image(systemName: "chevron.backward").frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .accessibilityLabel(isWeekMode ? Text("이전 주") : Text("이전 달"))
+            Button { moveMonth(1) } label: {
+                Image(systemName: "chevron.forward").frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .accessibilityLabel(isWeekMode ? Text("다음 주") : Text("다음 달"))
         }
+        .buttonStyle(.borderless)
     }
 
     private func moveMonth(_ delta: Int) {
@@ -224,7 +341,7 @@ struct MonthCalendarView: View {
                 let weekday = (calendar.firstWeekday - 1 + column) % 7 + 1
                 Text(calendar.veryShortStandaloneWeekdaySymbols[weekday - 1])
                     .font(.caption2.weight(.semibold))
-                    .foregroundStyle(restDayColor(weekday).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))
+                    .foregroundStyle(restDayColor(weekday) ?? Palette.inkSub)
                     .frame(maxWidth: .infinity)
             }
         }
@@ -232,12 +349,12 @@ struct MonthCalendarView: View {
         .accessibilityHidden(true)   // 요일은 날짜 칸마다 읽어 준다
     }
 
-    /// 쉬는 날 색: 일요일 빨강 · 토요일 파랑.
-    /// 아랍어(걸프)는 금 · 토가 주말이고 금요일이 일요일 자리라 금요일 빨강 · 토요일 파랑.
+    /// 쉬는 날 색: 일요일 빨강 · 토요일 남색.
+    /// 아랍어(걸프)는 금 · 토가 주말이고 금요일이 일요일 자리라 금요일 빨강 · 토요일 남색.
     private func restDayColor(_ weekday: Int) -> Color? {
         switch weekday {
-        case AppLocale.isArabic ? 6 : 1: return .red
-        case 7: return .blue
+        case AppLocale.isArabic ? 6 : 1: return Palette.sunday
+        case 7: return Palette.navy
         default: return nil
         }
     }
@@ -256,9 +373,8 @@ struct MonthCalendarView: View {
         } label: {
             Image(systemName: isWeekMode ? "chevron.compact.down" : "chevron.compact.up")
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 3)
+                .foregroundStyle(Palette.inkSub)
+                .frame(maxWidth: .infinity, minHeight: 28)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -288,7 +404,7 @@ struct MonthCalendarView: View {
                 if let date {
                     dayCell(date)
                 } else {
-                    Color.clear.frame(height: 44)
+                    Color.clear.frame(height: 46)
                 }
             }
         }
@@ -308,14 +424,13 @@ struct MonthCalendarView: View {
                 Text("\(day)")
                     .font(.callout.weight(isToday || isSelected ? .bold : .regular))
                     .minimumScaleFactor(0.7)
-                    .foregroundStyle(isSelected ? AnyShapeStyle(.white)
-                                     : restDayColor(weekday).map(AnyShapeStyle.init) ?? AnyShapeStyle(.primary))
+                    .foregroundStyle(isSelected ? .white : restDayColor(weekday) ?? Palette.ink)
                     .frame(width: 32, height: 32)
                     .background {
                         if isSelected {
-                            Circle().fill(.tint)
+                            Circle().fill(Palette.navyButton)
                         } else if isToday {
-                            Circle().stroke(.tint, lineWidth: 1.5)
+                            Circle().stroke(Palette.navy, lineWidth: 1.5)
                         }
                     }
                 HStack(spacing: 2) {
@@ -323,12 +438,18 @@ struct MonthCalendarView: View {
                     ForEach(dayEvents.prefix(3)) { event in
                         Circle()
                             .fill(event.color(children: registeredChildren))
-                            .frame(width: 5, height: 5)
+                            // 밝은 아이 색 점은 흰 바탕에서 옅다 — 대비 증가에서는 테두리를 두른다
+                            .overlay {
+                                if contrast == .increased {
+                                    Circle().strokeBorder(Palette.ink, lineWidth: 1)
+                                }
+                            }
+                            .frame(width: 6, height: 6)
                     }
                 }
-                .frame(height: 6)
+                .frame(height: 7)
             }
-            .frame(height: 44)
+            .frame(height: 46)
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
         }
@@ -342,136 +463,109 @@ struct MonthCalendarView: View {
 
     // MARK: - 선택한 날 일정
 
-    private var eventList: some View {
-        List {
-            // 스크롤 오프셋 마커: 목록을 위로 스크롤하면 달력을 주간으로 접음
-            Color.clear
-                .frame(height: 0)
-                .listRowSeparator(.hidden)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
-                .background(
-                    GeometryReader { geo in
-                        Color.clear.preference(key: ListScrollOffsetKey.self,
-                                               value: geo.frame(in: .global).minY)
-                    }
-                )
-
-            if let selectedDay {
-                Section {
-                    dayHeadline(selectedDay)
-                        .listRowSeparator(.hidden)
-                    if selectedDayEvents.isEmpty {
-                        emptyDayRow(selectedDay)
-                            .listRowSeparator(.hidden)
-                    } else {
-                        ForEach(selectedDayEvents) { event in
-                            eventRow(event)
-                                .swipeActions(edge: .trailing) {
-                                    if let onDelete {
-                                        Button(role: .destructive) {
-                                            onDelete(event)
-                                        } label: {
-                                            Label("삭제", systemImage: "trash")
-                                        }
-                                    }
-                                }
-                        }
-                    }
-                }
-
-                if onAddEvent != nil || !selectedDayEvents.isEmpty {
-                    Section {
-                        if let onAddEvent {
-                            Button {
-                                onAddEvent(selectedDay)
-                            } label: {
-                                Label("이 날 일정 추가", systemImage: "plus.circle.fill")
-                            }
-                        }
-                        // 선택한 날 일정을 카카오톡 등으로 텍스트 공유
-                        if !selectedDayEvents.isEmpty {
-                            ShareLink(item: EventSharing.daySummary(for: selectedDayEvents, on: selectedDay)) {
-                                Label("이 날 일정 공유하기", systemImage: "square.and.arrow.up")
-                            }
-                        }
-                    }
-                }
-
-                // 선택한 날에 일정이 없으면 다음 일정을 미리 보여줌
-                if selectedDayEvents.isEmpty, let next = nextEvent(after: selectedDay) {
-                    Section("다음 일정") {
-                        rowLayout {
-                            Text(next.date, format: .dateTime.month().day().weekday().inApp)
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.tint)
-                                .frame(width: typeSize.isAccessibilitySize ? nil : 64, alignment: .leading)
-                                .padding(.top, 1)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(next.title)
-                                    .font(.subheadline.weight(.medium))
-                                if !next.notes.isEmpty {
-                                    Text(next.notes)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                        .padding(.vertical, 2)
-                        .accessibilityElement(children: .combine)
-                    }
+    /// 고른 날의 머리글과 일정들. 일정이 없으면 다음 일정을 미리 보여 준다.
+    @ViewBuilder
+    private var daySection: some View {
+        if let selectedDay {
+            dayHeadline(selectedDay)
+                .plainRow(separator: false)
+            if selectedDayEvents.isEmpty {
+                emptyDayRow(selectedDay)
+                    .plainRow(separator: false)
+                if let next = nextEvent(after: selectedDay) {
+                    nextEventRow(next)
+                        .plainRow(separator: false)
                 }
             } else {
-                Text("날짜를 선택하면 일정이 표시됩니다")
-                    .foregroundStyle(.secondary)
+                ForEach(selectedDayEvents) { event in
+                    eventRow(event)
+                        .plainRow(separator: true)
+                        .swipeActions(edge: .trailing) {
+                            if let onDelete {
+                                Button(role: .destructive) {
+                                    onDelete(event)
+                                } label: {
+                                    Label("삭제", systemImage: "trash")
+                                }
+                            }
+                        }
+                }
             }
-        }
-        .listStyle(.plain)
-        .environment(\.defaultMinListRowHeight, 1)   // 마커 행이 공간을 차지하지 않도록
-        .onPreferenceChange(ListScrollOffsetKey.self) { y in
-            defer { lastListOffset = y }
-            guard lastListOffset != 0 else { return }
-            let delta = y - lastListOffset
-            // 목록을 위로 스크롤(내용이 올라감) → 주간으로 접기
-            if delta < -6, !isWeekMode {
-                lastListOffset = 0   // 접히면서 생기는 레이아웃 변화 무시
-                setWeekMode(true)
-            }
+        } else {
+            Text("날짜를 선택하면 일정이 표시됩니다")
+                .foregroundStyle(Palette.inkSub)
+                .plainRow(separator: false)
         }
     }
 
-    /// 선택한 날(기본 오늘)을 큼지막하게 알려주는 머리글.
+    /// 고른 날 머리글. 오른쪽에 이 날 일정 추가(＋) · 공유 단추.
     private func dayHeadline(_ day: Date) -> some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
-        // 큰 글씨가 요일이면 옆 글씨는 날짜만 — 요일을 두 번 말하지 않는다.
-        let monthDay = Date.FormatStyle.dateTime.month().day()
-        let dateFormat = dayLabelIsWeekday(day) ? monthDay.inApp : monthDay.weekday(.wide).inApp
-        return layout {
-            Text(dayLabel(day))
-                .font(.largeTitle.bold())
-                .foregroundStyle(calendar.isDateInToday(day) ? AnyShapeStyle(.tint)
-                                                             : AnyShapeStyle(.primary))
-            Text(day, format: dateFormat)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            Spacer()
+        let date = day.formatted(.dateTime.month().day().weekday(.wide).inApp)
+        let text = dayLabelIsWeekday(day) ? date : "\(dayLabel(day)) · \(date)"
+        return HStack(spacing: 4) {
+            Text(text)
+                .font(.headline)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 8)
+            if let onAddEvent {
+                Button {
+                    onAddEvent(day)
+                } label: {
+                    headIcon("plus")
+                }
+                .accessibilityLabel(Text("이 날 일정 추가"))
+            }
+            // 선택한 날 일정을 카카오톡 등으로 텍스트 공유
+            if !selectedDayEvents.isEmpty {
+                ShareLink(item: EventSharing.daySummary(for: selectedDayEvents, on: day)) {
+                    headIcon("square.and.arrow.up")
+                }
+                .accessibilityLabel(Text("이 날 일정 공유하기"))
+            }
         }
-        .padding(.top, 4)
-        .padding(.bottom, 2)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+        .buttonStyle(.plain)
     }
 
-    /// 시간 | 내용 두 칸 — 손쉬운 사용 글자 크기에서는 시간을 위에 얹는다
-    private func rowLayout<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-            : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
-        return layout { content() }
+    /// 목록 머리의 작은 단추 (보이는 크기는 36, 누르는 자리는 44)
+    private func headIcon(_ name: String) -> some View {
+        Image(systemName: name)
+            .font(.body.weight(.semibold))
+            .foregroundStyle(Palette.navy)
+            .frame(width: 36, height: 36)
+            .background(Palette.chip, in: Circle())
+            .frame(width: 44, height: 44)
+            .contentShape(Rectangle())
+    }
+
+    private func nextEventRow(_ next: ScannedEvent) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("다음 일정")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Palette.inkSub)
+                .accessibilityAddTraits(.isHeader)
+            HStack(alignment: .top, spacing: 12) {
+                if !registeredChildren.isEmpty {
+                    ChildAvatarView(name: next.childName.isEmpty ? nil : next.childName,
+                                    children: registeredChildren, size: 28)
+                }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(next.title)
+                        .font(.headline)
+                        .foregroundStyle(Palette.ink)
+                    Text(next.date, format: .dateTime.month().day().weekday().inApp)
+                        .font(.subheadline)
+                        .foregroundStyle(Palette.inkSub)
+                    if !next.supplies.isEmpty {
+                        NoteChip(text: next.supplies)
+                    }
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityValue(Text(verbatim: next.childName))
+        }
+        .padding(.top, 8)
     }
 
     /// "오늘"·"내일"·"어제"는 그대로, 나머지는 요일로.
@@ -489,69 +583,98 @@ struct MonthCalendarView: View {
     private func emptyDayRow(_ day: Date) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "checkmark.circle")
-                .font(.title2)
-                .foregroundStyle(.secondary)
+                .font(.title3)
                 .accessibilityHidden(true)
             Text(calendar.isDateInToday(day) ? String(localized: "오늘은 챙길 일정이 없어요") : String(localized: "이 날은 일정이 없어요"))
-                .font(.title3)
-                .foregroundStyle(.secondary)
+                .font(.body)
         }
-        .padding(.vertical, 8)
+        .foregroundStyle(Palette.inkSub)
+        .padding(.vertical, 6)
     }
 
+    /// 일정 한 줄: 아이 색 동그라미 + 제목 + 시간, 준비물은 그 아래 노란 쪽지.
     private func eventRow(_ event: ScannedEvent) -> some View {
-        rowLayout {
-            Text(event.isAllDay ? String(localized: "종일") : event.date.formatted(.dateTime.hour().minute().inApp))
-                .font(.headline)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)   // "Ganztägig"·"Весь день" 같은 긴 말도 한 줄로
-                .foregroundStyle(.tint)
-                .frame(width: typeSize.isAccessibilitySize ? nil : 76, alignment: .leading)
-                .padding(.top, 2)
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    if !event.childName.isEmpty {
-                        Text(event.childName)
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 2)
-                            .background(event.color(children: registeredChildren), in: Capsule())
-                    }
+        HStack(alignment: .top, spacing: 12) {
+            if !registeredChildren.isEmpty {
+                ChildAvatarView(name: event.childName.isEmpty ? nil : event.childName,
+                                children: registeredChildren, size: 28)
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(event.title)
-                        .font(.title3.weight(.semibold))
+                        .font(.headline)
+                        .foregroundStyle(Palette.ink)
                     if event.isRecurring {
                         Image(systemName: "repeat")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .font(.caption)
+                            .foregroundStyle(Palette.inkSub)
                             .accessibilityLabel(Text("반복"))
                     }
                 }
-                if !event.notes.isEmpty {
-                    Text(event.notes)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                Text(timeText(event))
+                    .font(.subheadline)
+                    .foregroundStyle(Palette.inkSub)
+                if !event.supplies.isEmpty {
+                    NoteChip(text: event.supplies)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
+        // 동그라미는 읽지 않으니 누구의 일정인지 말로 알린다
+        .accessibilityValue(Text(verbatim: event.childName))
     }
 }
 
-/// 일정 목록 스크롤 감지용 (위로 스크롤 시 달력 접기).
-private struct ListScrollOffsetKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = nextValue()
+private extension View {
+    /// 카드가 놓이는 줄: 줄 바탕 · 구분선 없이 좌우 16.
+    func cardRow() -> some View {
+        listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
+    }
+
+    /// 종이 바탕 위에 바로 놓이는 줄.
+    func plainRow(separator: Bool) -> some View {
+        listRowBackground(Color.clear)
+            .listRowSeparator(separator ? .visible : .hidden)
+            .listRowSeparatorTint(Palette.chip)
+            .listRowInsets(EdgeInsets(top: 4, leading: 20, bottom: 4, trailing: 16))
+    }
+}
+
+/// 달력에 보일 일정 유형 (오른쪽 위 메뉴).
+enum MonthCalendarTypeFilter: String, CaseIterable, Identifiable {
+    case all = "전체"
+    case oneTime = "1회성"
+    case recurring = "반복"
+    var id: String { rawValue }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .all: return "전체"
+        case .oneTime: return "1회성"
+        case .recurring: return "반복"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .all: return "list.bullet"
+        case .oneTime: return "1.circle"
+        case .recurring: return "repeat"
+        }
     }
 }
 
 #Preview {
-    MonthCalendarView(events: [
-        ScannedEvent(title: "현장체험 \"송도숲\"", date: .now, isAllDay: true,
-                     notes: "자연 생태교육 동물체험", childName: "지호", rawText: ""),
-        ScannedEvent(title: "생일파티", date: .now.addingTimeInterval(3600),
-                     childName: "서연", rawText: ""),
-    ], children: ["지호", "서연"])
+    NavigationStack {
+        MonthCalendarView(events: [
+            ScannedEvent(title: "현장체험 \"송도숲\"", date: .now, isAllDay: true,
+                         notes: "편한 운동화, 물병", childName: "지호", rawText: ""),
+            ScannedEvent(title: "생일파티", date: .now.addingTimeInterval(3600),
+                         childName: "서연", rawText: ""),
+        ], children: ["지호", "서연"]) { EmptyView() }
+    }
 }

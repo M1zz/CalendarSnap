@@ -58,13 +58,13 @@ struct FamilySharingSection: View {
             HStack {
                 ProgressView()
                 Text("iCloud 확인 중…")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.inkSub)
             }
         case .available:
             availableContent
         default:
             Label("iCloud 로그인이 필요해요", systemImage: "icloud.slash")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.inkSub)
             Button("설정 열기") {
                 if let url = URL(string: UIApplication.openSettingsURLString) {
                     UIApplication.shared.open(url)
@@ -127,12 +127,12 @@ struct FamilySharingSection: View {
     private func participantRow(_ participant: CKShare.Participant) -> some View {
         HStack {
             Image(systemName: "person.crop.circle")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.inkSub)
                 .accessibilityHidden(true)
             Text(participantName(participant))
             Spacer()
             Text(participant.acceptanceStatus == .accepted ? "참여 중" : "수락 대기")
-                .foregroundStyle(participant.acceptanceStatus == .accepted ? .green : .secondary)
+                .foregroundStyle(participant.acceptanceStatus == .accepted ? Palette.ink : Palette.inkSub)
         }
         .accessibilityElement(children: .combine)
     }

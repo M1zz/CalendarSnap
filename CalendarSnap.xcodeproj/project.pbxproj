@@ -50,6 +50,11 @@
 		AA0000000000000000000631 /* Plan.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000520 /* Plan.swift */; };
 		AA0000000000000000000632 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000521 /* PurchaseManager.swift */; };
 		AA0000000000000000000633 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000522 /* PaywallView.swift */; };
+		BB00000000000000000000A1 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* Palette.swift */; };
+		BB00000000000000000000A2 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000001 /* Palette.swift */; };
+		BB00000000000000000000A3 /* Palette.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* Palette.xcassets */; };
+		BB00000000000000000000A4 /* Palette.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000002 /* Palette.xcassets */; };
+		BB00000000000000000000A5 /* ScanReviewRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* ScanReviewRow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -120,6 +125,9 @@
 		AA0000000000000000000521 /* PurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseManager.swift; sourceTree = "<group>"; };
 		AA0000000000000000000522 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000523 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Products.storekit; sourceTree = "<group>"; };
+		BB0000000000000000000001 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		BB0000000000000000000002 /* Palette.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Palette.xcassets; sourceTree = "<group>"; };
+		BB0000000000000000000003 /* ScanReviewRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanReviewRow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -182,6 +190,7 @@
 				AA0000000000000000000522 /* PaywallView.swift */,
 				AA0000000000000000000523 /* Products.storekit */,
 				AA0000000000000000000514 /* Assets.xcassets */,
+				BB0000000000000000000003 /* ScanReviewRow.swift */,
 				AA0000000000000000000515 /* Info.plist */,
 				AA0000000000000000000507 /* CalendarSnap.entitlements */,
 				C4345D45EE168A3E7F3BA9D9 /* CalendarSnapSpec.swift */,
@@ -213,6 +222,8 @@
 				AA00000000000000000005A1 /* AppLocale.swift */,
 				AA000000000000000000050E /* ReminderSettings.swift */,
 				AA0000000000000000000520 /* Plan.swift */,
+				BB0000000000000000000001 /* Palette.swift */,
+				BB0000000000000000000002 /* Palette.xcassets */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -342,6 +353,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA000000000000000000060F /* Assets.xcassets in Resources */,
+				BB00000000000000000000A3 /* Palette.xcassets in Resources */,
 				3101DACA275E006000B16231 /* Localizable.xcstrings in Resources */,
 				AA0000000000000000000701 /* InfoPlist.xcstrings in Resources */,
 				DB8B42FA39A39D6DFE76C203 /* AppShortcuts.xcstrings in Resources */,
@@ -353,6 +365,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0000000000000000000703 /* Localizable.xcstrings in Resources */,
+				BB00000000000000000000A4 /* Palette.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -393,6 +406,8 @@
 				AA0000000000000000000630 /* Plan.swift in Sources */,
 				AA0000000000000000000632 /* PurchaseManager.swift in Sources */,
 				AA0000000000000000000633 /* PaywallView.swift in Sources */,
+				BB00000000000000000000A1 /* Palette.swift in Sources */,
+				BB00000000000000000000A5 /* ScanReviewRow.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -401,6 +416,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0000000000000000000618 /* ScheduleWidget.swift in Sources */,
+				BB00000000000000000000A2 /* Palette.swift in Sources */,
 				AA0000000000000000000614 /* EventStore.swift in Sources */,
 				AA00000000000000000006A2 /* AppLocale.swift in Sources */,
 				AA0000000000000000000616 /* ScannedEvent.swift in Sources */,
@@ -424,6 +440,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = CalendarSnap/CalendarSnap.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 10;
@@ -460,6 +477,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = CalendarSnap/CalendarSnap.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 10;
@@ -495,6 +513,7 @@
 		AA0000000000000000000306 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ScheduleWidget/ScheduleWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 10;
@@ -524,6 +543,7 @@
 		AA0000000000000000000307 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ScheduleWidget/ScheduleWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 10;
@@ -639,7 +659,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.60.0;
+				minimumVersion = 3.63.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
