@@ -20,7 +20,8 @@ W, H = 1242, 2688   # 이 계정의 iPhone 제출 규격
 # 앱 언어 → App Store 로케일 (스토어 폴더 이름)
 STORE = {"ko": "ko", "en": "en-US", "en-GB": "en-GB", "zh-Hans": "zh-Hans", "zh-Hant": "zh-Hant", "ja": "ja", "ru": "ru", "es": "es-ES", "de": "de-DE", "fr": "fr-FR", "it": "it", "pt-BR": "pt-BR", "th": "th", "vi": "vi", "cs": "cs", "da": "da", "el": "el", "fi": "fi", "id": "id", "nb": "nb", "nl": "nl", "pl": "pl", "sv": "sv", "tr": "tr", "ar": "ar"}
 # 바탕 · 포인트 색 (헤더·검색 결과 그림과 맞춘다)
-BG, ACCENT, INK, SUB = "#EEF3FE", "#2F6BF0", "#14213D", "#5E6782"
+# 앱의 색(Shared/Palette.xcassets): 바탕 Paper · 포인트는 달력 고리 남색(AccentColor) · 글자 Ink · InkSub
+BG, ACCENT, INK, SUB = "#F6F7FB", "#1F3A7A", "#141A2E", "#5E6478"
 # 언어 → [(원본 파일, 레이아웃, 헤드라인, 서브카피)]
 SHOTS = {
     "ko": [
@@ -230,8 +231,8 @@ LAYOUTS = {
 .phone { width:960px; transform:rotate(-6deg); }
 """,
     "dark": f"""
-body {{ background:#2457e6; }}
-.headline {{ color:#ffffff; }} .sub {{ color:#d6e4ff; }}
+body {{ background:{ACCENT}; }}
+.headline {{ color:#ffffff; }} .sub {{ color:#d5dcf0; }}
 .text {{ text-align:center; padding:250px 80px 0; }}
 .sub {{ margin-top:44px; }}
 .wrap {{ display:flex; justify-content:center; margin-top:120px; }}
