@@ -37,6 +37,7 @@ t 300 xcrun simctl bootstatus $DEV -b >/dev/null
 t 30 xcrun simctl ui $DEV appearance light
 t 60 xcrun simctl status_bar $DEV override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
   --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 >/dev/null 2>&1
+t 60 xcrun simctl uninstall $DEV $BUNDLE >/dev/null 2>&1   # 새로 깐다 — 쌓인 실행 횟수 · 설치 날 때문에 뜨는 LeeoKit 물음 창이 찍히지 않게
 t 300 xcrun simctl install $DEV $APP || { echo "설치 실패"; exit 1; }
 t 30 xcrun simctl privacy $DEV grant all $BUNDLE >/dev/null 2>&1   # 권한 창이 찍히지 않게
 

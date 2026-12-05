@@ -18,8 +18,8 @@ struct LegacyMonthCalendarView: View {
     /// 저장된 일정 삭제 (행을 밀어서)
     var onDelete: ((ScannedEvent) -> Void)?
 
-    @State private var displayedMonth = Date()
-    @State private var selectedDay: Date? = Calendar.app.startOfDay(for: Date())
+    @State private var displayedMonth = Date.appNow
+    @State private var selectedDay: Date? = Calendar.app.startOfDay(for: .appNow)
     @State private var childFilter: String?          // nil = 통합(전체)
     @State private var typeFilter: MonthCalendarTypeFilter = .all
     /// true면 선택한 주만 보이는 접힌 상태.
@@ -183,8 +183,8 @@ struct LegacyMonthCalendarView: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             Button("오늘") {
-                displayedMonth = Date()
-                selectedDay = calendar.startOfDay(for: Date())
+                displayedMonth = .appNow
+                selectedDay = calendar.startOfDay(for: .appNow)
             }
             .font(.subheadline)
             Button { moveMonth(1) } label: { Image(systemName: "chevron.forward") }
@@ -285,7 +285,7 @@ struct LegacyMonthCalendarView: View {
     private func dayCell(_ date: Date) -> some View {
         let day = calendar.component(.day, from: date)
         let weekday = calendar.component(.weekday, from: date)
-        let isToday = calendar.isDateInToday(date)
+        let isToday = dayOffset(date) == 0
         let isSelected = selectedDay.map { calendar.isDate($0, inSameDayAs: date) } ?? false
         let dayEvents = eventsByDay[calendar.startOfDay(for: date)] ?? []
 
@@ -440,7 +440,7 @@ struct LegacyMonthCalendarView: View {
         return layout {
             Text(dayLabel(day))
                 .font(.largeTitle.bold())
-                .foregroundStyle(calendar.isDateInToday(day) ? AnyShapeStyle(.tint)
+                .foregroundStyle(dayOffset(day) == 0 ? AnyShapeStyle(.tint)
                                                              : AnyShapeStyle(.primary))
             Text(day, format: dateFormat)
                 .font(.subheadline)
@@ -465,14 +465,19 @@ struct LegacyMonthCalendarView: View {
 
     /// "오늘"·"내일"·"어제"는 그대로, 나머지는 요일로.
     private func dayLabel(_ day: Date) -> String {
-        if calendar.isDateInToday(day) { return String(localized: "오늘") }
-        if calendar.isDateInTomorrow(day) { return String(localized: "내일") }
-        if calendar.isDateInYesterday(day) { return String(localized: "어제") }
+        if dayOffset(day) == 0 { return String(localized: "오늘") }
+        if dayOffset(day) == 1 { return String(localized: "내일") }
+        if dayOffset(day) == -1 { return String(localized: "어제") }
         return day.formatted(.dateTime.weekday(.wide).inApp)
     }
 
+    /// 오늘에서 며칠 떨어진 날인가 (어제 -1 · 오늘 0 · 내일 1)
+    private func dayOffset(_ day: Date) -> Int? {
+        calendar.dateComponents([.day], from: calendar.startOfDay(for: .appNow), to: calendar.startOfDay(for: day)).day
+    }
+
     private func dayLabelIsWeekday(_ day: Date) -> Bool {
-        !(calendar.isDateInToday(day) || calendar.isDateInTomorrow(day) || calendar.isDateInYesterday(day))
+        !(-1...1).contains(dayOffset(day) ?? .max)
     }
 
     private func emptyDayRow(_ day: Date) -> some View {
@@ -481,7 +486,7 @@ struct LegacyMonthCalendarView: View {
                 .font(.title2)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
-            Text(calendar.isDateInToday(day) ? String(localized: "오늘은 챙길 일정이 없어요") : String(localized: "이 날은 일정이 없어요"))
+            Text(dayOffset(day) == 0 ? String(localized: "오늘은 챙길 일정이 없어요") : String(localized: "이 날은 일정이 없어요"))
                 .font(.title3)
                 .foregroundStyle(.secondary)
         }

@@ -1454,6 +1454,17 @@ struct CameraPicker: UIViewControllerRepresentable {
     ContentView()
 }
 
+extension Date {
+    /// 화면이 "오늘"로 보는 때. 출시 빌드는 언제나 지금이다.
+    /// DEBUG 스크린샷 장면만 고정한 날(ScreenshotDemo.today)을 오늘로 본다 — 찍는 날과 상관없이 같은 그림이 나오게.
+    static var appNow: Date {
+        #if DEBUG
+        if let today = ScreenshotDemo.today { return today }
+        #endif
+        return Date()
+    }
+}
+
 #if DEBUG
 // MARK: - 스토어 스크린샷용 예시 화면 (DEBUG 빌드 전용 · 출시 빌드에는 들어가지 않는다)
 //
@@ -1463,6 +1474,12 @@ enum ScreenshotDemo {
     static var language: String? { UserDefaults.standard.string(forKey: "demoLang") }
     static var screen: String? { UserDefaults.standard.string(forKey: "demoScreen") }
     static var isOn: Bool { language != nil && screen != nil }
+
+    /// 예시 일정의 기준 날(2026-10-14 수요일 9:41). 가을 학기 중 평범한 주라,
+    /// 이 달의 숲 체험 · 다음 달 안내문(가을 운동회 · 김장 체험)과 계절이 맞는다.
+    static var today: Date? {
+        isOn ? cal.date(from: DateComponents(year: 2026, month: 10, day: 14, hour: 9, minute: 41)) : nil
+    }
 
     struct Content {
         var children: (String, String)
@@ -1638,7 +1655,7 @@ enum ScreenshotDemo {
 
     /// 다음 달 n일 (hour 가 있으면 그 시각)
     private static func nextMonth(_ day: Int, hour: Int? = nil) -> Date {
-        let start = cal.date(from: cal.dateComponents([.year, .month], from: Date()))!
+        let start = cal.date(from: cal.dateComponents([.year, .month], from: Date.appNow))!
         let next = cal.date(byAdding: .month, value: 1, to: start)!
         var c = cal.dateComponents([.year, .month], from: next)
         c.day = day; c.hour = hour ?? 0
@@ -1646,7 +1663,7 @@ enum ScreenshotDemo {
     }
 
     private static func thisMonth(_ day: Int, hour: Int? = nil) -> Date {
-        var c = cal.dateComponents([.year, .month], from: Date())
+        var c = cal.dateComponents([.year, .month], from: Date.appNow)
         c.day = day; c.hour = hour ?? 0
         return cal.date(from: c)!
     }
@@ -1660,8 +1677,8 @@ enum ScreenshotDemo {
         settings.mirrorToCalendar = false
         ReminderSettingsStore.save(settings)
 
-        let today = cal.component(.day, from: Date())
-        let lastDay = cal.range(of: .day, in: .month, for: Date())!.count
+        let today = cal.component(.day, from: Date.appNow)
+        let lastDay = cal.range(of: .day, in: .month, for: Date.appNow)!.count
         // 처음 상태(일정 없음)
         if screen == "empty" {
             EventStore.save([])
@@ -1674,7 +1691,7 @@ enum ScreenshotDemo {
                          isRecurring: true, rawText: c.recurringTitle),
         ]
         // 내일은 준비물이 있는 날 — 첫 화면 "내일 챙길 것" 쪽지에 선다
-        if let tomorrow = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: Date())) {
+        if let tomorrow = cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: Date.appNow)) {
             var packed = ScannedEvent(title: c.notice[2], date: tomorrow, isAllDay: true,
                                       childName: c.children.1, rawText: c.notice[2]).movingSuppliesOutOfTitle()
             packed.rawText = packed.title
