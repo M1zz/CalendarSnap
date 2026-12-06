@@ -106,9 +106,10 @@ struct ContentView: View {
                              surfaceAlt: Palette.chip, text: Palette.ink, textMuted: Palette.inkSub))
         .overlay { if isProcessing { processingOverlay } }
         .sheet(isPresented: $showCamera) {
-            CameraPicker { captured in
-                scannedImages.append(captured)
+            CameraPicker { photo in
                 Task {
+                    let captured = await decodedOffMain(photo)
+                    scannedImages.append(captured)
                     if await runOCR(on: captured) == 0 {
                         errorMessage = String(localized: "일정으로 인식할 텍스트를 찾지 못했습니다.\n글씨가 선명하게 나오도록 다시 찍어보세요.")
                     }
@@ -160,7 +161,8 @@ struct ContentView: View {
                 var added = 0
                 for item in items {
                     if let data = try? await item.loadTransferable(type: Data.self),
-                       let uiImage = UIImage(data: data) {
+                       let picked = UIImage(data: data) {
+                        let uiImage = await decodedOffMain(picked)
                         scannedImages.append(uiImage)
                         added += await runOCR(on: uiImage)
                     }
@@ -215,7 +217,8 @@ struct ContentView: View {
             scanRouter.images = []
             Task {
                 var added = 0
-                for image in images {
+                for photo in images {
+                    let image = await decodedOffMain(photo)
                     scannedImages.append(image)
                     added += await runOCR(on: image)
                 }
@@ -381,7 +384,7 @@ struct ContentView: View {
                 await NotificationManager.schedule(for: savedEvents, settings: settings)
             }
             if settings.mirrorToCalendar, await CalendarService.requestAccess() {
-                _ = try? CalendarService.addEvents(savedEvents)   // 기존 중복 제외 로직 활용
+                _ = try? await CalendarService.addEventsInBackground(savedEvents)   // 기존 중복 제외 로직 활용
             }
         }
     }
@@ -788,6 +791,11 @@ struct ContentView: View {
 
     /// 사진 한 장을 OCR → 파싱해 현재 목록에 누적. 추가된 일정 수를 반환.
     @discardableResult
+    /// 사진은 처음 그릴 때 메인에서 풀린다 — 큰 사진이면 화면이 멈춘다. 미리 메인 밖에서 풀어 둔다.
+    private func decodedOffMain(_ image: UIImage) async -> UIImage {
+        await image.byPreparingForDisplay() ?? image
+    }
+
     private func runOCR(on image: UIImage) async -> Int {
         isProcessing = true
         savedBanner = false
@@ -909,7 +917,7 @@ struct ContentView: View {
             let calGranted = await CalendarService.requestAccess()
             if calGranted {
                 do {
-                    let result = try CalendarService.addEvents(savedEvents)
+                    let result = try await CalendarService.addEventsInBackground(savedEvents)
                     var msg = String(localized: "캘린더 \(result.added)개 추가", locale: AppLocale.locale)
                     if result.skipped > 0 { msg += String(localized: " (중복 \(result.skipped)개 제외)", locale: AppLocale.locale) }
                     if result.removed > 0 { msg += String(localized: " · 쌓여 있던 중복 \(result.removed)개 정리", locale: AppLocale.locale) }

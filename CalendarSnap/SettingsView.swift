@@ -186,7 +186,9 @@ struct SettingsView: View {
                        let uiImage = UIImage(data: data),
                        let index = avatarTargetIndex,
                        settings.childNames.indices.contains(index) {
-                        ChildAvatarStore.save(uiImage, for: settings.childNames[index])
+                        // 원본 사진을 풀고 줄이는 일은 메인 밖에서 (큰 사진에서 화면이 멈췄다)
+                        let name = settings.childNames[index]
+                        await Task.detached { ChildAvatarStore.save(uiImage, for: name) }.value
                         avatarRefresh += 1
                     }
                     avatarItem = nil

@@ -11,9 +11,16 @@ enum ChildAvatarStore {
             .appendingPathComponent("avatars", isDirectory: true)
     }
 
+    /// 아바타는 목록 · 달력의 `body` 마다 불리므로, 파일을 매번 읽고 풀지 않게 풀어 둔 그림을 기억한다.
+    private static let cache = NSCache<NSString, UIImage>()
+
     static func image(for name: String) -> UIImage? {
-        guard let url = fileURL(for: name), let data = try? Data(contentsOf: url) else { return nil }
-        return UIImage(data: data)
+        guard let url = fileURL(for: name) else { return nil }
+        if let cached = cache.object(forKey: url.path as NSString) { return cached }
+        guard let data = try? Data(contentsOf: url),
+              let image = UIImage(data: data)?.preparingForDisplay() else { return nil }
+        cache.setObject(image, forKey: url.path as NSString)
+        return image
     }
 
     /// - Parameter notifySync: false면 동기화 훅을 건너뜀 (원격 변경 반영 시 에코 루프 방지).
@@ -29,12 +36,14 @@ enum ChildAvatarStore {
             image.draw(in: CGRect(origin: .zero, size: newSize))
         }
         try? resized.jpegData(compressionQuality: 0.85)?.write(to: url)
+        cache.removeObject(forKey: url.path as NSString)
         if notifySync { onChange?(name) }
     }
 
     static func delete(for name: String, notifySync: Bool = true) {
         guard let url = fileURL(for: name) else { return }
         try? FileManager.default.removeItem(at: url)
+        cache.removeObject(forKey: url.path as NSString)
         if notifySync { onChange?(name) }
     }
 

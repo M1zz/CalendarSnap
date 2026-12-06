@@ -24,7 +24,8 @@ struct ScheduleProvider: TimelineProvider {
 
         // 다음 일정 시각 또는 30분 후 중 빠른 시점에 갱신
         let nextRefresh = min(
-            events.first?.date ?? .now.addingTimeInterval(1800),
+            // 오늘의 종일 · 지난 일정 시각은 이미 지났다 — 지난 시각으로 잡으면 위젯이 쉬지 않고 다시 불린다
+            events.first(where: { $0.date > .now })?.date ?? .now.addingTimeInterval(1800),
             .now.addingTimeInterval(1800))
         completion(Timeline(entries: [entry], policy: .after(nextRefresh)))
     }

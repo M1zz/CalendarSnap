@@ -77,6 +77,11 @@ enum CalendarService {
         return result
     }
 
+    /// 메인 밖에서 등록한다. 저장된 일정 전체를 EventKit 으로 읽고 쓰는 일이라 메인에서 하면 화면이 멈춘다.
+    static func addEventsInBackground(_ events: [ScannedEvent]) async throws -> AddResult {
+        try await Task.detached(priority: .userInitiated) { try addEvents(events) }.value
+    }
+
     /// 아이 이름 없이 저장하던 시절의 기본 "어린이집" 달력 제거.
     /// (그 안의 일정은 이 앱이 미러링한 사본이며, 아이 달력에 다시 등록됨)
     private static func removeLegacyDefaultCalendar(in store: EKEventStore) {
