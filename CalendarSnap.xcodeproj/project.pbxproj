@@ -28,6 +28,7 @@
 		AA000000000000000000060E /* ChildAvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000513 /* ChildAvatarView.swift */; };
 		AA000000000000000000060F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000514 /* Assets.xcassets */; };
 		AA0000000000000000000610 /* AddEventView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000516 /* AddEventView.swift */; };
+		AA0000000000000000000699 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000599 /* OnboardingView.swift */; };
 		AA0000000000000000000611 /* PhotoViewerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000517 /* PhotoViewerView.swift */; };
 		AA0000000000000000000614 /* EventStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000504 /* EventStore.swift */; };
 		AA00000000000000000006A2 /* AppLocale.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000005A1 /* AppLocale.swift */; };
@@ -111,6 +112,7 @@
 		AA0000000000000000000514 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA0000000000000000000515 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA0000000000000000000516 /* AddEventView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEventView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000599 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000517 /* PhotoViewerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoViewerView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000518 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AA0000000000000000000519 /* CloudSharingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSharingView.swift; sourceTree = "<group>"; };
@@ -187,6 +189,7 @@
 				AA0000000000000000000512 /* ChildAvatarStore.swift */,
 				AA0000000000000000000513 /* ChildAvatarView.swift */,
 				AA0000000000000000000516 /* AddEventView.swift */,
+				AA0000000000000000000599 /* OnboardingView.swift */,
 				AA0000000000000000000517 /* PhotoViewerView.swift */,
 				AA0000000000000000000521 /* PurchaseManager.swift */,
 				AA0000000000000000000522 /* PaywallView.swift */,
@@ -396,6 +399,7 @@
 				AA000000000000000000060D /* ChildAvatarStore.swift in Sources */,
 				AA000000000000000000060E /* ChildAvatarView.swift in Sources */,
 				AA0000000000000000000610 /* AddEventView.swift in Sources */,
+				AA0000000000000000000699 /* OnboardingView.swift in Sources */,
 				AA0000000000000000000611 /* PhotoViewerView.swift in Sources */,
 				AA0000000000000000000620 /* AppDelegate.swift in Sources */,
 				AA0000000000000000000621 /* CloudSharingView.swift in Sources */,
