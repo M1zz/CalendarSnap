@@ -449,7 +449,8 @@ struct ContentView: View {
                                                      reached: CalendarSnapTipMoments.reached(events: savedEvents.count))
                 }
             }
-            .navigationTitle("아이일정")
+            .navigationTitle("")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -1099,7 +1100,8 @@ extension ContentView {
                     legacySaveBar
                 }
             }
-            .navigationTitle("아이일정")
+            .navigationTitle("")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar { legacyToolbarContent }
         }
     }
