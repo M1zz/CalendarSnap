@@ -212,6 +212,11 @@ struct ContentView: View {
                 paywall = PaywallRequest(highlight: .widget)
                 return
             }
+            // 제어 센터 · 잠금 화면의 '알림장 찍기' 단추 (→ ScheduleWidget 의 NoticeCameraControl)
+            if url == ScanRouter.cameraURL {
+                showCamera = true
+                return
+            }
             handleIncomingFile(url)
         }
         // 영수증을 읽어 칸을 정한다. 켤 때와 돌아올 때마다.
@@ -231,6 +236,13 @@ struct ContentView: View {
             }
         }
         .onChange(of: scanRouter.cameraRequest) { showCamera = true }
+        // 단축어가 넘긴 글은 붙여넣기와 같은 길로 읽는다 (→ AddEventsFromTextIntent)
+        .onChange(of: scanRouter.text, initial: true) { _, text in
+            guard let text else { return }
+            scanRouter.text = nil
+            selectedTab = 0   // 읽어 온 일정 확인은 스캔 탭에 선다
+            Task { await runParse(on: text) }
+        }
         // Siri · Spotlight 에서 연 일정은 첫 화면 달력이 그 날로 간다 (→ MonthCalendarView)
         // 지금 화면(탭)에서는 달력 탭으로 옮겨야 달력이 그 날로 간다
         .onChange(of: scanRouter.eventDay, initial: true) { _, day in
@@ -240,6 +252,7 @@ struct ContentView: View {
             guard count > 0 else { return }
             let images = scanRouter.images
             scanRouter.images = []
+            selectedTab = 0   // 읽어 온 일정 확인은 스캔 탭에 선다
             Task {
                 var added = 0
                 for photo in images {

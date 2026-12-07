@@ -1,4 +1,5 @@
 import WidgetKit
+import AppIntents
 import SwiftUI
 
 // MARK: - Timeline
@@ -181,10 +182,40 @@ struct ScheduleWidget: Widget {
     }
 }
 
+// MARK: - 제어 센터 · 잠금 화면 단추
+
+/// 한 번 누르면 아이일정이 알림장 카메라로 열린다. 사진 읽기는 무료 칸이라 잠그지 않는다.
+@available(iOS 18.0, *)
+struct OpenNoticeCameraIntent: AppIntent {
+    static let title = LocalizedStringResource("알림장 찍기", comment: "Control: open the camera to photograph a notice")
+    static let isDiscoverable = false
+
+    func perform() async throws -> some IntentResult & OpensIntent {
+        // 앱의 ScanRouter.cameraURL 과 같은 주소 — 받으면 카메라를 연다.
+        .result(opensIntent: OpenURLIntent(URL(string: "calendarsnap://scan")!))
+    }
+}
+
+@available(iOS 18.0, *)
+struct NoticeCameraControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "com.devkoan.CalendarSnap.ScanNotice") {
+            ControlWidgetButton(action: OpenNoticeCameraIntent()) {
+                Label("알림장 찍기", systemImage: "camera.viewfinder")
+            }
+        }
+        .displayName("알림장 찍기")
+        .description("카메라를 열어 알림장을 바로 찍습니다.")
+    }
+}
+
 @main
 struct ScheduleWidgetBundle: WidgetBundle {
     var body: some Widget {
         ScheduleWidget()
+        if #available(iOS 18.0, *) {
+            NoticeCameraControl()
+        }
     }
 }
 
