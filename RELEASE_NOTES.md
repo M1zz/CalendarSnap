@@ -1,5 +1,182 @@
 # 릴리즈 노트
 
+## 2026.50.1
+
+### 앱스토어 (한국어)
+
+Siri에게 내일 준비물과 이번 주 일정을 물어보세요
+제어 센터와 잠금 화면에서 알림장을 바로 찍어요
+처음 열면 예시 알림장으로 바로 써 볼 수 있어요
+사진을 불러올 때 화면이 더는 멈추지 않아요
+
+### 앱스토어 (English)
+
+Ask Siri what to bring tomorrow or this week's plans
+Snap a school notice from Control Center or Lock Screen
+Try it right away with a sample notice on first launch
+Photos load smoothly without freezing the screen
+
+### 앱스토어 (en-GB)
+
+Ask Siri what to bring tomorrow or this week's plans
+Snap a school notice from Control Centre or Lock Screen
+Try it straight away with a sample notice on first launch
+Photos load smoothly without freezing the screen
+
+### 앱스토어 (简体中文)
+
+可以问 Siri 明天要带什么、本周有哪些日程
+在控制中心和锁定屏幕上直接拍通知单
+首次打开即可用示例通知单马上试用
+载入照片时画面不再卡住
+
+### 앱스토어 (繁體中文)
+
+可以問 Siri 明天要帶什麼、這週有哪些行程
+在控制中心和鎖定畫面直接拍聯絡簿
+第一次打開就能用範例聯絡簿馬上試用
+載入照片時畫面不再卡住
+
+### 앱스토어 (日本語)
+
+明日の持ち物や今週の予定をSiriに聞けます
+コントロールセンターやロック画面からお便りを撮影
+初回起動時に見本のお便りですぐ試せます
+写真を読み込むときに画面が止まらなくなりました
+
+### 앱스토어 (Русский)
+
+Спросите Siri, что взять завтра и что на неделе
+Снимайте записку из Пункта управления и с экрана блокировки
+При первом запуске можно сразу попробовать на примере
+Фото загружаются плавно, экран не зависает
+
+### 앱스토어 (Español)
+
+Pregunta a Siri qué llevar mañana o los planes de la semana
+Fotografía avisos desde el Centro de control o la pantalla bloqueada
+Pruébala al instante con un aviso de ejemplo al abrirla
+Las fotos se cargan sin que la pantalla se congele
+
+### 앱스토어 (Deutsch)
+
+Frag Siri, was morgen mitmuss oder was diese Woche ansteht
+Elternbriefe direkt im Kontrollzentrum oder Sperrbildschirm fotografieren
+Beim ersten Start sofort mit einem Beispielbrief ausprobieren
+Fotos laden flüssig, ohne dass der Bildschirm hängt
+
+### 앱스토어 (Français)
+
+Demandez à Siri quoi apporter demain ou le programme de la semaine
+Photographiez un mot depuis le centre de contrôle ou l'écran verrouillé
+Essayez tout de suite avec un mot d'exemple au premier lancement
+Les photos se chargent sans bloquer l'écran
+
+### 앱스토어 (Italiano)
+
+Chiedi a Siri cosa portare domani o gli impegni della settimana
+Fotografa un avviso dal Centro di Controllo o dalla schermata di blocco
+Provala subito con un avviso di esempio al primo avvio
+Le foto si caricano senza bloccare lo schermo
+
+### 앱스토어 (pt-BR)
+
+Pergunte à Siri o que levar amanhã ou a agenda da semana
+Fotografe o bilhete pela Central de Controle ou Tela Bloqueada
+Experimente na hora com um bilhete de exemplo ao abrir
+As fotos carregam sem travar a tela
+
+### 앱스토어 (ไทย)
+
+ถาม Siri ได้ว่าพรุ่งนี้ต้องเตรียมอะไรและสัปดาห์นี้มีอะไรบ้าง
+ถ่ายใบแจ้งได้ทันทีจากศูนย์ควบคุมและหน้าจอล็อก
+เปิดครั้งแรกลองใช้กับใบแจ้งตัวอย่างได้ทันที
+โหลดรูปภาพได้ลื่นขึ้น หน้าจอไม่ค้างอีกแล้ว
+
+### 앱스토어 (Tiếng Việt)
+
+Hỏi Siri ngày mai cần mang gì hoặc lịch tuần này
+Chụp thông báo ngay từ Trung tâm điều khiển hoặc màn hình khóa
+Lần đầu mở, thử ngay với một thông báo mẫu
+Ảnh tải mượt mà, màn hình không còn bị đứng
+
+### 앱스토어 (Čeština)
+
+Zeptejte se Siri, co zítra s sebou nebo co je tento týden
+Vyfoťte vzkaz ze školy z Ovládacího centra či zamčené obrazovky
+Při prvním spuštění si vše hned vyzkoušíte na ukázce
+Fotky se načítají plynule, obrazovka nezamrzá
+
+### 앱스토어 (Dansk)
+
+Spørg Siri, hvad der skal med i morgen, eller hvad der sker i ugen
+Tag et billede af beskeden fra Kontrolcenter eller låseskærmen
+Prøv straks med en eksempelbesked første gang
+Billeder indlæses glat uden at skærmen fryser
+
+### 앱스토어 (Ελληνικά)
+
+Ρωτήστε τη Siri τι χρειάζεται αύριο ή τι έχει η εβδομάδα
+Φωτογραφίστε ανακοινώσεις από το Κέντρο ελέγχου ή την οθόνη κλειδώματος
+Δοκιμάστε το αμέσως με ένα δείγμα στο πρώτο άνοιγμα
+Οι φωτογραφίες φορτώνουν χωρίς να κολλάει η οθόνη
+
+### 앱스토어 (Suomi)
+
+Kysy Siriltä huomisen tarvikkeet tai viikon menot
+Kuvaa tiedote suoraan Ohjauskeskuksesta tai lukitusnäytöltä
+Kokeile heti esimerkkitiedotteella ensimmäisellä kerralla
+Kuvat latautuvat sujuvasti eikä näyttö jumitu
+
+### 앱스토어 (Indonesia)
+
+Tanya Siri apa yang perlu dibawa besok atau jadwal minggu ini
+Foto surat sekolah langsung dari Pusat Kontrol atau layar terkunci
+Coba langsung dengan contoh surat saat pertama dibuka
+Foto dimuat lancar tanpa layar macet
+
+### 앱스토어 (Norsk bokmål)
+
+Spør Siri hva som skal med i morgen eller hva som skjer denne uken
+Ta bilde av beskjeden fra Kontrollsenter eller låseskjermen
+Prøv med en eksempelbeskjed med en gang første gang
+Bilder lastes jevnt uten at skjermen fryser
+
+### 앱스토어 (Nederlands)
+
+Vraag Siri wat er morgen mee moet of wat er deze week is
+Fotografeer een briefje vanuit Bedieningspaneel of toegangsscherm
+Probeer het meteen met een voorbeeldbriefje bij de eerste start
+Foto's laden soepel zonder dat het scherm vastloopt
+
+### 앱스토어 (Polski)
+
+Zapytaj Siri, co zabrać jutro i co jest w tym tygodniu
+Zrób zdjęcie ogłoszenia z centrum sterowania lub ekranu blokady
+Przy pierwszym uruchomieniu wypróbuj od razu na przykładzie
+Zdjęcia wczytują się płynnie, ekran się nie zacina
+
+### 앱스토어 (Svenska)
+
+Fråga Siri vad som ska med i morgon eller veckans planer
+Fota lappen direkt från Kontrollcenter eller låsskärmen
+Testa direkt med en exempellapp första gången
+Bilder läses in smidigt utan att skärmen fryser
+
+### 앱스토어 (Türkçe)
+
+Siri'ye yarın ne götürüleceğini veya haftanın planını sor
+Duyuruyu Denetim Merkezi'nden veya kilit ekranından çek
+İlk açılışta örnek bir duyuruyla hemen dene
+Fotoğraflar ekran donmadan akıcı yükleniyor
+
+### 앱스토어 (아랍어)
+
+اسأل Siri عمّا يلزم غدًا أو عن مواعيد هذا الأسبوع
+صوّر الإشعار مباشرة من مركز التحكم أو شاشة القفل
+جرّبه فورًا بإشعار نموذجي عند أول فتح
+تُحمَّل الصور بسلاسة دون أن تتجمد الشاشة
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)
