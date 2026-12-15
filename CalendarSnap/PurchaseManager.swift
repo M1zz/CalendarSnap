@@ -33,6 +33,12 @@ final class PurchaseManager {
     nonisolated static let proMonthlyID = base + ".pro.monthly"
     nonisolated static let proYearlyID = base + ".pro.yearly"
     nonisolated static let proLifetimeID = base + ".pro"
+    /// 구독 선물(소모성). 사면 받는 사람에게 그 구독의 무료 기간(1개월 · 1년)이 App Store 오퍼 코드로 간다.
+    /// 값은 같은 구독보다 20% 싸다(2026-12-15 결정). 산 사람에게는 아무것도 열지 않는다 — `productIDs` · `tierByProduct` 에 넣지 않는다.
+    nonisolated static let giftPlusMonthlyID = base + ".gift.plus.monthly"
+    nonisolated static let giftPlusYearlyID = base + ".gift.plus.yearly"
+    nonisolated static let giftProMonthlyID = base + ".gift.pro.monthly"
+    nonisolated static let giftProYearlyID = base + ".gift.pro.yearly"
     /// Plus 평생을 산 사람이 Pro 평생으로 올리는 값.
     nonisolated static let upgradeID = base + ".pro.upgrade"
     /// 구독 중인 사람의 졸업가 Pro 평생 (→ LeeoGraduation).

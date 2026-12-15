@@ -48,7 +48,21 @@ enum CalendarSnapSpec: LeeoAppSpec {
                 freeLimits: [PlanFeature.moreChildren.rawValue: Plan.freeChildLimit],
                 proOnly: Set(PlanFeature.allCases.filter { $0 != .moreChildren }.map(\.rawValue))),
             // 위젯과 함께 읽는 통.
-            cacheSuiteName: AppGroup.identifier))
+            cacheSuiteName: AppGroup.identifier,
+            // 선물하기 — 칸(Plus · Pro) × 기간(1개월 · 1년) 구독 선물. 보내는 사람이 소모성 선물 상품을 사면
+            // 허브 공개 DB 의 오퍼 코드 묶음에서 한 장을 App Store 사용 링크로 보낸다. 받는 사람은 "사용" 한 번 —
+            // 여는 것은 App Store 다(지침 3.1.1). 묶음 열쇠는 저절로 "<번들>#<구독 상품 ID>" 다.
+            // ⚠️ 선물 상품은 productIDs · entitlementIDs 에 넣지 않는다. 넣으면 선물을 산 사람이 그 칸이 된다.
+            moreGifts: [
+                (PurchaseManager.giftPlusMonthlyID, PurchaseManager.plusMonthlyID, "Plus", LeeoGiftTerm.month),
+                (PurchaseManager.giftPlusYearlyID, PurchaseManager.plusYearlyID, "Plus", .year),
+                (PurchaseManager.giftProMonthlyID, PurchaseManager.proMonthlyID, "Pro", .month),
+                (PurchaseManager.giftProYearlyID, PurchaseManager.proYearlyID, "Pro", .year),
+            ].map { gift, grants, tier, term in
+                LeeoGiftConfig(productID: gift, grantsProductID: grants,
+                               containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                               sellsGifts: true, tierName: tier, term: term)
+            }))
     /// 금고가 위젯과 함께 쓰는 공유 컨테이너도 백업한다.
     static let appGroups = ["group.com.devkoan.calendarsnap"]
 
