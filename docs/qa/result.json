@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-16",
+  "commit": "4461317",
+  "verdict": "needs-human",
+  "passed": 16,
+  "failed": 0,
+  "bugs": [],
+  "notChecked": [
+    "실제 알림장 사진(카메라 · 앨범)에서 한 달 일정 읽기, 눕혀 찍은 사진, 반별 표 거르기",
+    "애플 캘린더 등록과 중복 방지(실제 캘린더를 건드리지 않으려고 끔)",
+    "알림 실제 도착",
+    "가족 공유 초대 링크(기기 두 대 · Pro)",
+    "결제 · 구매 복원 · 선물",
+    "위젯 · Siri · 제어 센터 · 잠금 화면",
+    "바깥 링크(리뷰 · 개인정보 처리방침 · 지원 페이지)",
+    "영어 문자 붙여넣기 날짜 찾기",
+    "아이 여러 명(Plus) 흐름",
+    "en-GB, zh-Hans, zh-Hant, ja, ru, es, de, fr, it, pt-BR, th, vi, cs, da, el, fi, id, nb, nl, pl, sv, tr, ar"
+  ],
+  "suspects": [
+    {"id": "S1", "title": "시각 없는 '내일' 일정이 종일이 아니라 낮 12시 일정이 됨", "severity": "medium", "locale": "ko", "test": "QACoreTests/test02_PasteMessageCreatesEvents"},
+    {"id": "S2", "title": "문자의 준비물이 준비물·메모 칸이 아니라 제목에 들어감", "severity": "medium", "locale": "ko", "test": "QACoreTests/test02_PasteMessageCreatesEvents"},
+    {"id": "S3", "title": "문자로 넣었는데 '이번 사진에서 추출된 일정' 이라고 나옴", "severity": "low", "locale": "ko", "test": "QACoreTests/test02_PasteMessageCreatesEvents"},
+    {"id": "S4", "title": "설정 화면 전체 제목이 '알림 설정' / 'Reminder Settings'", "severity": "low", "locale": "ko,en", "test": "QAButtonTests/testSettingsButtons"},
+    {"id": "S5", "title": "아이가 없을 때 직접 추가는 아이 이름까지 넣어야 [추가] 가 켜지는데 안내가 없음", "severity": "low", "locale": "ko", "test": "QACoreTests/test04_ManualAddPersistsAndDelete"}
+  ],
+  "device": "iPhone 16 Plus (실기기, iOS 27.2)",
+  "locales": ["ko", "en-US"],
+  "failures": []
+}
