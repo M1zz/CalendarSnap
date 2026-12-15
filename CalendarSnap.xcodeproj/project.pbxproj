@@ -59,6 +59,7 @@
 		CA361DD2ED26E20A615CF1A0 /* CalendarSnapRoadmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A622F9B9C393695302A187F /* CalendarSnapRoadmap.swift */; };
 		DB8B42FA39A39D6DFE76C203 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = ACFE8602415E26E3A2CBC500 /* AppShortcuts.xcstrings */; };
 		E1C5F672852FF09136BD4D9B /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = FF95EE5532C71DF5DD453D9E /* LeeoKit */; };
+		F1AA39F4A212A6484C17F72A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E76ABF2136279C9EB3033BEB /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -68,6 +69,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = AA0000000000000000000300;
 			remoteInfo = ScheduleWidgetExtension;
+		};
+		AC1172F71528932B62F90609 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000100 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000200;
+			remoteInfo = CalendarSnap;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -135,10 +143,30 @@
 		BB0000000000000000000003 /* ScanReviewRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanReviewRow.swift; sourceTree = "<group>"; };
 		BB0000000000000000000013 /* LegacyMonthCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyMonthCalendarView.swift; sourceTree = "<group>"; };
 		C4345D45EE168A3E7F3BA9D9 /* CalendarSnapSpec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarSnapSpec.swift; sourceTree = "<group>"; };
+		E76ABF2136279C9EB3033BEB /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		E9F740C41A08992AD3E4C394 /* CalendarSnapUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CalendarSnapUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FCCE08DD7480C5D33B2C8915 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		671505796C03B3A4DECF2E17 /* CalendarSnapUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = CalendarSnapUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		882161148A4D1D46D1B37D6C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1AA39F4A212A6484C17F72A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0000000000000000000203 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -157,6 +185,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		67DFD7C40581C678C9768893 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E76ABF2136279C9EB3033BEB /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
 		AA0000000000000000000101 = {
 			isa = PBXGroup;
 			children = (
@@ -164,6 +200,8 @@
 				AA0000000000000000000104 /* ScheduleWidget */,
 				AA0000000000000000000105 /* Shared */,
 				AA0000000000000000000102 /* Products */,
+				C6B66BB590B1D8BD437D0716 /* Frameworks */,
+				671505796C03B3A4DECF2E17 /* CalendarSnapUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -172,6 +210,7 @@
 			children = (
 				AA0000000000000000000201 /* CalendarSnap.app */,
 				AA0000000000000000000301 /* ScheduleWidgetExtension.appex */,
+				E9F740C41A08992AD3E4C394 /* CalendarSnapUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -253,6 +292,14 @@
 			path = FamilySharing;
 			sourceTree = "<group>";
 		};
+		C6B66BB590B1D8BD437D0716 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				67DFD7C40581C678C9768893 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -294,6 +341,27 @@
 			productName = ScheduleWidgetExtension;
 			productReference = AA0000000000000000000301 /* ScheduleWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		AEEEAD52499C393E5835B70B /* CalendarSnapUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4E989E5B36E1FCE5753ED530 /* Build configuration list for PBXNativeTarget "CalendarSnapUITests" */;
+			buildPhases = (
+				05AEDC1156553FB1E4DDDD6C /* Sources */,
+				882161148A4D1D46D1B37D6C /* Frameworks */,
+				4FA3FD5CE85C8982533BBB2A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4819E3C65F4FADC24CBBC936 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				671505796C03B3A4DECF2E17 /* CalendarSnapUITests */,
+			);
+			name = CalendarSnapUITests;
+			productName = CalendarSnapUITests;
+			productReference = E9F740C41A08992AD3E4C394 /* CalendarSnapUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -355,11 +423,19 @@
 			targets = (
 				AA0000000000000000000200 /* CalendarSnap */,
 				AA0000000000000000000300 /* ScheduleWidgetExtension */,
+				AEEEAD52499C393E5835B70B /* CalendarSnapUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		4FA3FD5CE85C8982533BBB2A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0000000000000000000204 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -386,6 +462,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		05AEDC1156553FB1E4DDDD6C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AA0000000000000000000202 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -444,6 +527,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		4819E3C65F4FADC24CBBC936 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = CalendarSnap;
+			target = AA0000000000000000000200 /* CalendarSnap */;
+			targetProxy = AC1172F71528932B62F90609 /* PBXContainerItemProxy */;
+		};
 		AA0000000000000000000308 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = AA0000000000000000000300 /* ScheduleWidgetExtension */;
@@ -452,6 +541,24 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		9C7BDC826835EBA97A06FF4F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.CalendarSnap.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CalendarSnap;
+			};
+			name = Debug;
+		};
 		AA0000000000000000000207 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -637,9 +744,37 @@
 			};
 			name = Release;
 		};
+		B02F598E9F5F6D83F96E38FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.CalendarSnap.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = CalendarSnap;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		4E989E5B36E1FCE5753ED530 /* Build configuration list for PBXNativeTarget "CalendarSnapUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B02F598E9F5F6D83F96E38FA /* Release */,
+				9C7BDC826835EBA97A06FF4F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		AA0000000000000000000206 /* Build configuration list for PBXNativeTarget "CalendarSnap" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
