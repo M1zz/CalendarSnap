@@ -124,10 +124,6 @@ struct SettingsView: View {
                     LeeoSupportSection<CalendarSnapSpec>()
                     NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                     LeeoShareAppLink<CalendarSnapSpec>()
-                    LeeoTipJarLink<CalendarSnapSpec>(tipJar: CalendarSnapSpec.tipJar)
-                    if let first = purchases.store.gifts.first, let last = purchases.store.gifts.last {
-                        GiftLink(first: first, last: last, gifts: purchases.store.gifts)
-                    }
                 } header: {
                     Text("지원")
                 }
@@ -358,6 +354,11 @@ struct SettingsView: View {
                     }
                 }
             }
+            // 개발자 응원하기 · 선물하기: 요금제 줄 바로 아래, 복원은 칸 끝에
+            LeeoTipJarLink<CalendarSnapSpec>(tipJar: CalendarSnapSpec.tipJar)
+            if let first = purchases.store.gifts.first, let last = purchases.store.gifts.last {
+                GiftLink(first: first, last: last, gifts: purchases.store.gifts)
+            }
             Button {
                 Task { await purchases.restore() }
             } label: {
@@ -365,7 +366,7 @@ struct SettingsView: View {
             }
             .disabled(purchases.isWorking)
         } header: {
-            Text("요금제")
+            Text(LeeoTipText.planSection)
         } footer: {
             if purchases.isEarlyUser {
                 Text("요금제가 생기기 전부터 쓰신 분이라 Pro가 그대로 열려 있어요.")
