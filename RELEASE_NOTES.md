@@ -1,5 +1,157 @@
 # 릴리즈 노트
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+새 아이콘으로 바뀌었어요
+Plus와 Pro를 친구에게 선물할 수 있어요
+설정에서 내 회원 카드를 볼 수 있어요
+
+### App Store (English)
+
+A fresh new app icon
+Gift Plus or Pro to a friend
+See your membership card in Settings
+
+### App Store (en-GB)
+
+A fresh new app icon
+Gift Plus or Pro to a friend
+See your membership card in Settings
+
+### App Store (zh-Hans)
+
+全新的应用图标
+可以把 Plus 或 Pro 送给朋友
+可在设置中查看你的会员卡
+
+### App Store (zh-Hant)
+
+全新的 App 圖像
+可以把 Plus 或 Pro 送給朋友
+可在設定中查看你的會員卡
+
+### App Store (Japanese)
+
+アイコンが新しくなりました
+PlusやProを友だちに贈れます
+設定で自分の会員カードを確認できます
+
+### App Store (Russian)
+
+Новая иконка приложения
+Дарите Plus или Pro друзьям
+Ваша карта участника теперь в настройках
+
+### App Store (Spanish)
+
+Nuevo icono de la app
+Regala Plus o Pro a un amigo
+Consulta tu tarjeta de miembro en Ajustes
+
+### App Store (German)
+
+Ein neues App-Symbol
+Verschenke Plus oder Pro an Freunde
+Deine Mitgliedskarte findest du in den Einstellungen
+
+### App Store (French)
+
+Une nouvelle icône d'app
+Offrez Plus ou Pro à un proche
+Retrouvez votre carte de membre dans les réglages
+
+### App Store (Italian)
+
+Nuova icona dell'app
+Regala Plus o Pro a un amico
+Trovi la tua tessera nelle impostazioni
+
+### App Store (pt-BR)
+
+Novo ícone do app
+Presenteie um amigo com Plus ou Pro
+Veja seu cartão de membro nos Ajustes
+
+### App Store (Thai)
+
+ไอคอนแอปใหม่
+ส่ง Plus หรือ Pro เป็นของขวัญให้เพื่อนได้
+ดูบัตรสมาชิกของคุณได้ในการตั้งค่า
+
+### App Store (Vietnamese)
+
+Biểu tượng ứng dụng mới
+Tặng Plus hoặc Pro cho bạn bè
+Xem thẻ thành viên của bạn trong Cài đặt
+
+### App Store (Czech)
+
+Nová ikona aplikace
+Darujte Plus nebo Pro přátelům
+Svou členskou kartu najdete v nastavení
+
+### App Store (Danish)
+
+Nyt appikon
+Giv Plus eller Pro i gave til en ven
+Se dit medlemskort i indstillingerne
+
+### App Store (Greek)
+
+Νέο εικονίδιο εφαρμογής
+Χαρίστε Plus ή Pro σε έναν φίλο
+Δείτε την κάρτα μέλους σας στις ρυθμίσεις
+
+### App Store (Finnish)
+
+Uusi sovelluskuvake
+Lahjoita Plus tai Pro ystävälle
+Näet jäsenkorttisi asetuksista
+
+### App Store (Indonesian)
+
+Ikon app baru
+Hadiahkan Plus atau Pro untuk teman
+Lihat kartu anggota Anda di Pengaturan
+
+### App Store (Norwegian Bokmål)
+
+Nytt appsymbol
+Gi Plus eller Pro i gave til en venn
+Se medlemskortet ditt i innstillingene
+
+### App Store (Dutch)
+
+Een nieuw appsymbool
+Geef Plus of Pro cadeau aan een vriend
+Bekijk je lidmaatschapskaart in de instellingen
+
+### App Store (Polish)
+
+Nowa ikona aplikacji
+Podaruj Plus lub Pro znajomemu
+Twoja karta członkowska jest w ustawieniach
+
+### App Store (Swedish)
+
+Ny appsymbol
+Ge Plus eller Pro i present till en vän
+Se ditt medlemskort i inställningarna
+
+### App Store (Turkish)
+
+Yeni uygulama simgesi
+Plus veya Pro'yu bir arkadaşınıza hediye edin
+Üyelik kartınızı Ayarlar'da görün
+
+### App Store (Arabic)
+
+أيقونة جديدة للتطبيق
+أهدِ Plus أو Pro لصديق
+شاهد بطاقة عضويتك في الإعدادات
+
 ## 2026.50.1
 
 ### 앱스토어 (한국어)
