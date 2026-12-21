@@ -354,7 +354,8 @@ struct SettingsView: View {
                     }
                 }
             }
-            // 개발자 응원하기 · 선물하기: 요금제 줄 바로 아래, 복원은 칸 끝에
+            // 내 회원 카드 → 개발자 응원하기 → 선물하기: 요금제 줄 바로 아래, 복원은 칸 끝에
+            LeeoMemberCardRow<CalendarSnapSpec>()
             LeeoTipJarLink<CalendarSnapSpec>(tipJar: CalendarSnapSpec.tipJar)
             if let first = purchases.store.gifts.first, let last = purchases.store.gifts.last {
                 GiftLink(first: first, last: last, gifts: purchases.store.gifts)
