@@ -330,7 +330,10 @@ struct SettingsView: View {
     private var planSection: some View {
         Section {
             if purchases.isKnown {
-                LabeledContent("지금 쓰는 칸", value: purchases.tier.title)
+                // 산 사람은 눌러서 내 회원 카드로 들어간다
+                LeeoPlanLink<CalendarSnapSpec> {
+                    LabeledContent("지금 쓰는 칸", value: purchases.tier.title)
+                }
             }
             if purchases.tier < .pro {
                 Button {
@@ -354,8 +357,6 @@ struct SettingsView: View {
                     }
                 }
             }
-            // 내 회원 카드 → 개발자 응원하기 → 선물하기: 요금제 줄 바로 아래, 복원은 칸 끝에
-            LeeoMemberCardRow<CalendarSnapSpec>()
             LeeoTipJarLink<CalendarSnapSpec>(tipJar: CalendarSnapSpec.tipJar)
             if let first = purchases.store.gifts.first, let last = purchases.store.gifts.last {
                 GiftLink(first: first, last: last, gifts: purchases.store.gifts)
