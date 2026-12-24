@@ -331,8 +331,10 @@ struct SettingsView: View {
         Section {
             if purchases.isKnown {
                 // 산 사람은 눌러서 내 회원 카드로 들어간다
-                LeeoPlanLink<CalendarSnapSpec> {
+                LeeoPlanLink<CalendarSnapSpec>(purchases.tier.plan) {
                     LabeledContent("지금 쓰는 칸", value: purchases.tier.title)
+                } plans: {
+                    PaywallView()
                 }
             }
             if purchases.tier < .pro {
