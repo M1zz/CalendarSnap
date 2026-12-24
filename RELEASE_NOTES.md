@@ -1,5 +1,132 @@
 # 릴리즈 노트
 
+## 2026.52.2
+
+### 앱스토어 (한국어)
+
+구매한 기능을 설정에서 한눈에 확인해요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (English)
+
+See what your plan unlocks in Settings
+Smoother and more reliable overall
+
+### App Store (en-GB)
+
+See what your plan unlocks in Settings
+Smoother and more reliable overall
+
+### App Store (zh-Hans)
+
+在设置中查看方案已解锁的功能
+整体更稳定、更流畅
+
+### App Store (zh-Hant)
+
+在設定中查看方案已解鎖的功能
+整體更穩定、更流暢
+
+### App Store (Japanese)
+
+プランで使える機能を設定で確認できます
+全体的に安定して、よりなめらかになりました
+
+### App Store (Russian)
+
+Возможности вашего тарифа видны в настройках
+Приложение стало стабильнее и плавнее
+
+### App Store (Spanish)
+
+Consulta en Ajustes lo que incluye tu plan
+Más estable y fluida en general
+
+### App Store (German)
+
+Sieh in Einstellungen, was dein Plan kann
+Insgesamt stabiler und flüssiger
+
+### App Store (French)
+
+Voyez dans Réglages ce qu'inclut votre offre
+Plus stable et plus fluide
+
+### App Store (Italian)
+
+Scopri in Impostazioni cosa include il piano
+Più stabile e fluida in generale
+
+### App Store (pt-BR)
+
+Veja em Ajustes o que seu plano libera
+Mais estável e fluido no geral
+
+### App Store (Thai)
+
+ดูฟีเจอร์ที่แพ็กเกจปลดล็อกได้ในการตั้งค่า
+เสถียรและลื่นไหลยิ่งขึ้น
+
+### App Store (Vietnamese)
+
+Xem tính năng gói của bạn trong Cài đặt
+Ổn định và mượt mà hơn
+
+### App Store (Czech)
+
+V Nastavení uvidíte, co váš tarif odemyká
+Celkově stabilnější a plynulejší
+
+### App Store (Danish)
+
+Se i Indstillinger, hvad din plan låser op
+Mere stabil og flydende
+
+### App Store (Greek)
+
+Δείτε στις Ρυθμίσεις τι ξεκλειδώνει το πλάνο
+Πιο σταθερή και ομαλή συνολικά
+
+### App Store (Finnish)
+
+Näe Asetuksista, mitä pakettisi avaa
+Vakaampi ja sujuvampi kauttaaltaan
+
+### App Store (Indonesian)
+
+Lihat fitur paket Anda di Pengaturan
+Lebih stabil dan lancar
+
+### App Store (Norwegian Bokmål)
+
+Se i Innstillinger hva planen din låser opp
+Mer stabil og smidig
+
+### App Store (Dutch)
+
+Bekijk in Instellingen wat je plan ontgrendelt
+Stabieler en soepeler
+
+### App Store (Polish)
+
+Sprawdź w Ustawieniach, co daje Twój plan
+Stabilniej i płynniej
+
+### App Store (Swedish)
+
+Se i Inställningar vad din plan låser upp
+Stabilare och smidigare
+
+### App Store (Turkish)
+
+Planınızın açtıklarını Ayarlar'da görün
+Daha kararlı ve akıcı
+
+### App Store (Arabic)
+
+شاهد في الإعدادات ما تفتحه خطتك
+أكثر ثباتًا وسلاسة
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)
