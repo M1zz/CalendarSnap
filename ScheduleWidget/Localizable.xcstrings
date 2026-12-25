@@ -126,7 +126,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ที่กำลังจะถึง"
+            "value": "กำหนดการที่จะถึง"
           }
         },
         "tr": {
@@ -244,13 +244,13 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta bilde av en kalender\nfor å legge til avtaler"
+            "value": "Ta bilde av månedsplanen\nfor å legge til avtaler"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fotografeer een agenda\nom afspraken toe te voegen"
+            "value": "Fotografeer een kalender\nom afspraken toe te voegen"
           }
         },
         "pl": {
@@ -274,7 +274,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fota en kalender\nför att lägga till händelser"
+            "value": "Fota en kalender\nför att lägga till aktiviteter"
           }
         },
         "th": {
@@ -298,7 +298,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "拍下日历\n添加日程"
+            "value": "拍下日程表\n添加日程"
           }
         },
         "zh-Hant": {
@@ -422,7 +422,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "События малыша"
+            "value": "События детей"
           }
         },
         "sv": {
@@ -474,13 +474,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobrazuje nadcházející události vyčtené z kalendáře školky."
+            "value": "Zobrazuje nadcházející události načtené z kalendáře školky."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Viser kommende begivenheder udtrukket fra en kalender fra børnehaven."
+            "value": "Viser kommende begivenheder fra børnehavens kalender."
           }
         },
         "de": {
@@ -534,7 +534,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostra i prossimi eventi estratti da un calendario del nido."
+            "value": "Mostra i prossimi eventi estratti da un calendario dell’asilo."
           }
         },
         "ja": {
@@ -546,19 +546,19 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "어린이집 달력에서 추출한 다가오는 일정을 보여줍니다."
+            "value": "어린이집 달력에서 추출한 다가오는 일정을 보여줘요."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Viser kommende avtaler hentet fra en barnehagekalender."
+            "value": "Viser kommende avtaler fra månedsplanen til barnehagen."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toont aankomende afspraken uit een agenda van de opvang."
+            "value": "Toont aankomende afspraken uit een kalender van de opvang."
           }
         },
         "pl": {
@@ -582,7 +582,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visar kommande händelser som hämtats från en förskolekalender."
+            "value": "Visar kommande aktiviteter som hämtats från en förskolekalender."
           }
         },
         "th": {
@@ -594,7 +594,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir kreş takviminden çıkarılan yaklaşan etkinlikleri gösterir."
+            "value": "Bir kreş takviminden alınan yaklaşan etkinlikleri gösterir."
           }
         },
         "vi": {
@@ -606,7 +606,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "显示从幼儿园日历中提取的近期日程。"
+            "value": "显示从幼儿园日程表中提取的近期日程。"
           }
         },
         "zh-Hant": {
@@ -760,7 +760,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "寶貝日程 Pro 解鎖"
+            "value": "升級寶貝日程 Pro 即可解鎖"
           }
         }
       }
@@ -812,7 +812,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fotografiar un aviso"
+            "value": "Fotografiar una circular"
           }
         },
         "fi": {
@@ -842,7 +842,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "お便りを撮る"
+            "value": "おたよりを撮る"
           }
         },
         "nb": {
@@ -854,7 +854,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bericht fotograferen"
+            "value": "Nieuwsbrief fotograferen"
           }
         },
         "pl": {
@@ -878,7 +878,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fotografera ett meddelande"
+            "value": "Fota veckobrev"
           }
         },
         "th": {
@@ -896,7 +896,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chụp thông báo"
+            "value": "Chụp thông báo của trường"
           }
         },
         "zh-Hans": {
@@ -924,7 +924,7 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otevře fotoaparát, abyste mohli hned vyfotit oznámení."
+            "value": "Otevře fotoaparát a můžete hned vyfotit oznámení."
           }
         },
         "da": {
@@ -960,7 +960,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre la cámara para fotografiar un aviso al momento."
+            "value": "Abre la cámara para fotografiar una circular al momento."
           }
         },
         "fi": {
@@ -978,7 +978,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Membuka kamera agar kamu bisa langsung memotret pengumuman."
+            "value": "Membuka kamera agar Anda bisa langsung memotret pengumuman."
           }
         },
         "it": {
@@ -990,7 +990,13 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "カメラを開いて、すぐにお便りを撮れます。"
+            "value": "カメラを開いて、すぐにおたよりを撮れます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라를 열어 알림장을 바로 찍어요."
           }
         },
         "nb": {
@@ -1002,7 +1008,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opent de camera zodat je meteen een bericht kunt fotograferen."
+            "value": "Opent de camera zodat je meteen een nieuwsbrief kunt fotograferen."
           }
         },
         "pl": {
@@ -1026,7 +1032,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öppnar kameran så att du direkt kan fotografera ett meddelande."
+            "value": "Öppnar kameran så att du kan fota ett veckobrev direkt."
           }
         },
         "th": {
@@ -1038,13 +1044,13 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duyuruyu hemen fotoğraflaman için kamerayı açar."
+            "value": "Duyuruyu hemen fotoğraflamanız için kamerayı açar."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mở camera để chụp thông báo ngay."
+            "value": "Mở camera để chụp thông báo của trường ngay."
           }
         },
         "zh-Hans": {

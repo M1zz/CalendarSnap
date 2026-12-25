@@ -166,13 +166,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je potřeba přístup ke kalendáři, aby bylo možné přidat vyčtené události ze školky a kontrolovat duplicity."
+            "value": "Je potřeba přístup ke kalendáři, aby bylo možné přidat načtené události ze školky a kontrolovat duplicity."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adgang til kalenderen er nødvendig for at tilføje de udtrukne begivenheder fra børnehaven og tjekke for dubletter."
+            "value": "Adgang til kalenderen er nødvendig for at tilføje de fundne begivenheder fra børnehaven og tjekke for dubletter."
           }
         },
         "de": {
@@ -214,7 +214,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’accès au calendrier est nécessaire pour ajouter les événements extraits de la crèche et repérer les doublons."
+            "value": "L’accès au calendrier est nécessaire pour y ajouter les événements de la crèche qui ont été extraits et repérer les doublons."
           }
         },
         "id": {
@@ -226,7 +226,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Serve l’accesso al calendario per aggiungere gli eventi del nido estratti e controllare i duplicati."
+            "value": "Serve l’accesso al calendario per aggiungere gli eventi dell’asilo estratti e controllare i duplicati."
           }
         },
         "ja": {
@@ -244,7 +244,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tilgang til kalenderen trengs for å legge til de uthentede barnehageavtalene og sjekke for duplikater."
+            "value": "Tilgang til kalenderen trengs for å legge til barnehageavtalene appen har funnet, og sjekke for duplikater."
           }
         },
         "nl": {
@@ -262,7 +262,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O acesso ao calendário é necessário para adicionar os eventos extraídos da escolinha e checar duplicados."
+            "value": "O acesso ao calendário é necessário para adicionar os eventos extraídos do calendário da escolinha e verificar se há duplicados."
           }
         },
         "ru": {
@@ -274,7 +274,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Åtkomst till kalendern behövs för att lägga till de hämtade förskolehändelserna och kontrollera dubbletter."
+            "value": "Åtkomst till kalendern behövs för att lägga till de hämtade förskoleaktiviteterna och kontrollera dubbletter."
           }
         },
         "th": {
@@ -286,7 +286,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çıkarılan kreş etkinliklerini eklemek ve yinelenenleri denetlemek için takvim erişimi gerekir."
+            "value": "Algılanan kreş etkinliklerini takviminize eklemek ve yinelenenleri denetlemek için takvim erişimi gerekir."
           }
         },
         "vi": {
@@ -320,13 +320,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je potřeba přístup ke kalendáři, aby bylo možné přidat vyčtené události ze školky."
+            "value": "Je potřeba přístup ke kalendáři, aby bylo možné přidat načtené události ze školky."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adgang til kalenderen er nødvendig for at tilføje de udtrukne begivenheder fra børnehaven."
+            "value": "Adgang til kalenderen er nødvendig for at tilføje de fundne begivenheder fra børnehaven."
           }
         },
         "de": {
@@ -368,7 +368,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’accès au calendrier est nécessaire pour ajouter les événements extraits de la crèche."
+            "value": "L’accès au calendrier est nécessaire pour y ajouter les événements de la crèche qui ont été extraits."
           }
         },
         "id": {
@@ -380,7 +380,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Serve l’accesso al calendario per aggiungere gli eventi del nido estratti."
+            "value": "Serve l’accesso al calendario per aggiungere gli eventi dell’asilo estratti."
           }
         },
         "ja": {
@@ -398,7 +398,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tilgang til kalenderen trengs for å legge til de uthentede barnehageavtalene."
+            "value": "Tilgang til kalenderen trengs for å legge til barnehageavtalene appen har funnet."
           }
         },
         "nl": {
@@ -416,7 +416,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O acesso ao calendário é necessário para adicionar os eventos extraídos da escolinha."
+            "value": "O acesso ao calendário é necessário para adicionar os eventos extraídos do calendário da escolinha."
           }
         },
         "ru": {
@@ -428,7 +428,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Åtkomst till kalendern behövs för att lägga till de hämtade förskolehändelserna."
+            "value": "Åtkomst till kalendern behövs för att lägga till de hämtade förskoleaktiviteterna."
           }
         },
         "th": {
@@ -440,7 +440,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çıkarılan kreş etkinliklerini eklemek için takvim erişimi gerekir."
+            "value": "Algılanan kreş etkinliklerini takviminize eklemek için takvim erişimi gerekir."
           }
         },
         "vi": {
@@ -474,13 +474,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fotoaparát slouží k focení kalendářů a vyčítání událostí."
+            "value": "Fotoaparát slouží k focení kalendářů, ze kterých se načtou události."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kameraet bruges til at tage billeder af kalendere og udtrække begivenheder."
+            "value": "Kameraet bruges til at tage billeder af kalendere og finde begivenhederne på dem."
           }
         },
         "de": {
@@ -552,13 +552,13 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kameraet brukes til å ta bilder av kalendere og hente ut avtaler."
+            "value": "Kameraet brukes til å ta bilder av kalendere og finne avtalene i dem."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De camera wordt gebruikt om agenda’s te fotograferen en afspraken eruit te halen."
+            "value": "De camera wordt gebruikt om kalenders te fotograferen en afspraken eruit te halen."
           }
         },
         "pl": {
@@ -582,7 +582,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kameran används för att fota kalendrar och hämta händelser."
+            "value": "Kameran används för att fota kalendrar och hämta aktiviteter."
           }
         },
         "th": {
@@ -594,7 +594,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kamera, takvim fotoğrafları çekip etkinlikleri çıkarmak için kullanılır."
+            "value": "Kamera, takvim fotoğrafları çekip içlerindeki etkinlikleri okumak için kullanılır."
           }
         },
         "vi": {
@@ -606,7 +606,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用相机拍摄日历照片以提取日程。"
+            "value": "使用相机拍摄日程表照片以提取日程。"
           }
         },
         "zh-Hant": {
