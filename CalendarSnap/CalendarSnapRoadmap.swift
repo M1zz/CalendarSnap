@@ -53,7 +53,7 @@ extension CalendarSnapSpec {
         .init(id: "haptics", status: .planned,
               title: NSLocalizedString("손끝으로 느끼는 반응", comment: "Roadmap item: haptic feedback"),
               detail: NSLocalizedString("일정을 넣거나 저장했을 때 가볍게 떨려서 알려 줘요.", comment: "Roadmap item detail: haptic feedback")),
-        .init(id: "shortcuts", status: .planned,
+        .init(id: "shortcuts", status: .shipped("1.0.6"),
               title: NSLocalizedString("Siri와 단축어", comment: "Roadmap item: Siri and Shortcuts"),
               detail: NSLocalizedString("Siri에게 물어 아이의 오늘 일정을 바로 확인해요.", comment: "Roadmap item detail: Siri and Shortcuts")),
         .init(id: "siri-ai", status: .planned,

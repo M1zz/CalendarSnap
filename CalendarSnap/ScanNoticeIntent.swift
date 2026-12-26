@@ -337,6 +337,7 @@ struct CalendarSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: ScanNoticeIntent(),
             phrases: [
+                "Take a photo of a school notice with \(.applicationName)",
                 "Scan a notice with \(.applicationName)",
                 "Add events from a photo with \(.applicationName)"
             ],
@@ -346,6 +347,7 @@ struct CalendarSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: SuppliesIntent(),
             phrases: [
+                "What should my kids bring in \(.applicationName)",
                 "What to bring \(\.$span) in \(.applicationName)",
                 "Check supplies for \(\.$span) in \(.applicationName)",
                 "What do my kids need in \(.applicationName)"
@@ -356,6 +358,7 @@ struct CalendarSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: UpcomingEventsIntent(),
             phrases: [
+                "What’s on the kids’ schedule in \(.applicationName)",
                 "\(.applicationName) schedule for \(\.$span)",
                 "What's on \(\.$span) in \(.applicationName)",
                 "Check the schedule in \(.applicationName)"
@@ -366,6 +369,7 @@ struct CalendarSnapShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: AddEventsFromTextIntent(),
             phrases: [
+                "Turn a message into events with \(.applicationName)",
                 "Add events from a message with \(.applicationName)"
             ],
             shortTitle: "Add from Message",
