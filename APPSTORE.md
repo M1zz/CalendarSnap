@@ -28,7 +28,7 @@ https://m1zz.github.io/CalendarSnap/
 
 ### 프로모션 텍스트
 
-어린이집에서 받은 달력을 찍기만 하세요. 한 달 일정이 캘린더에 들어가고, 전날 저녁에 준비물 알림이 옵니다. 배우자와 조부모도 같은 일정을 함께 봐요.
+어린이집 달력을 사진 한 장으로 찍으면 한 달 일정이 캘린더에 들어가고, 전날 저녁에 준비물 알림이 옵니다. 여기까지 횟수 제한 없이 무료예요. 가족과 함께 보기와 위젯은 Pro에서 열려요.
 
 ### 설명
 
@@ -57,6 +57,10 @@ https://m1zz.github.io/CalendarSnap/
 홈 화면 위젯으로 다가오는 일정을 바로 확인하세요.
 
 사진 속 글자 인식은 모두 기기 안에서 처리되며, 사진을 따로 서버로 보내지 않습니다.
+Plus · Pro
+사진과 문자로 일정 넣기, 캘린더 등록, 전날 저녁과 당일 아침 알림은 아이 1명까지 횟수 제한 없이 무료입니다.
+Plus: 아이 여러 명, 아이 사진 프로필, 1시간 전과 정각 알림
+Pro: Plus 전부, 초대해서 함께 보기(초대받은 사람은 무료), 홈 화면 위젯
 
 구독 안내
 아이일정 Plus와 Pro 구독은 자동 갱신 구독입니다. 갱신일 24시간 전까지 해지하지 않으면 Apple 계정으로 자동 결제되며, 설정의 구독 관리에서 언제든 해지할 수 있습니다.
@@ -91,7 +95,7 @@ school,events,photo,calendar,scan,family,organizer,class,preschool,pta,newslette
 
 ### 프로모션 텍스트
 
-Photograph the calendar your daycare sends home and the whole month lands in your calendar, with an evening-before reminder to pack what's needed. Share it with family.
+Snap one photo of the daycare calendar. The whole month lands in your calendar, with evening-before reminders, free. Family sharing and widgets are in Pro.
 
 ### 설명
 
@@ -120,6 +124,10 @@ Widget
 See upcoming events right from your Home Screen with the widget.
 
 Text recognition in photos happens entirely on your device. Your photos are never sent to a server.
+Plus · Pro
+Free for one child with no scan limit: add events from photos and messages, save to Calendar, and get evening-before and morning reminders.
+Plus: More than one child · Child photos · Reminders 1 hour before and at event time
+Pro: Everything in Plus · Invite People · Home Screen widgets
 
 Subscriptions
 Kids Schedule Plus and Pro are auto-renewing subscriptions. Payment is charged to your Apple Account, and the subscription renews unless canceled at least 24 hours before the period ends. Manage or cancel anytime in Settings.
@@ -154,7 +162,7 @@ preschool,calendar,school,reminders,scanner,family,sharing,parents,packed lunch,
 
 ### 프로모션 텍스트
 
-Photograph the calendar your nursery sends home and the whole month lands in your calendar, with an evening-before reminder to pack what's needed. Share it with family.
+Snap one photo of the nursery calendar. The whole month lands in your calendar, with evening-before reminders, free. Family sharing and widgets are in Pro.
 
 ### 설명
 
@@ -183,6 +191,10 @@ Widget
 See upcoming events right from your Home Screen with the widget.
 
 Text recognition in photos happens entirely on your device. Your photos are never sent to a server.
+Plus · Pro
+Free for one child with no scan limit: add events from photos and messages, save to Calendar, and get evening-before and morning reminders.
+Plus: More than one child · Child photos · Reminders 1 hour before and at event time
+Pro: Everything in Plus · Invite People · Home Screen widgets
 
 Subscriptions
 Kids Schedule Plus and Pro are auto-renewing subscriptions. Payment is charged to your Apple Account, and the subscription renews unless cancelled at least 24 hours before the period ends. Manage or cancel anytime in Settings.
@@ -217,7 +229,7 @@ https://m1zz.github.io/CalendarSnap/zh-Hans/
 
 ### 프로모션 텍스트
 
-拍下幼儿园发的月历，整月日程就会进入日历，前一天晚上提醒你准备物品。伴侣和祖父母也能一起查看同样的日程。
+拍一张幼儿园月历，整月日程就会进入日历，前一天晚上提醒你准备物品，这些都免费且不限次数。与家人一起查看和小组件在 Pro 中提供。
 
 ### 설명
 
@@ -246,6 +258,10 @@ https://m1zz.github.io/CalendarSnap/zh-Hans/
 通过主屏幕小组件，随时查看即将到来的日程。
 
 照片中的文字识别全部在设备上完成，照片不会被上传到服务器。
+Plus · Pro
+一个孩子可免费使用且不限次数：用照片和短信添加日程、写入日历，以及前一晚和当天早上的提醒。
+Plus: 多个孩子、孩子照片头像、提前 1 小时和日程开始时的提醒
+Pro: Plus 全部功能、邀请他人一起查看、主屏幕小组件
 
 订阅说明
 宝贝日程 Plus 和 Pro 均为自动续期订阅。费用从你的 Apple 账户扣除，除非在当期结束前至少 24 小时取消，否则将自动续期。可随时在“设置”中管理或取消。
@@ -280,7 +296,7 @@ https://m1zz.github.io/CalendarSnap/zh-Hant/
 
 ### 프로모션 텍스트
 
-拍下幼兒園發的月曆，整個月的行程就會進入行事曆，前一天晚上提醒你準備物品。另一半和祖父母也能一起查看相同的行程。
+拍一張幼兒園月曆，整個月的行程就會進入行事曆，前一天晚上提醒你準備物品，這些都免費且不限次數。與家人一起查看和小工具在 Pro 中提供。
 
 ### 설명
 
@@ -309,6 +325,10 @@ https://m1zz.github.io/CalendarSnap/zh-Hant/
 透過主畫面小工具，隨時查看即將到來的行程。
 
 照片中的文字辨識全部在裝置上完成，照片不會上傳到伺服器。
+Plus · Pro
+一個孩子可免費使用且不限次數：用照片和訊息加入行程、寫入行事曆，以及前一晚和當天早上的提醒。
+Plus: 多個孩子、孩子大頭照、1 小時前 · 行程開始時提醒
+Pro: Plus 全部功能、邀請他人一起查看、主畫面小工具
 
 訂閱說明
 寶貝日程 Plus 與 Pro 皆為自動續訂訂閱。費用會從你的 Apple 帳號扣款，除非在當期結束前至少 24 小時取消，否則將自動續訂。可隨時在「設定」中管理或取消。
@@ -343,7 +363,7 @@ https://m1zz.github.io/CalendarSnap/ja/
 
 ### 프로모션 텍스트
 
-保育園でもらった月間予定表を撮るだけ。1か月分の予定がカレンダーに入り、前日の夜に持ち物をお知らせします。配偶者や祖父母とも同じ予定を共有できます。
+保育園の月間予定表を1枚撮るだけ。1か月分の予定がカレンダーに入り、前日の夜に持ち物をお知らせします。ここまで回数制限なく無料です。家族との共有とウィジェットはProで使えます。
 
 ### 설명
 
@@ -372,6 +392,10 @@ https://m1zz.github.io/CalendarSnap/ja/
 ホーム画面のウィジェットで、今後の予定をすぐに確認できます。
 
 写真の文字認識はすべてデバイス内で行われ、写真がサーバーに送信されることはありません。
+Plus · Pro
+子ども1人までは回数制限なく無料です。写真やメッセージからの予定登録、カレンダーへの追加、前日の夜と当日の朝のお知らせが使えます。
+Plus: お子さま複数人、お子さまの写真プロフィール、1時間前・時刻ちょうどの通知
+Pro: Plusのすべて、招待して一緒に見る、ホーム画面ウィジェット
 
 サブスクリプションについて
 こどもスケジュールのPlusとProは自動更新のサブスクリプションです。期間終了の24時間前までに解約しない限り、Apple Accountに自動で請求されます。設定のサブスクリプション管理からいつでも解約できます。
@@ -406,7 +430,7 @@ https://m1zz.github.io/CalendarSnap/ru/
 
 ### 프로모션 텍스트
 
-Сфотографируйте календарь из детского сада — и события месяца окажутся в вашем календаре, а накануне вечером придёт напоминание, что взять с собой. Делитесь с семьёй.
+Одно фото календаря из детского сада, и весь месяц в вашем календаре, а вечером накануне придёт напоминание. Это бесплатно. Доступ для семьи и виджеты есть в Pro.
 
 ### 설명
 
@@ -435,6 +459,10 @@ https://m1zz.github.io/CalendarSnap/ru/
 Ближайшие события видны прямо на экране «Домой».
 
 Распознавание текста на фото полностью происходит на вашем устройстве. Фото не отправляются на сервер.
+Plus · Pro
+Для одного ребёнка бесплатно и без ограничений: события из фото и сообщений, запись в Календарь, напоминания накануне вечером и утром.
+Plus: Несколько детей · Фото в профиле ребёнка · Напоминания за час и в момент начала
+Pro: Всё из Plus · Пригласить · Виджеты на экране «Домой»
 
 Подписки
 Расписание малыша Plus и Pro — подписки с автопродлением. Оплата списывается с вашего Apple Account, а подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
@@ -469,7 +497,7 @@ calendario,recordatorios,colegio,padres,excursión,comida,familia,widget,escáne
 
 ### 프로모션 텍스트
 
-Haz una foto al calendario de la guardería y todo el mes pasa a tu calendario, con un aviso la tarde anterior para preparar lo necesario. Compártelo con tu familia.
+Una foto del calendario de la guardería y todo el mes pasa a tu calendario, con aviso la tarde anterior. Gratis. Compartir en familia y los widgets son de Pro.
 
 ### 설명
 
@@ -498,6 +526,10 @@ Widget
 Consulta los próximos eventos desde la pantalla de inicio con el widget.
 
 El reconocimiento del texto de las fotos se hace por completo en tu dispositivo. Tus fotos nunca se envían a ningún servidor.
+Plus · Pro
+Gratis para un hijo y sin límite de usos: añade eventos desde fotos y mensajes, guárdalos en Calendario y recibe avisos la tarde anterior y por la mañana.
+Plus: Varios peques · Foto de perfil del peque · Recordatorios 1 hora antes y a la hora del evento
+Pro: Todo lo de Plus · Invitar a otras personas · Widgets de la pantalla de inicio
 
 Suscripciones
 Agenda Peques Plus y Pro son suscripciones de renovación automática. El cargo se realiza en tu cuenta de Apple y la suscripción se renueva salvo que la canceles al menos 24 horas antes de que termine el periodo. Puedes gestionarla o cancelarla cuando quieras en Ajustes.
@@ -532,7 +564,7 @@ Kalender,Erinnerung,Kindergarten,Schule,Eltern,Ausflug,Brotdose,Familie,Widget,S
 
 ### 프로모션 텍스트
 
-Fotografiere den Monatskalender der Kita und alle Termine landen in deinem Kalender – mit Erinnerung am Vorabend, was mitzubringen ist. Teile sie mit der Familie.
+Ein Foto vom Kita-Kalender, und der ganze Monat steht in deinem Kalender, mit Erinnerung am Vorabend. Kostenlos. Teilen mit der Familie und Widgets gibt es in Pro.
 
 ### 설명
 
@@ -561,6 +593,10 @@ Widget
 Sieh anstehende Termine direkt auf dem Home-Bildschirm.
 
 Die Texterkennung in Fotos läuft komplett auf deinem Gerät. Deine Fotos werden nie an einen Server gesendet.
+Plus · Pro
+Für ein Kind kostenlos und ohne Limit: Termine aus Fotos und Nachrichten, Eintrag in den Kalender, Erinnerungen am Vorabend und am Morgen.
+Plus: Mehrere Kinder · Kinderfotos im Profil · Erinnerungen 1 Stunde vorher und bei Terminbeginn
+Pro: Alles aus Plus · Personen einladen · Widgets für den Home-Bildschirm
 
 Abonnements
 Kita-Planer Plus und Pro sind Abos mit automatischer Verlängerung. Die Zahlung erfolgt über deinen Apple Account. Das Abo verlängert sich, sofern du nicht mindestens 24 Stunden vor Ablauf des Zeitraums kündigst. Verwalten oder kündigen kannst du es jederzeit in den Einstellungen.
@@ -595,7 +631,7 @@ calendrier,rappels,école,parents,sortie,cantine,famille,widget,scanner,maternel
 
 ### 프로모션 텍스트
 
-Photographiez le calendrier de la crèche : tout le mois arrive dans votre calendrier, avec un rappel la veille au soir de ce qu’il faut apporter. Partagez-le en famille.
+Une photo du calendrier de la crèche et tout le mois arrive dans votre calendrier, avec rappel la veille au soir. Gratuit. Partage familial et widgets avec Pro.
 
 ### 설명
 
@@ -624,6 +660,10 @@ Widget
 Consultez les prochains événements directement depuis l’écran d’accueil.
 
 La reconnaissance du texte des photos s’effectue entièrement sur votre appareil. Vos photos ne sont jamais envoyées à un serveur.
+Plus · Pro
+Gratuit pour un enfant, sans limite : ajoutez des événements depuis des photos et des messages, enregistrez-les dans Calendrier, avec rappels la veille au soir et le matin.
+Plus: Plusieurs enfants · Photo de profil de l'enfant · Rappels 1 heure avant et à l’heure de l’événement
+Pro: Tout ce qu'offre Plus · Inviter des proches · Widgets de l'écran d'accueil
 
 Abonnements
 Agenda Bambin Plus et Pro sont des abonnements à renouvellement automatique. Le paiement est débité sur votre compte Apple, et l’abonnement se renouvelle sauf résiliation au moins 24 heures avant la fin de la période. Gérez-le ou résiliez-le à tout moment dans Réglages.
@@ -658,7 +698,7 @@ calendario,promemoria,scuola,genitori,gita,pranzo,famiglia,widget,scanner,matern
 
 ### 프로모션 텍스트
 
-Fotografa il calendario del nido: tutto il mese arriva nel tuo calendario, con un promemoria la sera prima su cosa portare. Condividilo con la famiglia.
+Una foto al calendario del nido e tutto il mese arriva nel tuo calendario, con promemoria la sera prima. Gratis. Condivisione in famiglia e widget sono in Pro.
 
 ### 설명
 
@@ -687,6 +727,10 @@ Widget
 Controlla i prossimi eventi direttamente dalla schermata Home.
 
 Il riconoscimento del testo nelle foto avviene interamente sul tuo dispositivo. Le tue foto non vengono mai inviate a un server.
+Plus · Pro
+Gratis per un figlio e senza limiti: aggiungi eventi da foto e messaggi, salvali in Calendario e ricevi promemoria la sera prima e la mattina.
+Plus: Più bambini · Foto profilo dei bambini · Promemoria 1 ora prima e all’ora dell’evento
+Pro: Tutto di Plus · Invita altre persone · Widget della schermata Home
 
 Abbonamenti
 Agenda Bimbi Plus e Pro sono abbonamenti a rinnovo automatico. Il pagamento viene addebitato sul tuo Apple Account e l’abbonamento si rinnova se non lo disdici almeno 24 ore prima della scadenza. Puoi gestirlo o disdirlo in qualsiasi momento in Impostazioni.
@@ -721,7 +765,7 @@ calendário,lembretes,creche,escola,pais,passeio,lanche,família,widget,scanner,
 
 ### 프로모션 텍스트
 
-Fotografe o calendário da escolinha e o mês inteiro vai para o seu calendário, com um lembrete na noite anterior do que levar. Compartilhe com a família.
+Uma foto do calendário da escolinha e o mês inteiro vai para o seu calendário, com lembrete na noite anterior. Grátis. Compartilhamento e widgets ficam no Pro.
 
 ### 설명
 
@@ -750,6 +794,10 @@ Widget
 Veja os próximos eventos direto na tela de início.
 
 O reconhecimento de texto nas fotos acontece totalmente no seu dispositivo. Suas fotos nunca são enviadas a um servidor.
+Plus · Pro
+Grátis para um filho e sem limite de uso: adicione eventos a partir de fotos e mensagens, salve no Calendário e receba lembretes na noite anterior e de manhã.
+Plus: Várias crianças · Foto de perfil da criança · Lembretes 1 hora antes e no horário do evento
+Pro: Tudo do Plus · Convidar pessoas · Widgets da Tela de Início
 
 Assinaturas
 Agenda Kids Plus e Pro são assinaturas com renovação automática. A cobrança é feita na sua Conta Apple e a assinatura é renovada, a menos que você cancele pelo menos 24 horas antes do fim do período. Gerencie ou cancele quando quiser em Ajustes.
@@ -784,7 +832,7 @@ https://m1zz.github.io/CalendarSnap/th/
 
 ### 프로모션 텍스트
 
-ถ่ายปฏิทินที่โรงเรียนส่งมา กำหนดการทั้งเดือนจะเข้าปฏิทินของคุณ พร้อมแจ้งเตือนเย็นวันก่อนให้เตรียมของ แชร์ให้ครอบครัวดูด้วยกันได้
+ถ่ายปฏิทินที่โรงเรียนส่งมารูปเดียว กำหนดการทั้งเดือนจะเข้าปฏิทิน พร้อมแจ้งเตือนเย็นวันก่อนให้เตรียมของ ใช้ฟรีไม่จำกัดครั้ง การดูร่วมกับครอบครัวและวิดเจ็ตอยู่ใน Pro
 
 ### 설명
 
@@ -813,6 +861,10 @@ https://m1zz.github.io/CalendarSnap/th/
 ดูกำหนดการที่กำลังจะถึงได้ทันทีจากหน้าจอโฮม
 
 การอ่านข้อความจากรูปถ่ายทำงานทั้งหมดในอุปกรณ์ของคุณ รูปถ่ายไม่ถูกส่งไปยังเซิร์ฟเวอร์
+Plus · Pro
+ใช้ฟรีไม่จำกัดจำนวนครั้งสำหรับลูก 1 คน: เพิ่มกิจกรรมจากรูปและข้อความ บันทึกลงปฏิทิน และรับการเตือนคืนก่อนหน้าและเช้าวันงาน
+Plus: ลูกหลายคน · รูปโปรไฟล์ลูก · แจ้งเตือนก่อน 1 ชั่วโมงและเมื่อถึงเวลาเริ่ม
+Pro: ทุกอย่างใน Plus · ชวนคนอื่นมาดูด้วยกัน · วิดเจ็ตบนหน้าจอโฮม
 
 การสมัครสมาชิก
 ตารางลูกน้อย Plus และ Pro เป็นการสมัครสมาชิกที่ต่ออายุอัตโนมัติ ระบบจะเรียกเก็บเงินจากบัญชี Apple ของคุณและต่ออายุเว้นแต่จะยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบ จัดการหรือยกเลิกได้ทุกเมื่อในการตั้งค่า
@@ -847,7 +899,7 @@ nhắc nhở,phụ huynh,đón đưa,dã ngoại,cơm hộp,gia đình,widget,qu
 
 ### 프로모션 텍스트
 
-Chụp lịch trường mầm non gửi về, cả tháng sẽ vào lịch của bạn, kèm nhắc tối hôm trước để chuẩn bị đồ. Chia sẻ cho cả nhà cùng xem.
+Chụp một tấm lịch trường mầm non, cả tháng sẽ vào lịch của bạn, kèm nhắc tối hôm trước để chuẩn bị đồ. Miễn phí. Xem chung với gia đình và tiện ích có trong Pro.
 
 ### 설명
 
@@ -876,6 +928,10 @@ Widget
 Xem các sự kiện sắp tới ngay trên Màn hình chính.
 
 Việc nhận dạng chữ trong ảnh hoàn toàn diễn ra trên thiết bị của bạn. Ảnh không bao giờ được gửi lên máy chủ.
+Plus · Pro
+Miễn phí và không giới hạn số lần cho một con: thêm lịch từ ảnh và tin nhắn, lưu vào Lịch, nhắc vào tối hôm trước và sáng hôm đó.
+Plus: Nhiều bé · Ảnh đại diện của bé · Nhắc trước 1 giờ và khi bắt đầu
+Pro: Mọi thứ trong Plus · Mời người khác cùng xem · Tiện ích trên Màn hình chính
 
 Gói đăng ký
 Lịch Của Bé Plus và Pro là các gói đăng ký tự động gia hạn. Phí được tính vào Tài khoản Apple của bạn và tự gia hạn trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ hạn kết thúc. Bạn có thể quản lý hoặc hủy bất cứ lúc nào trong Cài đặt.
@@ -910,7 +966,7 @@ kalendář,připomínky,jesle,škola,rodiče,výlet,svačina,rodina,widget,skene
 
 ### 프로모션 텍스트
 
-Vyfoťte kalendář ze školky a celý měsíc se objeví ve vašem kalendáři, večer předem přijde připomínka, co vzít s sebou. Sdílejte ho s rodinou.
+Jedna fotka kalendáře ze školky a celý měsíc máte v kalendáři, večer předem přijde připomínka. Zdarma. Sdílení s rodinou a widgety jsou v Pro.
 
 ### 설명
 
@@ -939,6 +995,10 @@ Widget
 Nadcházející události uvidíte rovnou na ploše.
 
 Rozpoznávání textu na fotkách probíhá celé ve vašem zařízení. Vaše fotky se nikdy neodesílají na žádný server.
+Plus · Pro
+Pro jedno dítě zdarma a bez omezení: události z fotek a zpráv, uložení do Kalendáře, připomenutí večer předem a ráno.
+Plus: Víc dětí · Fotka dítěte v profilu · Připomínky hodinu předem a v čas události
+Pro: Vše z Plus · Pozvat ke sdílení · Widgety na ploše
 
 Předplatné
 Rozvrh školky Plus a Pro jsou automaticky obnovovaná předplatná. Platba se strhává z vašeho účtu Apple a předplatné se obnoví, pokud ho nezrušíte alespoň 24 hodin před koncem období. Spravovat nebo zrušit ho můžete kdykoli v Nastavení.
@@ -973,7 +1033,7 @@ påmindelser,vuggestue,skole,forældre,udflugt,madpakke,familie,widget,scanner,s
 
 ### 프로모션 텍스트
 
-Tag et billede af kalenderen fra børnehaven, og hele måneden lander i din kalender med en påmindelse aftenen før om, hvad der skal med. Del den med familien.
+Ét billede af kalenderen fra børnehaven, og hele måneden lander i din kalender med påmindelse aftenen før. Gratis. Deling med familien og widgets findes i Pro.
 
 ### 설명
 
@@ -1002,6 +1062,10 @@ Widget
 Se de kommende begivenheder direkte fra hjemmeskærmen.
 
 Tekstgenkendelsen i billeder foregår helt på din enhed. Dine billeder sendes aldrig til en server.
+Plus · Pro
+Gratis for ét barn og uden grænse: tilføj begivenheder fra fotos og beskeder, gem dem i Kalender, og få påmindelser aftenen før og om morgenen.
+Plus: Flere børn · Profilbillede af barnet · Påmindelser 1 time før og ved start
+Pro: Alt i Plus · Inviter andre til at se med · Widgets på hjemmeskærmen
 
 Abonnementer
 Børneskema Plus og Pro er abonnementer, der fornyes automatisk. Betalingen trækkes på din Apple-konto, og abonnementet fornyes, medmindre du opsiger det mindst 24 timer før perioden slutter. Administrer eller opsig når som helst i Indstillinger.
@@ -1036,7 +1100,7 @@ https://m1zz.github.io/CalendarSnap/el/
 
 ### 프로모션 텍스트
 
-Φωτογράφισε το ημερολόγιο του παιδικού σταθμού και όλος ο μήνας μπαίνει στο ημερολόγιό σου, με υπενθύμιση το προηγούμενο βράδυ για το τι να φέρεις.
+Μία φωτογραφία του ημερολογίου του παιδικού σταθμού και όλος ο μήνας μπαίνει στο ημερολόγιό σου, με υπενθύμιση το προηγούμενο βράδυ. Δωρεάν. Κοινή χρήση και widget: Pro.
 
 ### 설명
 
@@ -1065,6 +1129,10 @@ https://m1zz.github.io/CalendarSnap/el/
 Δες τα επερχόμενα συμβάντα κατευθείαν από την αρχική οθόνη.
 
 Η αναγνώριση κειμένου στις φωτογραφίες γίνεται εξ ολοκλήρου στη συσκευή σου. Οι φωτογραφίες σου δεν στέλνονται ποτέ σε διακομιστή.
+Plus · Pro
+Δωρεάν για ένα παιδί και χωρίς όριο: προσθήκη γεγονότων από φωτογραφίες και μηνύματα, αποθήκευση στο Ημερολόγιο, υπενθυμίσεις το προηγούμενο βράδυ και το πρωί.
+Plus: Περισσότερα παιδιά · Φωτογραφία προφίλ παιδιού · Υπενθυμίσεις 1 ώρα πριν και την ώρα του συμβάντος
+Pro: Όλα όσα έχει το Plus · Πρόσκληση · Widget στην οθόνη Αφετηρίας
 
 Συνδρομές
 Οι συνδρομές Πρόγραμμα Παιδιού Plus και Pro ανανεώνονται αυτόματα. Η χρέωση γίνεται στον λογαριασμό Apple σου και η συνδρομή ανανεώνεται, εκτός αν την ακυρώσεις τουλάχιστον 24 ώρες πριν λήξει η περίοδος. Μπορείς να τη διαχειριστείς ή να την ακυρώσεις οποτεδήποτε από τις Ρυθμίσεις.
@@ -1099,7 +1167,7 @@ kalenteri,muistutus,eskari,koulu,vanhemmat,retki,eväät,perhe,widget,skanneri,r
 
 ### 프로모션 텍스트
 
-Ota kuva päiväkodin kalenterista, niin koko kuukausi siirtyy kalenteriisi ja edellisenä iltana muistutus kertoo, mitä pitää ottaa mukaan. Jaa se perheen kanssa.
+Yksi kuva päiväkodin kalenterista, ja koko kuukausi siirtyy kalenteriisi muistutuksineen edellisenä iltana. Ilmaiseksi. Perhejako ja widgetit kuuluvat Pro-tilaukseen.
 
 ### 설명
 
@@ -1128,6 +1196,10 @@ Widget
 Näe tulevat tapahtumat suoraan kotinäytöltä.
 
 Kuvien tekstintunnistus tapahtuu kokonaan laitteellasi. Kuviasi ei koskaan lähetetä palvelimelle.
+Plus · Pro
+Yhdelle lapselle ilmainen ilman käyttörajaa: tapahtumat kuvista ja viesteistä, tallennus Kalenteriin sekä muistutukset edellisenä iltana ja aamulla.
+Plus: Useampi lapsi · Lapsen profiilikuva · Muistutukset tuntia ennen ja tapahtuman alkaessa
+Pro: Kaikki Plusin ominaisuudet · Kutsu mukaan · Koti-valikon widgetit
 
 Tilaukset
 Lapsen aikataulu Plus ja Pro ovat automaattisesti uusiutuvia tilauksia. Maksu veloitetaan Apple-tililtäsi, ja tilaus uusiutuu, ellei sitä peruta vähintään 24 tuntia ennen jakson päättymistä. Hallitse tai peru tilaus milloin tahansa Asetuksissa.
@@ -1162,7 +1234,7 @@ kalender,pengingat,paud,sekolah,orang tua,karyawisata,bekal,keluarga,widget,pemi
 
 ### 프로모션 텍스트
 
-Foto kalender dari sekolah, dan acara sebulan penuh masuk ke kalender Anda, lengkap dengan pengingat malam sebelumnya soal barang yang perlu dibawa. Bagikan ke keluarga.
+Satu foto kalender sekolah, dan acara sebulan penuh masuk ke kalender Anda, dengan pengingat malam sebelumnya. Gratis. Berbagi dengan keluarga dan widget ada di Pro.
 
 ### 설명
 
@@ -1191,6 +1263,10 @@ Widget
 Lihat acara mendatang langsung dari layar utama.
 
 Pengenalan teks pada foto berlangsung sepenuhnya di perangkat Anda. Foto Anda tidak pernah dikirim ke server.
+Plus · Pro
+Gratis untuk satu anak tanpa batas pemakaian: tambahkan acara dari foto dan pesan, simpan ke Kalender, dan dapatkan pengingat malam sebelumnya serta pagi harinya.
+Plus: Beberapa anak · Foto profil anak · Pengingat 1 jam sebelumnya dan saat acara dimulai
+Pro: Semua fitur Plus · Undang untuk Melihat Bersama · Widget Layar Utama
 
 Langganan
 Jadwal Si Kecil Plus dan Pro adalah langganan yang diperpanjang otomatis. Pembayaran ditagihkan ke Akun Apple Anda dan langganan diperpanjang kecuali dibatalkan paling lambat 24 jam sebelum periode berakhir. Kelola atau batalkan kapan saja di Pengaturan.
@@ -1225,7 +1301,7 @@ påminnelse,skole,foreldre,tur,matpakke,familie,widget,skanner,avdeling,bestefor
 
 ### 프로모션 텍스트
 
-Ta bilde av kalenderen fra barnehagen, så havner hele måneden i kalenderen din, med en påminnelse kvelden før om hva som skal med. Del den med familien.
+Ett bilde av kalenderen fra barnehagen, så havner hele måneden i kalenderen din, med påminnelse kvelden før. Gratis. Deling med familien og widgeter er i Pro.
 
 ### 설명
 
@@ -1254,6 +1330,10 @@ Widget
 Se de kommende avtalene rett fra hjemskjermen.
 
 Tekstgjenkjenningen i bilder skjer helt på enheten din. Bildene dine sendes aldri til en server.
+Plus · Pro
+Gratis for ett barn og uten grense: legg til hendelser fra bilder og meldinger, lagre dem i Kalender, og få påminnelser kvelden før og om morgenen.
+Plus: Flere barn · Profilbilde av barnet · Påminnelser 1 time før og ved start
+Pro: Alt i Plus · Inviter andre til å se med · Widgeter på Hjem-skjermen
 
 Abonnementer
 Barneplan Plus og Pro er abonnementer som fornyes automatisk. Betalingen belastes Apple-kontoen din, og abonnementet fornyes med mindre du sier det opp minst 24 timer før perioden er over. Administrer eller si opp når som helst i Innstillinger.
@@ -1288,7 +1368,7 @@ kinderdagverblijf,peuterspeelzaal,school,ouders,herinnering,schoolreisje,gezin,w
 
 ### 프로모션 텍스트
 
-Fotografeer de kalender van de opvang en de hele maand staat in je agenda, met de avond ervoor een herinnering wat er mee moet. Deel hem met je gezin.
+Eén foto van de kalender van de opvang en de hele maand staat in je agenda, met de avond ervoor een herinnering. Gratis. Delen met je gezin en widgets zitten in Pro.
 
 ### 설명
 
@@ -1317,6 +1397,10 @@ Widget
 Bekijk aankomende afspraken direct op je beginscherm.
 
 Tekstherkenning in foto’s gebeurt volledig op je apparaat. Je foto’s worden nooit naar een server gestuurd.
+Plus · Pro
+Gratis voor één kind en zonder limiet: voeg afspraken toe vanuit foto's en berichten, bewaar ze in Agenda en krijg herinneringen de avond ervoor en 's ochtends.
+Plus: Meer kinderen · Profielfoto van je kind · Herinneringen 1 uur van tevoren en op het tijdstip zelf
+Pro: Alles uit Plus · Nodig mensen uit · Widgets op het beginscherm
 
 Abonnementen
 Kinderplanner Plus en Pro zijn automatisch verlengende abonnementen. De betaling loopt via je Apple Account en het abonnement wordt verlengd tenzij je minstens 24 uur voor het einde van de periode opzegt. Beheer of zeg op wanneer je wilt in Instellingen.
@@ -1351,7 +1435,7 @@ kalendarz,przypomnienia,rodzice,wycieczka,śniadanie,rodzina,widżet,skaner,grup
 
 ### 프로모션 텍스트
 
-Zrób zdjęcie kalendarza z przedszkola, a cały miesiąc trafi do Twojego kalendarza, z przypomnieniem wieczorem dzień wcześniej, co zabrać. Udostępnij go rodzinie.
+Jedno zdjęcie kalendarza z przedszkola, a cały miesiąc trafia do Twojego kalendarza, z przypomnieniem wieczorem dzień wcześniej. Za darmo. Udostępnianie i widżety: Pro.
 
 ### 설명
 
@@ -1380,6 +1464,10 @@ Widżet
 Zobacz nadchodzące wydarzenia prosto z ekranu początkowego.
 
 Rozpoznawanie tekstu na zdjęciach odbywa się w całości na Twoim urządzeniu. Twoje zdjęcia nigdy nie są wysyłane na serwer.
+Plus · Pro
+Dla jednego dziecka za darmo i bez limitu: wydarzenia ze zdjęć i wiadomości, zapis w Kalendarzu, przypomnienia wieczorem dzień wcześniej i rano.
+Plus: Kilkoro dzieci · Zdjęcie profilowe dziecka · Przypomnienia godzinę przed i przy rozpoczęciu
+Pro: Wszystko z Plus · Zaproś do udostępniania · Widżety na ekranie głównym
 
 Subskrypcje
 Plan Malucha Plus i Pro to subskrypcje odnawiane automatycznie. Opłata jest pobierana z Twojego konta Apple, a subskrypcja odnawia się, jeśli nie anulujesz jej co najmniej 24 godziny przed końcem okresu. Zarządzaj nią lub anuluj ją w dowolnej chwili w Ustawieniach.
@@ -1414,7 +1502,7 @@ påminnelser,skola,föräldrar,utflykt,matlåda,familj,widget,skanner,avdelning,
 
 ### 프로모션 텍스트
 
-Fota kalendern från förskolan, så hamnar hela månaden i din kalender, med en påminnelse kvällen före om vad som ska med. Dela den med familjen.
+En bild på kalendern från förskolan, så hamnar hela månaden i din kalender, med påminnelse kvällen före. Gratis. Delning med familjen och widgetar finns i Pro.
 
 ### 설명
 
@@ -1443,6 +1531,10 @@ Widget
 Se kommande händelser direkt från hemskärmen.
 
 Textigenkänningen i bilder sker helt på din enhet. Dina bilder skickas aldrig till någon server.
+Plus · Pro
+Gratis för ett barn och utan gräns: lägg till händelser från bilder och meddelanden, spara i Kalender och få påminnelser kvällen innan och på morgonen.
+Plus: Flera barn · Profilbild på barnet · Påminnelser 1 timme före och vid starttiden
+Pro: Allt i Plus · Bjud in till delning · Widgetar på hemskärmen
 
 Prenumerationer
 Barnschema Plus och Pro är prenumerationer som förnyas automatiskt. Betalningen dras från ditt Apple-konto och prenumerationen förnyas om du inte avslutar den minst 24 timmar innan perioden slutar. Hantera eller avsluta när som helst i Inställningar.
@@ -1477,7 +1569,7 @@ hatırlatıcı,anaokulu,okul,veli,gezi,beslenme,aile,widget,tarayıcı,sınıf,a
 
 ### 프로모션 텍스트
 
-Kreşin gönderdiği takvimin fotoğrafını çekin, tüm ay takviminize eklensin; bir gün önce akşam neyin getirileceği hatırlatılsın. Aile ile paylaşın.
+Kreş takviminin tek bir fotoğrafını çekin, tüm ay takviminize eklensin ve önceki akşam hatırlatma gelsin. Ücretsiz. Aileyle paylaşım ve araç takımları Pro'da.
 
 ### 설명
 
@@ -1506,6 +1598,10 @@ Widget
 Yaklaşan etkinlikleri ana ekrandan hemen görün.
 
 Fotoğraflardaki metin tanıma tamamen cihazınızda gerçekleşir. Fotoğraflarınız hiçbir zaman bir sunucuya gönderilmez.
+Plus · Pro
+Bir çocuk için ücretsiz ve sınırsız: fotoğraf ve mesajlardan etkinlik ekleyin, Takvim'e kaydedin, önceki akşam ve sabah hatırlatmaları alın.
+Plus: Birden fazla çocuk · Çocuğun profil fotoğrafı · 1 saat önce ve etkinlik saatinde hatırlatma
+Pro: Plus'taki her şey · Davet Et ve Paylaş · Ana ekran araç takımları
 
 Abonelikler
 Çocuk Takvimi Plus ve Pro otomatik yenilenen aboneliklerdir. Ödeme Apple Hesabınızdan alınır ve dönem bitmeden en az 24 saat önce iptal edilmezse abonelik yenilenir. Ayarlar'dan istediğiniz zaman yönetebilir veya iptal edebilirsiniz.
@@ -1540,7 +1636,7 @@ https://m1zz.github.io/CalendarSnap/ar/
 
 ### 프로모션 텍스트
 
-صوّر التقويم الذي ترسله الحضانة، فتنتقل مواعيد الشهر كله إلى تقويمك، مع تذكير في المساء السابق بما يجب تجهيزه. وشارك الجدول مع عائلتك.
+صورة واحدة لتقويم الحضانة، فتنتقل مواعيد الشهر كله إلى تقويمك مع تذكير في المساء السابق بما يجب تجهيزه. مجانًا. المشاركة مع العائلة والأدوات المصغّرة في Pro.
 
 ### 설명
 
@@ -1569,6 +1665,10 @@ https://m1zz.github.io/CalendarSnap/ar/
 شاهد المواعيد القادمة مباشرة من الشاشة الرئيسية.
 
 قراءة النص في الصور تتم كلها على جهازك، ولا نرسل صورك إلى أي خادم.
+Plus · Pro
+مجانًا لطفل واحد وبلا حدّ للاستخدام: أضف المواعيد من الصور والرسائل، واحفظها في التقويم، مع تذكير مساء اليوم السابق وصباح اليوم نفسه.
+Plus: أكثر من طفل · صور الأطفال · تذكير قبل الموعد بساعة وعند بدئه
+Pro: كل ما في Plus · ادعُ من يتابع معك · أدوات الشاشة الرئيسية
 
 الاشتراكات
 جدول أطفالي Plus وPro اشتراكان يتجددان تلقائيًا. يُخصم المبلغ من حساب Apple، ويتجدد الاشتراك ما لم يُلغَ قبل 24 ساعة على الأقل من نهاية الفترة. يمكنك إدارة الاشتراك أو إلغاؤه في أي وقت من الإعدادات.
