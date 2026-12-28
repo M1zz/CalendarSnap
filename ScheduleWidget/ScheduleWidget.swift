@@ -62,10 +62,18 @@ struct ScheduleWidgetEntryView: View {
     }
 
     /// 누르면 앱이 Pro 페이월을 연다 (→ ContentView.onOpenURL).
+    /// **맛보기**: 자물쇠 한 줄만 두지 않고 내 다음 일정의 제목 한 줄을 보여 준다.
+    /// 언제인지 · 누구 일정인지 · 그다음 일정은 Pro 에서 열린다.
     private var lockedView: some View {
         VStack(alignment: .leading, spacing: 6) {
             header
             Spacer(minLength: 0)
+            if let next = entry.events.first {
+                Text(next.title)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Palette.ink)
+                    .lineLimit(1)
+            }
             Label {
                 Text("아이일정 Pro에서 열려요")
                     .font(.body.weight(.semibold))
