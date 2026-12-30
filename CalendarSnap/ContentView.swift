@@ -616,6 +616,8 @@ struct ContentView: View {
                                         expandedEventID = expandedEventID == event.id ? nil : event.id
                                     }
                                 }
+                                // 카메라 기법 · 초점 이동: 한 줄을 펼쳐 고치는 동안 나머지 줄이 물러난다
+                                .leeoFocus(expandedEventID == event.id, active: expandedEventID != nil)
                                 .listRowBackground(Palette.card)
                                 .swipeActions(edge: .trailing) {
                                     Button(role: .destructive) {
@@ -1142,6 +1144,8 @@ extension ContentView {
             }
             .scrollContentBackground(.hidden)
             .background(Palette.paper)
+            // 카메라 기법 · 피사계 심도: 붙여넣기 · 일정 추가 · 설정 · 요금제 창이 뜬 동안 뒤 화면이 물러난다
+            .leeoDepth(showPasteText || showAddEvent || showSettings || paywall != nil)
             #if DEBUG
             .task(id: scanned.isEmpty) {
                 guard ScreenshotDemo.screen == "events", let first = scanned.first?.id else { return }

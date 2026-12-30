@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 /// 추출·저장된 일정을 월간 달력 그리드로 보여주는 화면 (달력 탭).
 /// 일정이 있는 날에는 점이 표시되고, 날짜를 누르면 아래에 그날 일정이 나옵니다.
@@ -29,6 +30,7 @@ struct LegacyMonthCalendarView: View {
     @State private var lastListOffset: CGFloat = 0
     private let router = ScanRouter.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var calendar: Calendar { .app }
@@ -49,9 +51,9 @@ struct LegacyMonthCalendarView: View {
                 weekdayHeader
                 Group {
                     if isWeekMode {
-                        weekGrid
+                        weekGrid.leeoPan(weekPanIndex)
                     } else {
-                        monthGrid
+                        monthGrid.leeoPan(monthPanIndex)
                     }
                 }
                 .padding(.horizontal, 8)
@@ -258,6 +260,19 @@ struct LegacyMonthCalendarView: View {
         let anchor = selectedDay ?? displayedMonth
         guard let interval = calendar.dateInterval(of: .weekOfYear, for: anchor) else { return [] }
         return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: interval.start) }
+    }
+
+    // 카메라 기법 · 옆으로 돌리기: 앞뒤 주 · 달은 같은 달력의 옆자리다. 뒤로 가면 뒤쪽에서 들어온다.
+    private var weekPanIndex: Int {
+        let weeks = calendar.dateComponents([.weekOfYear], from: Date(timeIntervalSinceReferenceDate: 0),
+                                            to: weekDays.first ?? displayedMonth).weekOfYear ?? 0
+        return layoutDirection == .rightToLeft ? -weeks : weeks
+    }
+
+    private var monthPanIndex: Int {
+        let parts = calendar.dateComponents([.year, .month], from: displayedMonth)
+        let months = (parts.year ?? 0) * 12 + (parts.month ?? 0)
+        return layoutDirection == .rightToLeft ? -months : months
     }
 
     private var weekGrid: some View {
