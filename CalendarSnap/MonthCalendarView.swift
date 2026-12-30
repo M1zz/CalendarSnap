@@ -94,7 +94,7 @@ struct MonthCalendarView<Header: View>: View {
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("한 달 일정을 자동으로 추출해\n캘린더에 한 번에 추가하고 알림을 보내드려요.")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Palette.inkSub)
             if let onAddEvent {
                 Button {
@@ -144,7 +144,7 @@ struct MonthCalendarView<Header: View>: View {
         } label: {
             VStack(alignment: .leading, spacing: 10) {
                 Text(title)
-                    .font(.subheadline.weight(.heavy))
+                    .font(.body.weight(.heavy))
                     .accessibilityAddTraits(.isHeader)
                 ForEach(events) { event in
                     HStack(alignment: .top, spacing: 10) {
@@ -156,7 +156,7 @@ struct MonthCalendarView<Header: View>: View {
                             Text(event.supplies)
                                 .font(.title3.bold())
                             Text(packingLine(event, day: day))
-                                .font(.subheadline)
+                                .font(.body)
                         }
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
@@ -211,7 +211,7 @@ struct MonthCalendarView<Header: View>: View {
             HStack(spacing: 6) {
                 ChildAvatarView(name: name, children: registeredChildren, size: 22)
                 Text(label)
-                    .font(.subheadline.weight(isSelected ? .semibold : .regular))
+                    .font(.body.weight(isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? Palette.ink : Palette.inkSub)
             }
             .padding(.leading, 6)
@@ -307,7 +307,7 @@ struct MonthCalendarView<Header: View>: View {
                 displayedMonth = Date()
                 selectedDay = calendar.startOfDay(for: Date())
             }
-            .font(.subheadline.weight(.semibold))
+            .font(.body.weight(.semibold))
             .frame(minWidth: 44, minHeight: 44)
             Button { moveMonth(-1) } label: {
                 Image(systemName: "chevron.backward").frame(width: 44, height: 44).contentShape(Rectangle())
@@ -340,7 +340,7 @@ struct MonthCalendarView<Header: View>: View {
             ForEach(0..<7, id: \.self) { column in
                 let weekday = (calendar.firstWeekday - 1 + column) % 7 + 1
                 Text(calendar.veryShortStandaloneWeekdaySymbols[weekday - 1])
-                    .font(.caption2.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(restDayColor(weekday) ?? Palette.inkSub)
                     .frame(maxWidth: .infinity)
             }
@@ -542,7 +542,7 @@ struct MonthCalendarView<Header: View>: View {
     private func nextEventRow(_ next: ScannedEvent) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("다음 일정")
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .foregroundStyle(Palette.inkSub)
                 .accessibilityAddTraits(.isHeader)
             HStack(alignment: .top, spacing: 12) {
@@ -555,7 +555,7 @@ struct MonthCalendarView<Header: View>: View {
                         .font(.headline)
                         .foregroundStyle(Palette.ink)
                     Text(next.date, format: .dateTime.month().day().weekday().inApp)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Palette.inkSub)
                     if !next.supplies.isEmpty {
                         NoteChip(text: next.supplies)
@@ -612,7 +612,7 @@ struct MonthCalendarView<Header: View>: View {
                     }
                 }
                 Text(timeText(event))
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Palette.inkSub)
                 if !event.supplies.isEmpty {
                     NoteChip(text: event.supplies)

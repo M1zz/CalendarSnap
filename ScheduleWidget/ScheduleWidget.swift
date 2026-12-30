@@ -101,7 +101,7 @@ struct ScheduleWidgetEntryView: View {
                 .foregroundStyle(Palette.inkSub)
                 .accessibilityHidden(true)
             Text("달력을 찍어\n일정을 등록하세요")
-                .font(.caption2)
+                .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Palette.inkSub)
         }
@@ -120,45 +120,50 @@ struct ScheduleWidgetEntryView: View {
                             .frame(width: 8, height: 8)
                             .accessibilityHidden(true)
                         Text(next.childName)
-                            .font(.caption2.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Palette.ink)
                     }
                 }
+                // 글자가 본문 크기라 아이 이름이 있으면 제목은 한 줄만 들어간다.
                 Text(next.title)
                     .font(.headline)
-                    .lineLimit(2)
+                    .lineLimit(next.childName.isEmpty ? 2 : 1)
                 Text(next.date, format: .dateTime.month().day().hour().minute().inApp)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Palette.inkSub)
+                    .lineLimit(2)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
     private var mediumView: some View {
-        // 머리말이 본문 크기라, 일정 세 줄이 그대로 들어가게 줄 사이를 좁힌다.
-        VStack(alignment: .leading, spacing: 3) {
+        // 모든 글자가 본문 크기라 일정은 가장 가까운 둘만 보인다(셋이면 칸을 넘친다).
+        VStack(alignment: .leading, spacing: 5) {
             header
-            ForEach(entry.events.prefix(3)) { event in
+            ForEach(entry.events.prefix(2)) { event in
                 HStack(spacing: 8) {
                     RoundedRectangle(cornerRadius: 2)
                         .fill(event.color(children: children))
-                        .frame(width: 3, height: 26)
+                        .frame(width: 3, height: 38)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 1) {
                         HStack(spacing: 4) {
                             if !event.childName.isEmpty {
                                 Text(event.childName)
-                                    .font(.caption2.weight(.semibold))
+                                    .font(.body.weight(.semibold))
                                     .foregroundStyle(Palette.ink)
+                                    .lineLimit(1)
+                                    .layoutPriority(1)
                             }
                             Text(event.title)
-                                .font(.subheadline.weight(.medium))
+                                .font(.body.weight(.medium))
                                 .lineLimit(1)
                         }
                         Text(event.date, format: .dateTime.month().day().weekday().hour().minute().inApp)
-                            .font(.caption2)
+                            .font(.body)
                             .foregroundStyle(Palette.inkSub)
+                            .lineLimit(1)
                     }
                     Spacer(minLength: 0)
                 }

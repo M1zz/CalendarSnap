@@ -186,7 +186,7 @@ struct LegacyMonthCalendarView: View {
                 displayedMonth = .appNow
                 selectedDay = calendar.startOfDay(for: .appNow)
             }
-            .font(.subheadline)
+            .font(.body)
             Button { moveMonth(1) } label: { Image(systemName: "chevron.forward") }
                 .accessibilityLabel(isWeekMode ? Text("다음 주") : Text("다음 달"))
         }
@@ -211,7 +211,7 @@ struct LegacyMonthCalendarView: View {
             ForEach(0..<7, id: \.self) { column in
                 let weekday = (calendar.firstWeekday - 1 + column) % 7 + 1
                 Text(calendar.veryShortStandaloneWeekdaySymbols[weekday - 1])
-                    .font(.caption2.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(restDayColor(weekday).map(AnyShapeStyle.init) ?? AnyShapeStyle(.secondary))
                     .frame(maxWidth: .infinity)
             }
@@ -391,16 +391,16 @@ struct LegacyMonthCalendarView: View {
                     Section("다음 일정") {
                         rowLayout {
                             Text(next.date, format: .dateTime.month().day().weekday().inApp)
-                                .font(.caption.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(.tint)
                                 .frame(width: typeSize.isAccessibilitySize ? nil : 64, alignment: .leading)
                                 .padding(.top, 1)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(next.title)
-                                    .font(.subheadline.weight(.medium))
+                                    .font(.body.weight(.medium))
                                 if !next.notes.isEmpty {
                                     Text(next.notes)
-                                        .font(.caption)
+                                        .font(.body)
                                         .foregroundStyle(.secondary)
                                 }
                             }
@@ -443,7 +443,7 @@ struct LegacyMonthCalendarView: View {
                 .foregroundStyle(dayOffset(day) == 0 ? AnyShapeStyle(.tint)
                                                              : AnyShapeStyle(.primary))
             Text(day, format: dateFormat)
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -506,7 +506,7 @@ struct LegacyMonthCalendarView: View {
                 HStack(spacing: 6) {
                     if !event.childName.isEmpty {
                         Text(event.childName)
-                            .font(.caption.weight(.semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(registeredChildren.contains(event.childName) ? Palette.kidInk : Palette.paper)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 2)
@@ -523,7 +523,7 @@ struct LegacyMonthCalendarView: View {
                 }
                 if !event.notes.isEmpty {
                     Text(event.notes)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             }

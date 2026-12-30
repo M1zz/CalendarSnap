@@ -1362,7 +1362,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – ryhmä"
+            "value" : "%@-ryhmä"
           }
         },
         "fr" : {
@@ -1440,7 +1440,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Sınıf"
+            "value" : "%@ Sınıfı"
           }
         },
         "vi" : {
@@ -11502,7 +11502,7 @@
         }
       }
     },
-    "사진 %lld장 — 좌우로 넘겨보고, 탭하면 크게 볼 수 있어요." : {
+    "사진 %lld장. 좌우로 넘겨보고, 탭하면 크게 볼 수 있어요." : {
       "localizations" : {
         "ar" : {
           "variations" : {
@@ -11549,7 +11549,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotky: %lld – listujte posunutím, klepnutím zvětšíte."
+            "value" : "Fotky: %lld. Listujte posunutím, klepnutím zvětšíte."
           }
         },
         "da" : {
@@ -11558,13 +11558,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld billede – tryk på det for at forstørre."
+                  "value" : "%lld billede. Tryk på det for at forstørre."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld billeder – stryg for at bladre, tryk for at forstørre."
+                  "value" : "%lld billeder. Stryg for at bladre, tryk for at forstørre."
                 }
               }
             }
@@ -11576,13 +11576,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Foto – tippe darauf, um es zu vergrößern."
+                  "value" : "%lld Foto. Tippe darauf, um es zu vergrößern."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld Fotos – zum Durchblättern wischen, zum Vergrößern tippen."
+                  "value" : "%lld Fotos. Zum Durchblättern wischen, zum Vergrößern tippen."
                 }
               }
             }
@@ -11594,13 +11594,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld φωτογραφία – πατήστε την για μεγέθυνση."
+                  "value" : "%lld φωτογραφία. Πατήστε την για μεγέθυνση."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld φωτογραφίες – σύρετε για να τις δείτε, πατήστε για μεγέθυνση."
+                  "value" : "%lld φωτογραφίες. Σύρετε για να τις δείτε, πατήστε για μεγέθυνση."
                 }
               }
             }
@@ -11612,13 +11612,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld photo — tap it to view larger."
+                  "value" : "%lld photo. Tap it to view larger."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld photos — swipe to browse, tap to view larger."
+                  "value" : "%lld photos. Swipe to browse, tap to view larger."
                 }
               }
             }
@@ -11630,13 +11630,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld photo — tap it to view larger."
+                  "value" : "%lld photo. Tap it to view larger."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld photos — swipe to browse, tap to view larger."
+                  "value" : "%lld photos. Swipe to browse, tap to view larger."
                 }
               }
             }
@@ -11666,13 +11666,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld kuva – suurenna napauttamalla."
+                  "value" : "%lld kuva. Suurenna napauttamalla."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld kuvaa – selaa pyyhkäisemällä, suurenna napauttamalla."
+                  "value" : "%lld kuvaa. Selaa pyyhkäisemällä, suurenna napauttamalla."
                 }
               }
             }
@@ -11684,13 +11684,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld photo – touchez-la pour l’agrandir."
+                  "value" : "%lld photo. Touchez-la pour l’agrandir."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld photos – faites défiler, touchez pour agrandir."
+                  "value" : "%lld photos. Faites défiler, touchez pour agrandir."
                 }
               }
             }
@@ -11699,7 +11699,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld foto — geser untuk melihat, ketuk untuk memperbesar."
+            "value" : "%lld foto. Geser untuk melihat, ketuk untuk memperbesar."
           }
         },
         "it" : {
@@ -11723,13 +11723,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "写真%lld枚 — 左右にスワイプして見られます。タップで拡大できます。"
+            "value" : "写真%lld枚。左右にスワイプして見られます。タップで拡大できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "사진 %lld장 — 좌우로 넘겨보고, 탭하면 크게 볼 수 있어요."
+            "value" : "사진 %lld장. 좌우로 넘겨보고, 탭하면 크게 볼 수 있어요."
           }
         },
         "nb" : {
@@ -11738,13 +11738,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld bilde – trykk på det for å forstørre."
+                  "value" : "%lld bilde. Trykk på det for å forstørre."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld bilder – sveip for å bla, trykk for å forstørre."
+                  "value" : "%lld bilder. Sveip for å bla, trykk for å forstørre."
                 }
               }
             }
@@ -11756,13 +11756,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld foto – tik om te vergroten."
+                  "value" : "%lld foto. Tik om te vergroten."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld foto’s – veeg om te bladeren, tik om te vergroten."
+                  "value" : "%lld foto’s. Veeg om te bladeren, tik om te vergroten."
                 }
               }
             }
@@ -11771,7 +11771,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zdjęcia: %lld – przesuwaj, aby przeglądać, stuknij, aby powiększyć."
+            "value" : "Zdjęcia: %lld. Przesuwaj, aby przeglądać, stuknij, aby powiększyć."
           }
         },
         "pt-BR" : {
@@ -11795,7 +11795,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фото: %lld — листайте влево и вправо, нажмите, чтобы увеличить."
+            "value" : "Фото: %lld. Листайте влево и вправо, нажмите, чтобы увеличить."
           }
         },
         "sv" : {
@@ -11804,13 +11804,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld bild – tryck för att förstora."
+                  "value" : "%lld bild. Tryck för att förstora."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld bilder – svep för att bläddra, tryck för att förstora."
+                  "value" : "%lld bilder. Svep för att bläddra, tryck för att förstora."
                 }
               }
             }
@@ -11819,31 +11819,31 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "รูปภาพ %lld รูป — ปัดซ้ายขวาเพื่อดู แตะเพื่อขยาย"
+            "value" : "รูปภาพ %lld รูป ปัดซ้ายขวาเพื่อดู แตะเพื่อขยาย"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld fotoğraf – göz atmak için kaydırın, büyütmek için dokunun."
+            "value" : "%lld fotoğraf. Göz atmak için kaydırın, büyütmek için dokunun."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld ảnh — vuốt trái phải để xem, chạm để phóng to."
+            "value" : "%lld ảnh. Vuốt trái phải để xem, chạm để phóng to."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld 张照片 — 左右滑动浏览，点按可放大查看。"
+            "value" : "%lld 张照片。左右滑动浏览，点按可放大查看。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld 張照片 — 左右滑動瀏覽，輕點即可放大檢視。"
+            "value" : "%lld 張照片。左右滑動瀏覽，輕點即可放大檢視。"
           }
         }
       }
@@ -15389,37 +15389,37 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rozvrh školky – sdíleno"
+            "value" : "Rozvrh školky · sdíleno"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Børneskema – delt"
+            "value" : "Børneskema · delt"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kita-Planer – geteilt"
+            "value" : "Kita-Planer · geteilt"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πρόγραμμα Παιδιού – κοινόχρηστο"
+            "value" : "Πρόγραμμα Παιδιού · κοινόχρηστο"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kids Schedule – Shared"
+            "value" : "Kids Schedule · Shared"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kids Schedule – Shared"
+            "value" : "Kids Schedule · Shared"
           }
         },
         "es" : {
@@ -15431,25 +15431,25 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lapsen aikataulu – jaettu"
+            "value" : "Lapsen aikataulu · jaettu"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agenda Bambin – partagé"
+            "value" : "Agenda Bambin · partagé"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jadwal Si Kecil – Dibagikan"
+            "value" : "Jadwal Si Kecil · Dibagikan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agenda Bimbi – condivisa"
+            "value" : "Agenda Bimbi · condivisa"
           }
         },
         "ja" : {
@@ -15467,67 +15467,67 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Barneplan – delt"
+            "value" : "Barneplan · delt"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kinderplanner – gedeeld"
+            "value" : "Kinderplanner · gedeeld"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plan Malucha – udostępniono"
+            "value" : "Plan Malucha · udostępniono"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agenda Kids – compartilhada"
+            "value" : "Agenda Kids · compartilhada"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расписание малыша — общий доступ"
+            "value" : "Расписание малыша · общий доступ"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Barnschema – delat"
+            "value" : "Barnschema · delat"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ตารางลูกน้อย – แชร์"
+            "value" : "ตารางลูกน้อย · แชร์"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Çocuk Takvimi – Paylaşılan Etkinlikler"
+            "value" : "Çocuk Takvimi · Paylaşılan Etkinlikler"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lịch Của Bé – đã chia sẻ"
+            "value" : "Lịch Của Bé · đã chia sẻ"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "宝贝日程 – 共享"
+            "value" : "宝贝日程 · 共享"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "寶貝日程 – 共享"
+            "value" : "寶貝日程 · 共享"
           }
         }
       }
@@ -17436,7 +17436,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dezente Hinweise auf nützliche Funktionen – genau dann, wenn du sie brauchst."
+            "value" : "Dezente Hinweise auf nützliche Funktionen, genau dann, wenn du sie brauchst."
           }
         },
         "el" : {
@@ -17526,7 +17526,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ненавязчивые подсказки о полезных функциях — в нужный момент."
+            "value" : "Ненавязчивые подсказки о полезных функциях в нужный момент."
           }
         },
         "sv" : {
@@ -18202,7 +18202,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Kita-Kalender hängt am Kühlschrank – und trotzdem wieder etwas verpasst?"
+            "value" : "Der Kita-Kalender hängt am Kühlschrank, und trotzdem wieder etwas verpasst?"
           }
         },
         "el" : {
@@ -25384,7 +25384,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Was du gerade eingibst, bleibt erhalten – auch wenn die App zwischendurch schließt."
+            "value" : "Was du gerade eingibst, bleibt erhalten, auch wenn die App zwischendurch schließt."
           }
         },
         "el" : {
@@ -34134,7 +34134,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fotografiere den Monatsplan – wir merken uns alles und erinnern dich rechtzeitig."
+            "value" : "Fotografiere den Monatsplan, wir merken uns alles und erinnern dich rechtzeitig."
           }
         },
         "el" : {
@@ -34218,7 +34218,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сфотографируйте расписание на месяц — мы запомним его и вовремя напомним."
+            "value" : "Сфотографируйте расписание на месяц, мы запомним его и вовремя напомним."
           }
         },
         "sv" : {
@@ -34899,7 +34899,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 Πρόγραμμα παιδιών – %@"
+            "value" : "📅 Πρόγραμμα παιδιών: %@"
           }
         },
         "en" : {
@@ -34929,7 +34929,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 Agenda des enfants – %@"
+            "value" : "📅 Agenda des enfants: %@"
           }
         },
         "id" : {
@@ -34983,7 +34983,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — события детей"
+            "value" : "📅 %@: события детей"
           }
         },
         "sv" : {
@@ -35191,67 +35191,67 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – školka"
+            "value" : "%@ · školka"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – børnehave"
+            "value" : "%@ · børnehave"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Kita"
+            "value" : "%@ · Kita"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Παιδικός σταθμός"
+            "value" : "%@ · Παιδικός σταθμός"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Daycare"
+            "value" : "%@ · Daycare"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Nursery"
+            "value" : "%@ · Nursery"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Guardería"
+            "value" : "%@ · Guardería"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – päiväkoti"
+            "value" : "%@ · päiväkoti"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Crèche"
+            "value" : "%@ · Crèche"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Sekolah Anak"
+            "value" : "%@ · Sekolah Anak"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Asilo"
+            "value" : "%@ · Asilo"
           }
         },
         "ja" : {
@@ -35269,55 +35269,55 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – barnehage"
+            "value" : "%@ · barnehage"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – kinderopvang"
+            "value" : "%@ · kinderopvang"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – przedszkole"
+            "value" : "%@ · przedszkole"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Escolinha"
+            "value" : "%@ · Escolinha"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – детский сад"
+            "value" : "%@ · детский сад"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – förskola"
+            "value" : "%@ · förskola"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – โรงเรียนอนุบาล"
+            "value" : "%@ · โรงเรียนอนุบาล"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Kreş"
+            "value" : "%@ · Kreş"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ – Trường mầm non"
+            "value" : "%@ · Trường mầm non"
           }
         },
         "zh-Hans" : {
@@ -38128,7 +38128,7 @@
         }
       }
     },
-    "공유에 참여했어요. 아직 받아온 일정이 없어요 — 잠시 후 앱을 다시 열면 반영돼요." : {
+    "공유에 참여했어요. 아직 받아온 일정이 없어요. 잠시 후 앱을 다시 열면 반영돼요." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -38139,13 +38139,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You’ve joined. No events have arrived yet — reopen the app in a moment to see them."
+            "value" : "You’ve joined. No events have arrived yet. Reopen the app in a moment to see them."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You’ve joined. No events have arrived yet — reopen the app in a moment to see them."
+            "value" : "You’ve joined. No events have arrived yet. Reopen the app in a moment to see them."
           }
         },
         "zh-Hans" : {
@@ -38169,7 +38169,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вы присоединились к общему доступу. Событий пока нет — откройте приложение снова чуть позже, и они появятся."
+            "value" : "Вы присоединились к общему доступу. Событий пока нет. Откройте приложение снова чуть позже, и они появятся."
           }
         },
         "es" : {
@@ -38181,13 +38181,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du bist beigetreten. Es sind noch keine Termine angekommen – öffne die App gleich noch einmal."
+            "value" : "Du bist beigetreten. Es sind noch keine Termine angekommen. Öffne die App gleich noch einmal."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous avez rejoint le partage. Aucun événement reçu pour l’instant — rouvrez l’app dans un instant pour les voir."
+            "value" : "Vous avez rejoint le partage. Aucun événement reçu pour l’instant. Rouvrez l’app dans un instant pour les voir."
           }
         },
         "it" : {
@@ -38199,73 +38199,73 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você entrou. Nenhum evento chegou ainda — abra o app de novo daqui a pouco."
+            "value" : "Você entrou. Nenhum evento chegou ainda. Abra o app de novo daqui a pouco."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เข้าร่วมการแชร์แล้ว แต่ยังไม่มีกำหนดการเข้ามา — อีกสักครู่ลองเปิดแอปใหม่ แล้วกำหนดการจะแสดงขึ้น"
+            "value" : "เข้าร่วมการแชร์แล้ว แต่ยังไม่มีกำหนดการเข้ามา อีกสักครู่ลองเปิดแอปใหม่ แล้วกำหนดการจะแสดงขึ้น"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đã tham gia chia sẻ. Chưa nhận được sự kiện nào — hãy mở lại ứng dụng sau ít phút."
+            "value" : "Đã tham gia chia sẻ. Chưa nhận được sự kiện nào. Hãy mở lại ứng dụng sau ít phút."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jste součástí sdílení. Zatím nebyly staženy žádné události – za chvíli aplikaci znovu otevřete a objeví se."
+            "value" : "Jste součástí sdílení. Zatím nebyly staženy žádné události. Za chvíli aplikaci znovu otevřete a objeví se."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du er nu med i delingen. Der er endnu ikke hentet nogen begivenheder – åbn appen igen om lidt, så vises de."
+            "value" : "Du er nu med i delingen. Der er endnu ikke hentet nogen begivenheder. Åbn appen igen om lidt, så vises de."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Συμμετέχετε στην κοινή χρήση. Δεν έχουν ληφθεί ακόμη συμβάντα — ανοίξτε ξανά την εφαρμογή σε λίγο."
+            "value" : "Συμμετέχετε στην κοινή χρήση. Δεν έχουν ληφθεί ακόμη συμβάντα. Ανοίξτε ξανά την εφαρμογή σε λίγο."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Liityit jakoon. Tapahtumia ei ole vielä haettu – avaa sovellus hetken päästä uudelleen, niin ne näkyvät."
+            "value" : "Liityit jakoon. Tapahtumia ei ole vielä haettu. Avaa sovellus hetken päästä uudelleen, niin ne näkyvät."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berhasil bergabung. Belum ada acara yang diterima — buka ulang aplikasi sebentar lagi agar muncul."
+            "value" : "Berhasil bergabung. Belum ada acara yang diterima. Buka ulang aplikasi sebentar lagi agar muncul."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du er nå med i delingen. Ingen avtaler er hentet ennå – åpne appen på nytt om litt, så vises de."
+            "value" : "Du er nå med i delingen. Ingen avtaler er hentet ennå. Åpne appen på nytt om litt, så vises de."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je doet mee. Er zijn nog geen afspraken binnen — open de app zo meteen opnieuw."
+            "value" : "Je doet mee. Er zijn nog geen afspraken binnen. Open de app zo meteen opnieuw."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dołączono do udostępniania. Nie pobrano jeszcze żadnych wydarzeń – otwórz aplikację ponownie za chwilę, a się pojawią."
+            "value" : "Dołączono do udostępniania. Nie pobrano jeszcze żadnych wydarzeń. Otwórz aplikację ponownie za chwilę, a się pojawią."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du är nu med i delningen. Inga aktiviteter har hämtats än – öppna appen igen om en stund så visas de."
+            "value" : "Du är nu med i delningen. Inga aktiviteter har hämtats än. Öppna appen igen om en stund så visas de."
           }
         },
         "tr" : {
@@ -38277,7 +38277,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "공유에 참여했어요. 아직 받아온 일정이 없어요 — 잠시 후 앱을 다시 열면 반영돼요."
+            "value" : "공유에 참여했어요. 아직 받아온 일정이 없어요. 잠시 후 앱을 다시 열면 반영돼요."
           }
         }
       }
@@ -39379,7 +39379,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пригласите партнёра, бабушек и дедушек, няню — кого угодно, — чтобы вместе вести расписание всех детей в реальном времени. Это не связано с функцией «Семейный доступ» Apple. Надёжнее всего отправлять приглашение через «Сообщения». Если ссылка пришла в другом мессенджере, нажмите и удерживайте её, затем откройте в Safari."
+            "value" : "Пригласите партнёра, бабушек и дедушек, няню, кого угодно, чтобы вместе вести расписание всех детей в реальном времени. Это не связано с функцией «Семейный доступ» Apple. Надёжнее всего отправлять приглашение через «Сообщения». Если ссылка пришла в другом мессенджере, нажмите и удерживайте её, затем откройте в Safari."
           }
         },
         "es" : {
@@ -39427,7 +39427,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pozvěte kohokoli – partnera, prarodiče nebo chůvu – a spravujte všechny děti a události společně v reálném čase. Nesouvisí to s Rodinným sdílením od Applu. Odkaz s pozvánkou je nejspolehlivější poslat přes Zprávy. Pokud vám přišel v jiné aplikaci, podržte na odkazu prst a otevřete ho v Safari."
+            "value" : "Pozvěte kohokoli, partnera, prarodiče nebo chůvu, a spravujte všechny děti a události společně v reálném čase. Nesouvisí to s Rodinným sdílením od Applu. Odkaz s pozvánkou je nejspolehlivější poslat přes Zprávy. Pokud vám přišel v jiné aplikaci, podržte na odkazu prst a otevřete ho v Safari."
           }
         },
         "da" : {
@@ -43298,7 +43298,7 @@
         }
       }
     },
-    "📅 %@ — 일정이 없어요." : {
+    "📅 %@: 일정이 없어요." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -43309,145 +43309,145 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — No events."
+            "value" : "📅 %@: No events."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — No events."
+            "value" : "📅 %@: No events."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — 没有日程。"
+            "value" : "📅 %@：没有日程。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — 沒有行程。"
+            "value" : "📅 %@：沒有行程。"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — 予定はありません。"
+            "value" : "📅 %@：予定はありません。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — событий нет."
+            "value" : "📅 %@: событий нет."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — No hay eventos."
+            "value" : "📅 %@: No hay eventos."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ – Keine Termine."
+            "value" : "📅 %@: Keine Termine."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — Aucun événement."
+            "value" : "📅 %@: Aucun événement."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — Nessun evento."
+            "value" : "📅 %@: Nessun evento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — Nenhum evento."
+            "value" : "📅 %@: Nenhum evento."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — ไม่มีกำหนดการ"
+            "value" : "📅 %@: ไม่มีกำหนดการ"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — Không có sự kiện."
+            "value" : "📅 %@: Không có sự kiện."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ – žádné události."
+            "value" : "📅 %@: žádné události."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ – ingen begivenheder."
+            "value" : "📅 %@: ingen begivenheder."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — δεν υπάρχουν συμβάντα."
+            "value" : "📅 %@: δεν υπάρχουν συμβάντα."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ – ei tapahtumia."
+            "value" : "📅 %@: ei tapahtumia."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — Tidak ada acara."
+            "value" : "📅 %@: Tidak ada acara."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ – ingen avtaler."
+            "value" : "📅 %@: ingen avtaler."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — Geen afspraken."
+            "value" : "📅 %@: Geen afspraken."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ – brak wydarzeń."
+            "value" : "📅 %@: brak wydarzeń."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ – inga aktiviteter."
+            "value" : "📅 %@: inga aktiviteter."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ – etkinlik yok."
+            "value" : "📅 %@: etkinlik yok."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "📅 %@ — 일정이 없어요."
+            "value" : "📅 %@: 일정이 없어요."
           }
         }
       }
@@ -52780,7 +52780,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подписка автоматически продлевается по той же цене, если её не отменить не позднее чем за 24 часа до конца текущего периода. Оплата списывается с вашего Аккаунта Apple. Если вы впервые оформляете годовую подписку, первый год может стоить дешевле, затем она продлевается по обычной цене. Управлять подпиской и отменить её можно в любое время в настройках учётной записи App Store. Покупка навсегда — это разовый платёж, а не подписка."
+            "value" : "Подписка автоматически продлевается по той же цене, если её не отменить не позднее чем за 24 часа до конца текущего периода. Оплата списывается с вашего Аккаунта Apple. Если вы впервые оформляете годовую подписку, первый год может стоить дешевле, затем она продлевается по обычной цене. Управлять подпиской и отменить её можно в любое время в настройках учётной записи App Store. Покупка навсегда это разовый платёж, а не подписка."
           }
         },
         "sv" : {
@@ -53886,7 +53886,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setze das Foto deines Kindes in seinen Kreis – so erkennst du es auf einen Blick."
+            "value" : "Setze das Foto deines Kindes in seinen Kreis, so erkennst du es auf einen Blick."
           }
         },
         "el" : {
@@ -54266,7 +54266,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Смотрите одно расписание в реальном времени с партнёром, бабушками и дедушками или няней. Приглашённым — бесплатно."
+            "value" : "Смотрите одно расписание в реальном времени с партнёром, бабушками и дедушками или няней. Для приглашённых бесплатно."
           }
         },
         "sv" : {
@@ -55070,7 +55070,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du nutzt die App schon, seit es noch keine Tarife gab – Pro bleibt für dich freigeschaltet."
+            "value" : "Du nutzt die App schon, seit es noch keine Tarife gab. Pro bleibt für dich freigeschaltet."
           }
         },
         "el" : {

@@ -12,7 +12,7 @@ enum EventSharing {
         let dayText = dayFormatter.string(from: day)
 
         guard !events.isEmpty else {
-            return String(localized: "📅 \(dayText) — 일정이 없어요.")
+            return String(localized: "📅 \(dayText): 일정이 없어요.")
         }
 
         let timeFormatter = DateFormatter()

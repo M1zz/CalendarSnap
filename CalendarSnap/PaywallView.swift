@@ -343,7 +343,7 @@ struct PaywallView: View {
                     .foregroundStyle(Palette.navy)
                     .accessibilityLabel(Text("있음"))
             case .no:
-                Text(verbatim: "–")
+                Text(verbatim: "-")
                     .font(.body)
                     .foregroundStyle(Palette.inkSub)
                     .accessibilityLabel(Text("없음"))

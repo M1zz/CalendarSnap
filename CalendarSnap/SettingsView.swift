@@ -260,12 +260,12 @@ struct SettingsView: View {
         } label: {
             if className.isEmpty {
                 Label("반을 추가해주세요", systemImage: "plus.circle")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.tint)
             } else {
                 HStack(spacing: 4) {
                     Text(className.hasSuffix("반") ? className : String(localized: "\(className)반"))
-                        .font(.caption.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Palette.ink)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)

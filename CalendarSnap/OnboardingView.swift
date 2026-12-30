@@ -104,7 +104,7 @@ struct OnboardingView: View {
                 .buttonStyle(.bordered)
                 .controlSize(.large)
                 Button("나중에") { finishAfterAskingNotifications(.later) }
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
         }
@@ -302,7 +302,7 @@ private struct TryStep: View {
             if !trial.found.isEmpty {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("찾은 일정")
-                        .font(.footnote.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(.secondary)
                         .padding(.bottom, 8)
                         .accessibilityAddTraits(.isHeader)
@@ -339,10 +339,10 @@ private struct FoundRow: View {
                 .foregroundStyle(.green)
                 .accessibilityHidden(true)
             Text(event.date.formatted(Date.FormatStyle().month(.abbreviated).day().weekday(.abbreviated).inApp))
-                .font(.subheadline.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .monospacedDigit()
             Text(event.title)
-                .font(.subheadline)
+                .font(.body)
             Spacer(minLength: 0)
         }
         .padding(.vertical, 10)
