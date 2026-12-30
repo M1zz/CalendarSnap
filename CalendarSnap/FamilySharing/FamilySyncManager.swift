@@ -394,7 +394,7 @@ final class FamilySyncManager: NSObject, ObservableObject {
 
                 await refreshShare()
                 if appliedRemoteRecordCount == 0 {
-                    infoMessage = String(localized: "공유에 참여했어요. 아직 받아온 일정이 없어요 — 잠시 후 앱을 다시 열면 반영돼요.")
+                    infoMessage = String(localized: "공유에 참여했어요. 아직 받아온 일정이 없어요. 잠시 후 앱을 다시 열면 반영돼요.")
                 } else {
                     let count = EventStore.load().count
                     infoMessage = String(localized: "공유된 일정에 참여했어요. 일정 \(count)개를 함께 관리해요.", locale: AppLocale.locale)

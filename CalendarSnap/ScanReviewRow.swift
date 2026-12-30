@@ -14,7 +14,7 @@ struct NoteChip: View {
             Text(text)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .font(.subheadline.weight(.semibold))
+        .font(.body.weight(.semibold))
         .foregroundStyle(Palette.noteInk)
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
@@ -46,7 +46,7 @@ struct PrimaryButtonStyle: ButtonStyle {
 struct QuietButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.subheadline.weight(.semibold))
+            .font(.body.weight(.semibold))
             .multilineTextAlignment(.center)
             .foregroundStyle(Palette.ink)
             .padding(.horizontal, 10)
@@ -94,7 +94,7 @@ struct ScanReviewRow: View {
                     .font(.title2.bold())
                     .foregroundStyle(Palette.ink)
                 Text(event.date, format: .dateTime.weekday(.abbreviated).inApp)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Palette.inkSub)
             }
             .lineLimit(1)
@@ -111,11 +111,11 @@ struct ScanReviewRow: View {
                     .multilineTextAlignment(.leading)
                 Text(event.isAllDay ? String(localized: "종일")
                      : event.date.formatted(.dateTime.hour().minute().inApp))
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Palette.inkSub)
                 if event.supplies.isEmpty {
                     Text("준비물 없음")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Palette.inkSub)
                 } else {
                     NoteChip(text: event.supplies)
@@ -162,7 +162,7 @@ struct ScanReviewRow: View {
 
             if !event.rawText.isEmpty {
                 Text(event.rawText)
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(Palette.inkSub)
                     .lineLimit(typeSize.isAccessibilitySize ? 3 : 2)
             }

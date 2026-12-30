@@ -517,7 +517,7 @@ struct ContentView: View {
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
             Text("한 달 일정을 자동으로 추출해\n캘린더에 한 번에 추가하고 알림을 보내드려요.")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(Palette.inkSub)
         }
         .multilineTextAlignment(.center)
@@ -533,11 +533,11 @@ struct ContentView: View {
             if savedBanner {
                 VStack(spacing: 2) {
                     Label(String(localized: "저장 완료! 달력·위젯에서 확인하세요"), systemImage: "checkmark.circle.fill")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Palette.ink)
                     if let resultMessage {
                         Text(resultMessage)
-                            .font(.footnote)
+                            .font(.body)
                             .foregroundStyle(Palette.inkSub)
                     }
                 }
@@ -599,7 +599,7 @@ struct ContentView: View {
         NavigationStack {
             List {
                 Text("틀린 곳만 눌러서 고치세요. 필요 없는 일정은 밀어서 지웁니다.")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Palette.inkSub)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
@@ -628,7 +628,7 @@ struct ContentView: View {
                         }
                     } header: {
                         Text(month, format: .dateTime.year().month(.wide).inApp)
-                            .font(.subheadline.weight(.heavy))
+                            .font(.body.weight(.heavy))
                             .foregroundStyle(Palette.navy)
                             .textCase(nil)
                     }
@@ -730,7 +730,7 @@ struct ContentView: View {
                 }
             } header: {
                 Text("누구의 일정인가요?")
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Palette.inkSub)
                     .textCase(nil)
             }
@@ -768,11 +768,11 @@ struct ContentView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         if !registeredChildren.isEmpty {
                             Text(registeredChildren.joined(separator: " · "))
-                                .font(.subheadline.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(Palette.ink)
                         }
                         Text(reminderSummaryText)
-                            .font(.footnote)
+                            .font(.body)
                             .foregroundStyle(Palette.inkSub)
                             .multilineTextAlignment(.leading)
                     }
@@ -794,7 +794,7 @@ struct ContentView: View {
             // 아이 추정 안내 등 ("…의 문서로 인식했어요")
             if let resultMessage {
                 Text(resultMessage)
-                    .font(.footnote)
+                    .font(.body)
                     .foregroundStyle(Palette.inkSub)
                     .multilineTextAlignment(.center)
             }
@@ -836,7 +836,7 @@ struct ContentView: View {
             VStack(spacing: 12) {
                 ProgressView()
                 Text("처리 중…")
-                    .font(.callout)
+                    .font(.body)
             }
             .padding(24)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
@@ -1206,7 +1206,7 @@ extension ContentView {
                             .foregroundStyle(Palette.ink)
                             .accessibilityAddTraits(.isHeader)
                         Text("한 달 일정을 자동으로 추출해\n캘린더에 한 번에 추가하고 알림을 보내드려요.")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(Palette.inkSub)
                     }
                     .multilineTextAlignment(.center)
@@ -1244,7 +1244,7 @@ extension ContentView {
                 .listRowInsets(EdgeInsets())
             } footer: {
                 Text(scannedImages.count > 1
-                     ? String(localized: "사진 \(scannedImages.count)장 — 좌우로 넘겨보고, 탭하면 크게 볼 수 있어요.", locale: AppLocale.locale)
+                     ? String(localized: "사진 \(scannedImages.count)장. 좌우로 넘겨보고, 탭하면 크게 볼 수 있어요.", locale: AppLocale.locale)
                      : String(localized: "사진을 탭하면 크게 볼 수 있어요."))
             }
             .listRowBackground(Palette.card)
@@ -1309,7 +1309,7 @@ extension ContentView {
 
             if let resultMessage {
                 Text(resultMessage)
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(Palette.inkSub)
             }
         }
@@ -1392,7 +1392,7 @@ private struct LegacyEventRow: View {
 
             Toggle(isOn: $event.isAllDay) {
                 Text("종일")
-                    .font(.caption)
+                    .font(.body)
             }
             .toggleStyle(.button)
             .buttonStyle(.bordered)
@@ -1403,16 +1403,16 @@ private struct LegacyEventRow: View {
                 "일시",
                 selection: $event.date,
                 displayedComponents: event.isAllDay ? [.date] : [.date, .hourAndMinute])
-                .font(.caption)
+                .font(.body)
 
             TextField("준비물·메모 (예: 도시락 지참)", text: $event.notes, axis: .vertical)
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(Palette.inkSub)
                 .lineLimit(1...3)
 
             if !event.rawText.isEmpty {
                 Text(event.rawText)
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(Palette.inkSub)
                     .lineLimit(1)
             }

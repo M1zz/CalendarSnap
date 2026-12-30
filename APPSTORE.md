@@ -422,7 +422,7 @@ https://m1zz.github.io/CalendarSnap/ru/
 
 ### 부제
 
-Фото объявления — план месяца
+Фото объявления: план месяца
 
 ### 키워드
 
@@ -435,12 +435,12 @@ https://m1zz.github.io/CalendarSnap/ru/
 ### 설명
 
 Сфотографируйте месячный план из детского сада, и приложение прочитает все события и сразу добавит их в календарь.
-Вечером накануне придёт напоминание, что взять с собой, — ни обед на экскурсию, ни спортивная форма больше не забудутся.
+Вечером накануне придёт напоминание, что взять с собой, и ни обед на экскурсию, ни спортивная форма больше не забудутся.
 
-Одно фото — события всего месяца
+Одно фото, и события всего месяца в календаре
 Снимите план на камеру или выберите снимок из галереи, и даты, время и названия будут считаны автоматически. Даже фото, снятое боком, приложение развернёт правильно.
 Если таблица разделена по группам, в календарь попадут только события группы вашего ребёнка.
-Перед сохранением можно поправить название, дату, отметку «весь день» и заметку о том, что взять с собой, а ненужные события — смахнуть.
+Перед сохранением можно поправить название, дату, отметку «весь день» и заметку о том, что взять с собой, а ненужные события можно смахнуть.
 
 Можно просто вставить сообщение
 Вставьте сообщение из детского сада, и приложение найдёт даты и вещи, которые нужно взять, и превратит их в события. Слова вроде «завтра» или «в эту пятницу» станут настоящими датами.
@@ -465,7 +465,7 @@ Plus: Несколько детей · Фото в профиле ребёнка
 Pro: Всё из Plus · Пригласить · Виджеты на экране «Домой»
 
 Подписки
-Расписание малыша Plus и Pro — подписки с автопродлением. Оплата списывается с вашего Apple Account, а подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
+Расписание малыша Plus и Pro это подписки с автопродлением. Оплата списывается с вашего Apple Account, а подписка продлевается, если не отменить её минимум за 24 часа до конца периода. Управлять подпиской и отменить её можно в Настройках.
 Условия использования (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Политика конфиденциальности: https://m1zz.github.io/CalendarSnap/ru/privacy.html
 
@@ -569,7 +569,7 @@ Ein Foto vom Kita-Kalender, und der ganze Monat steht in deinem Kalender, mit Er
 ### 설명
 
 Fotografiere den Monatsplan deiner Kita oder deines Kindergartens, und Kita-Planer liest alle Termine aus und trägt den ganzen Monat auf einmal in deinen Kalender ein.
-Am Vorabend kommt die Erinnerung ans Mitbringen – so werden Brotdose beim Ausflug und Sportzeug nicht mehr vergessen.
+Am Vorabend kommt die Erinnerung ans Mitbringen, so werden Brotdose beim Ausflug und Sportzeug nicht mehr vergessen.
 
 Ein Foto, ein ganzer Monat
 Mach ein Foto oder wähle eines aus deiner Mediathek, und Datum, Uhrzeit und Titel werden für dich ausgelesen. Seitlich aufgenommene Fotos werden automatisch gedreht.

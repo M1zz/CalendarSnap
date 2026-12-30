@@ -70,7 +70,7 @@ struct ChildAvatarButton: View {
             VStack(spacing: 4) {
                 ChildAvatarView(name: name, children: children, size: size, isSelected: isSelected)
                 Text(label)
-                    .font(.caption2.weight(isSelected ? .semibold : .regular))
+                    .font(.body.weight(isSelected ? .semibold : .regular))
                     .foregroundStyle(isSelected ? Palette.ink : Palette.inkSub)
             }
         }
