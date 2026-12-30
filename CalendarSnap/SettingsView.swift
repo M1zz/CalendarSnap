@@ -369,6 +369,8 @@ struct SettingsView: View {
                 Label("구매 복원", systemImage: "arrow.clockwise")
             }
             .disabled(purchases.isWorking)
+            // 복원할 것을 찾지 못하면 살짝 흔든다 (이유는 아래 작은 글에)
+            .leeoShake(trigger: purchases.failureMessage, when: purchases.failureMessage != nil)
         } header: {
             Text(LeeoTipText.planSection)
         } footer: {

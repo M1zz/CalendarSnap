@@ -42,15 +42,19 @@ struct PaywallView: View {
                     tierCard(.plus)
                     tierCard(.pro)
                     comparisonTable
-                    if let message = purchases.failureMessage, !purchases.products.isEmpty {
-                        // 경고는 빨간 아이콘 + 읽히는 글자색으로
-                        Label {
-                            Text(message).foregroundStyle(Palette.ink)
-                        } icon: {
-                            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red)
+                    Group {
+                        if let message = purchases.failureMessage, !purchases.products.isEmpty {
+                            // 경고는 빨간 아이콘 + 읽히는 글자색으로
+                            Label {
+                                Text(message).foregroundStyle(Palette.ink)
+                            } icon: {
+                                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.red)
+                            }
+                            .font(.body)
                         }
-                        .font(.body)
                     }
+                    // 결제 · 복원이 안 되면 경고 줄을 살짝 흔든다
+                    .leeoShake(trigger: purchases.failureMessage, when: purchases.failureMessage != nil)
                     legal
                 }
                 .padding(20)

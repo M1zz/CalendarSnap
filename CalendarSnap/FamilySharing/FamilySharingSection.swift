@@ -1,5 +1,6 @@
 import CloudKit
 import SwiftUI
+import LeeoKit
 
 /// 설정 화면의 "일정 공유" 섹션.
 /// 애플 가족 공유와 무관하게, 초대 링크를 받은 사람 누구나(배우자·조부모·돌봄 선생님 등)
@@ -96,6 +97,8 @@ struct FamilySharingSection: View {
                 }
             }
             .disabled(isPreparingShare)
+            // 공유를 시작하지 못하면 살짝 흔든다 (오류 알림창과 함께)
+            .leeoShake(trigger: errorMessage, when: errorMessage != nil)
 
         case .owner:
             ForEach(syncManager.participants, id: \.self) { participant in
@@ -108,6 +111,7 @@ struct FamilySharingSection: View {
                       systemImage: "person.2")
             }
             .disabled(isPreparingShare)
+            .leeoShake(trigger: errorMessage, when: errorMessage != nil)
             Button(role: .destructive) {
                 showStopConfirm = true
             } label: {
