@@ -64,25 +64,31 @@ struct ScheduleWidgetEntryView: View {
     /// 누르면 앱이 Pro 페이월을 연다 (→ ContentView.onOpenURL).
     /// **맛보기**: 자물쇠 한 줄만 두지 않고 내 다음 일정의 제목 한 줄을 보여 준다.
     /// 언제인지 · 누구 일정인지 · 그다음 일정은 Pro 에서 열린다.
+    ///
+    /// 맛보기는 열린 위젯의 일정 줄처럼 색 막대를 세워 머리말 바로 아래에 두고, 잠금 문구는 옅은 글로 바닥에 둔다.
+    /// 둘을 같은 굵기로 붙여 쓰면 "숲 체험 아이일정 Pro에서 열려요" 한 덩어리로 읽힌다.
     private var lockedView: some View {
         VStack(alignment: .leading, spacing: 6) {
             header
-            Spacer(minLength: 0)
             if let next = entry.events.first {
-                Text(next.title)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1)
-            }
-            Label {
-                Text("아이일정 Pro에서 열려요")
-                    .font(.body.weight(.semibold))
-                    .fixedSize(horizontal: false, vertical: true)
-            } icon: {
-                Image(systemName: "lock.fill")
-                    .accessibilityHidden(true)
+                HStack(spacing: 8) {
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(Palette.navy)
+                        .frame(width: 3, height: 22)
+                        .accessibilityHidden(true)
+                    Text(next.title)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(Palette.ink)
+                        .lineLimit(1)
+                }
             }
             Spacer(minLength: 0)
+            // 자물쇠를 글 안에 넣는다. 옆 칸에 따로 세우면 작은 위젯에서 글 칸이 좁아져 세 줄로 끊긴다.
+            (Text(Image(systemName: "lock.fill")) + Text(verbatim: " ") + Text("아이일정 Pro에서 열려요"))
+                .font(.body)
+                .foregroundStyle(Palette.inkSub)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(Text("아이일정 Pro에서 열려요"))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .widgetURL(Plan.paywallURL)
@@ -130,7 +136,8 @@ struct ScheduleWidgetEntryView: View {
     }
 
     private var mediumView: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        // 머리말이 본문 크기라, 일정 세 줄이 그대로 들어가게 줄 사이를 좁힌다.
+        VStack(alignment: .leading, spacing: 3) {
             header
             ForEach(entry.events.prefix(3)) { event in
                 HStack(spacing: 8) {
@@ -167,8 +174,11 @@ struct ScheduleWidgetEntryView: View {
             Image(systemName: "calendar.badge.clock")
                 .accessibilityHidden(true)
             Text("다가오는 일정")
+                // 머리말이 긴 언어는 작은 위젯에서 잘리지 않게 조금만 줄인다.
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
         }
-        .font(.caption2.weight(.semibold))
+        .font(.body.weight(.semibold))
         .foregroundStyle(Palette.navy)
     }
 }
