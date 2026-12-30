@@ -106,8 +106,6 @@ struct ContentView: View {
             }
         }
         .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: isReviewing)
-        // 읽지 못했거나 가져오지 못하면 화면을 살짝 흔들어 알린다 (오류 알림창과 함께)
-        .leeoShake(trigger: errorMessage, when: errorMessage != nil)
         // LeeoKit 화면(지원 · 의견 · 할인 창)도 같은 색으로. 단추 글자가 흰색이라 accent 는 단추 남색을 준다.
         .leeoStyle(LeeoStyle(accent: Palette.navyButton, bg: Palette.paper, surface: Palette.card,
                              surfaceAlt: Palette.chip, text: Palette.ink, textMuted: Palette.inkSub))
