@@ -4,6 +4,8 @@
 
 ### 앱스토어 (한국어)
 
+위젯 글자가 더 커졌어요
+위젯에 가장 가까운 일정 두 개가 또렷하게 보여요
 작던 글자를 키워 더 읽기 편해졌어요
 
 ### App Store (Arabic)
@@ -12,11 +14,15 @@
 
 ### App Store (en)
 
-Small text is now larger, easier to read
+Larger text in widgets
+Widgets show your next two events clearly
+Small text is larger and easier to read
 
 ### App Store (en-GB)
 
-Small text is now larger, easier to read
+Larger text in widgets
+Widgets show your next two events clearly
+Small text is larger and easier to read
 
 ### App Store (zh-Hans)
 
